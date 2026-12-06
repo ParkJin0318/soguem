@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="514" viewBox="0 0 1000 514" role="img" aria-label="soguem architecture: the Mac app, phone PWA and CLI are clients of one local server, which owns all state in PostgreSQL and runs Claude Code and Antigravity sessions through drivers">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="rgba(28,28,28,0.40)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="513" rx="14" fill="#fcfcfc" stroke="rgba(28,28,28,0.12)" stroke-width="1"/>
+<text x="24" y="40" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Clients</text>
+<rect x="24" y="56" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="40" y="84" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">macOS app</text>
+<text x="40" y="104" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">Electron shell · React UI</text>
+<text x="40" y="124" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">WebSocket · 127.0.0.1</text>
+<rect x="24" y="156" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="40" y="184" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">Phone PWA</text>
+<text x="40" y="204" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">iPhone · iPad · Web Push</text>
+<text x="40" y="224" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">tailscale serve → :47615</text>
+<rect x="24" y="256" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="40" y="284" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">soguem CLI</text>
+<text x="40" y="304" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">scripts · terminal agents</text>
+<text x="40" y="324" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">CLI endpoint · MCP</text>
+<line x1="270" y1="98" x2="322" y2="98" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<line x1="270" y1="198" x2="322" y2="198" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<line x1="270" y1="298" x2="322" y2="298" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="24" y="372" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">On-device</text>
+<rect x="24" y="384" width="240" height="106" rx="12" fill="#efefef"/>
+<text x="40" y="410" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">llama.cpp</text>
+<text x="248" y="410" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">embed · rerank</text>
+<text x="40" y="432" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">mlx-whisper</text>
+<text x="248" y="432" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">transcribe</text>
+<text x="40" y="454" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">sherpa-onnx</text>
+<text x="248" y="454" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">diarize</text>
+<text x="40" y="476" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">Swift helper</text>
+<text x="248" y="476" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">meeting audio</text>
+<line x1="322" y1="437" x2="270" y2="437" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)"/>
+<text x="328" y="40" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Server</text>
+<rect x="328.5" y="56.5" width="343" height="433" rx="12" fill="#efefef" stroke="#1680f3" stroke-width="1"/>
+<path d="M348 87 C348 76 353 70 359 70 C365 70 370 76 370 87 C370 91 365 92 359 92 C353 92 348 91 348 87 Z" fill="#126fd4"/>
+<ellipse cx="355.6" cy="82.5" rx="1.7" ry="2.3" fill="#ffffff"/>
+<ellipse cx="362.4" cy="82.5" rx="1.7" ry="2.3" fill="#ffffff"/>
+<text x="380" y="88" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1c" text-anchor="start">soguem-server</text>
+<text x="348" y="116" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">Bun daemon · launchd agent · owns every session</text>
+<rect x="348" y="130" width="304" height="32" rx="8" fill="#e5e5e5"/>
+<text x="360" y="150" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1c1c1c" text-anchor="start">gateway</text>
+<text x="640" y="150" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">state · event · intent topics</text>
+<text x="348" y="186" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Modules</text>
+<rect x="348.0" y="196" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="383.0" y="213" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">sessions</text>
+<rect x="426.0" y="196" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="461.0" y="213" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">meetings</text>
+<rect x="504.0" y="196" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="539.0" y="213" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">wiki</text>
+<rect x="582.0" y="196" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="617.0" y="213" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">calendar</text>
+<rect x="348.0" y="230" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="383.0" y="247" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">git</text>
+<rect x="426.0" y="230" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="461.0" y="247" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">plugins</text>
+<rect x="504.0" y="230" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="539.0" y="247" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">usage</text>
+<rect x="582.0" y="230" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="617.0" y="247" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">genui</text>
+<rect x="348.0" y="264" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="383.0" y="281" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">devices</text>
+<rect x="426.0" y="264" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="461.0" y="281" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">desktop</text>
+<rect x="504.0" y="264" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="539.0" y="281" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">browser</text>
+<rect x="582.0" y="264" width="70.0" height="26" rx="13" fill="#e3e3e3"/>
+<text x="617.0" y="281" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1c1c1c" text-anchor="middle">remote</text>
+<text x="348" y="318" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Core</text>
+<rect x="348.0" y="328" width="148.0" height="52" rx="8" fill="#e5e5e5"/>
+<text x="360.0" y="349" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">session engine</text>
+<text x="360.0" y="368" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">turns · worktrees</text>
+<rect x="504.0" y="328" width="148.0" height="52" rx="8" fill="#e5e5e5"/>
+<text x="516.0" y="349" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">knowledge index</text>
+<text x="516.0" y="368" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">vector + full-text</text>
+<rect x="348" y="392" width="304" height="78" rx="8" fill="#e5e5e5"/>
+<g fill="none" stroke="rgba(28,28,28,0.68)" stroke-width="1.5"><ellipse cx="371" cy="413" rx="9" ry="3"/><path d="M362 413 V427 C362 431 380 431 380 427 V413"/><path d="M362 420 C362 424 380 424 380 420"/></g>
+<text x="392" y="420" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">PostgreSQL</text>
+<text x="392" y="439" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">bundled · pgvector · pg_textsearch</text>
+<text x="392" y="458" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.62)" text-anchor="start">sessions, meetings, wiki index, settings</text>
+<text x="736" y="40" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Agents</text>
+<rect x="736" y="56" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="752" y="84" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">Claude Code</text>
+<text x="752" y="104" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">drivers/claude</text>
+<text x="752" y="124" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">claude · stream-json</text>
+<rect x="736" y="156" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="752" y="184" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">Antigravity</text>
+<text x="752" y="204" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">drivers/agy</text>
+<text x="752" y="224" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">agy acp · stdio</text>
+<rect x="736" y="256" width="240" height="84" rx="12" fill="#efefef"/>
+<text x="752" y="284" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1c1c" text-anchor="start">Skill packs</text>
+<text x="752" y="304" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">server/packs → each session</text>
+<text x="752" y="324" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="start">--plugin-dir</text>
+<line x1="678" y1="98" x2="730" y2="98" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="678" y1="198" x2="730" y2="198" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="678" y1="298" x2="730" y2="298" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)"/>
+<text x="736" y="372" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(28,28,28,0.62)" text-anchor="start">Workspace</text>
+<rect x="736" y="384" width="240" height="106" rx="12" fill="#efefef"/>
+<text x="752" y="414" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">folders · repos</text>
+<text x="960" y="414" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">where sessions run</text>
+<text x="752" y="442" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">worktrees</text>
+<text x="960" y="442" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">isolated branches</text>
+<text x="752" y="470" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#1c1c1c" text-anchor="start">wiki vault</text>
+<text x="960" y="470" font-family="Geist, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(28,28,28,0.68)" text-anchor="end">git repo</text>
+<line x1="678" y1="437" x2="730" y2="437" stroke="rgba(28,28,28,0.40)" stroke-width="1.5" marker-end="url(#tip)"/>
+</svg>

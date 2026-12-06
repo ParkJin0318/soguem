@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>soguem · A macOS home for your coding agents</title>
+  <meta name="description" content="soguem is an open source macOS app that runs Claude Code and Antigravity sessions side by side with your meetings, wiki, calendar and Git, and lets you pick them up from your phone.">
+  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"> <!-- design-ok: color-raw meta 는 CSS 변수를 못 읽어 Daylight app 색을 적는다 -->
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)"> <!-- design-ok: color-raw meta 는 CSS 변수를 못 읽어 Midnight app 색을 적는다 -->
+  <link rel="canonical" href="https://soguem.jinpark.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://soguem.jinpark.dev/">
+  <meta property="og:title" content="soguem · A macOS home for your coding agents">
+  <meta property="og:description" content="Run Claude Code and Antigravity sessions side by side with your meetings, wiki, calendar and Git, and pick them up from your phone.">
+  <meta property="og:image" content="https://soguem.jinpark.dev/images/screenshot.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1059">
+  <meta property="og:image:alt" content="The soguem window with a sidebar of tabs and sessions and a new session screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="fonts/GeistVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    try {
+      const skin = localStorage.getItem("soguem-skin");
+      if (skin === "daylight" || skin === "midnight") document.documentElement.dataset.skin = skin;
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#" aria-label="soguem home">
+        <svg class="mascot" viewBox="0 0 48 48" aria-hidden="true">
+          <ellipse class="mascot-shadow" cx="24" cy="43.4" rx="13" ry="2.1"/>
+          <path class="mascot-body" d="M24 9.6 C34.2 9.6 41.4 18.4 42.3 28.2 C43 35.6 36.8 40.4 24 40.4 C11.2 40.4 5 35.6 5.7 28.2 C6.6 18.4 13.8 9.6 24 9.6 Z"/>
+          <ellipse class="mascot-eye" cx="18.4" cy="26" rx="2.6" ry="3.4"/>
+          <ellipse class="mascot-eye" cx="29.6" cy="26" rx="2.6" ry="3.4"/>
+        </svg>
+        <span>soguem</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="ui-button ui-button-ghost" href="#features">Features</a>
+        <a class="ui-button ui-button-ghost" href="#how-it-works">How it works</a>
+        <a class="ui-button ui-button-ghost" href="#install">Install</a>
+      </nav>
+      <div class="top-actions">
+        <button class="ui-icon-button" type="button" data-skin-toggle aria-label="Use dark appearance" title="Use dark appearance">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="ui-button" href="https://github.com/ParkJin0318/soguem">
+          <svg class="icon icon-brand" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <svg class="mascot mascot-hero" viewBox="0 0 48 48" aria-hidden="true">
+          <ellipse class="mascot-shadow" cx="24" cy="43.4" rx="13" ry="2.1"/>
+          <path class="mascot-body" d="M24 9.6 C34.2 9.6 41.4 18.4 42.3 28.2 C43 35.6 36.8 40.4 24 40.4 C11.2 40.4 5 35.6 5.7 28.2 C6.6 18.4 13.8 9.6 24 9.6 Z"/>
+          <ellipse class="mascot-eye" cx="18.4" cy="26" rx="2.6" ry="3.4"/>
+          <ellipse class="mascot-eye" cx="29.6" cy="26" rx="2.6" ry="3.4"/>
+        </svg>
+        <p class="eyebrow">Open source · MIT license</p>
+        <h1 class="display">A macOS home for your coding agents.</h1>
+        <p class="lead">Run Claude Code and Antigravity sessions side by side with your meetings, wiki, calendar and Git, and pick them up from your phone.</p>
+        <div class="actions">
+          <a class="ui-button ui-button-primary ui-button-lg" href="#install">
+            Install soguem
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="ui-button ui-button-lg" href="https://github.com/ParkJin0318/soguem">View on GitHub</a>
+        </div>
+        <p class="note">For Apple silicon Macs on macOS 15 or later.</p>
+        <img class="shot skin-light" src="images/screenshot.png" width="1600" height="1059" alt="The soguem window: a sidebar with tabs and running sessions, and a new session screen asking where to start.">
+        <img class="shot skin-dark" src="images/screenshot-dark.png" width="1600" height="1059" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 class="headline" id="why-title">Your agents, and the context they need, in one window.</h2>
+        <p class="lead">Agent sessions tend to scatter across terminal tabs, while the context they need lives in other apps: what was said in a meeting, what the wiki says, what is on the calendar. soguem puts them in one place, and one local server owns all of it, so the Mac app, your phone and the CLI always see the same session.</p>
+      </div>
+    </section>
+
+    <section class="band" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="headline" id="features-title">Everything around the session.</h2>
+          <p class="lead">Each tab is a module, and onboarding asks which ones to turn on.</p>
+        </div>
+        <ul class="feature-grid">
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
+            <h3>Sessions</h3>
+            <p>Open Claude Code and Antigravity sessions in a folder, a repo or a fresh worktree. Sessions already running in your terminal show up too, and you can take them over.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            <h3>Phone remote</h3>
+            <p>An iPhone and iPad web app opens, continues and approves sessions over your tailnet, with Web Push for anything waiting on you.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+            <h3>Meetings</h3>
+            <p>Records the call, transcribes it and labels speakers on the Mac, then has an agent write the summary note. Audio never leaves the machine.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
+            <h3>Wiki and knowledge search</h3>
+            <p>Reads and searches a wiki vault and shows its link graph. The wiki, meetings and past sessions share one index that agents can query.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+            <h3>Calendar</h3>
+            <p>Shows ICS feeds by week and reminds you when a meeting starts.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>
+            <h3>Git</h3>
+            <p>Pick lines to commit, switch branches, read history, pull and push.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>
+            <h3>Tools beside the chat</h3>
+            <p>A built-in browser you share with the session, Android emulator and iOS Simulator screens, and Mac app control through the accessibility tree.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>
+            <h3>Generated UI</h3>
+            <p>Sessions can answer with diagrams, charts, calculators and tables drawn inline.</p>
+          </li>
+          <li class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            <h3>Usage</h3>
+            <p>Plan limits and daily token counts for each agent in one tab.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="headline" id="how-title">One server owns the state.</h2>
+          <p class="lead"><code class="ui-code-chip">soguem-server</code> is a Bun daemon that runs as a launchd agent. It stays up when you quit the app, and every window, phone and script is a client of it.</p>
+        </div>
+        <figure class="diagram">
+          <img class="skin-light" src="images/architecture-light.svg" width="1000" height="514" alt="Architecture: the macOS app, phone web app and soguem CLI connect to soguem-server, which runs modules on a session engine and knowledge index over a bundled PostgreSQL, launches Claude Code and Antigravity through drivers, and calls on-device models.">
+          <img class="skin-dark" src="images/architecture-dark.svg" width="1000" height="514" alt="" aria-hidden="true">
+        </figure>
+        <ul class="point-grid">
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            <h3>A bundled database</h3>
+            <p>Sessions, meetings and the knowledge index live in PostgreSQL with pgvector and pg_textsearch. The CLI wakes the server when it is down.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14v4"/><path d="M18 5a2 2 0 00-2-2H4a2 2 0 00-2 2v7a2 2 0 002 2h7"/><path d="M7 18h4"/><rect x="15" y="9" width="7" height="12" rx="2"/></svg>
+            <h3>Every UI is a client</h3>
+            <p>The Mac window and the phone web app speak the same gateway protocol, and the CLI calls the server over local HTTP.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
+            <h3>Agents behind drivers</h3>
+            <p><code class="ui-code-chip">drivers/claude</code> runs the <code class="ui-code-chip">claude</code> CLI with stream-json, and <code class="ui-code-chip">drivers/agy</code> runs <code class="ui-code-chip">agy acp</code>. Nothing else knows which agent it is talking to.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+            <h3>Features are modules</h3>
+            <p>Each tab has a server half and a client half, listed in one catalog. Turn off what you do not use.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+            <h3>Models run on the Mac</h3>
+            <p>llama.cpp for embeddings and reranking, mlx-whisper for transcription and sherpa-onnx for speaker labels.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>
+            <h3>Skill packs</h3>
+            <p>Bundled packs teach agents the design system, the wiki, meetings and the calendar. <code class="ui-code-chip">soguem packs</code> links them into terminal agents too.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="headline" id="privacy-title">Stays on your Mac.</h2>
+          <p class="lead">The server, the database and the models all run on your Mac.</p>
+        </div>
+        <ul class="point-grid">
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <h3>Local audio and models</h3>
+            <p>Meetings are recorded, transcribed and labeled on the Mac. Models download on first use and run on the device.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Your tailnet only</h3>
+            <p>The phone listener binds to <code class="ui-code-chip">127.0.0.1</code> and is reached through <code class="ui-code-chip">tailscale serve</code>, with a pairing code and the tailnet logins you allow.</p>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>
+            <h3>Your own agent accounts</h3>
+            <p>soguem launches only the agent CLIs you installed and signed in to yourself, so their use stays under each provider's terms.</p>
+          </li>
+        </ul>
+        <p class="aside">Some features rely on undocumented Claude Code and Antigravity interfaces, so an update to either can change or break them. <a class="ui-link" href="https://github.com/ParkJin0318/soguem#security-and-privacy">Read the security and privacy notes</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="headline" id="install-title">Install the latest release.</h2>
+          <p class="lead">Download the newest build from GitHub Releases with the GitHub CLI and unpack it into Applications. After that, the app checks the same releases for updates.</p>
+        </div>
+        <div class="install">
+          <div class="install-needs">
+            <h3>You need</h3>
+            <ul class="checklist">
+              <li>An Apple silicon Mac on macOS 15 or later</li>
+              <li>Claude Code or Antigravity, installed and signed in</li>
+              <li>The GitHub CLI, signed in with <code class="ui-code-chip">gh auth login</code></li>
+              <li>Tailscale, if you want the phone remote</li>
+            </ul>
+            <p>On first launch, onboarding asks which agents and modules to turn on and links the <code class="ui-code-chip">soguem</code> CLI to <code class="ui-code-chip">~/.local/bin</code>.</p>
+            <p>Release builds are signed with a self-signed certificate and are not notarized by Apple. <a class="ui-link" href="https://github.com/ParkJin0318/soguem/releases">All releases</a> · <a class="ui-link" href="https://github.com/ParkJin0318/soguem#build-from-source">Build from source</a></p>
+          </div>
+          <div class="code">
+            <div class="code-bar">
+              <span class="code-title">Terminal</span>
+              <button class="ui-icon-button" type="button" data-copy="install-commands" aria-label="Copy commands" title="Copy commands">
+                <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+<pre id="install-commands"><code>cd "$(mktemp -d)" &amp;&amp;
+gh release download -R ParkJin0318/soguem -p 'soguem-*.zip' &amp;&amp;
+ditto -x -k soguem-*.zip /Applications &amp;&amp;
+open /Applications/soguem.app</code></pre>
+            <span class="visually-hidden" role="status" data-copy-status></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-row">
+        <span class="brand">
+          <svg class="mascot" viewBox="0 0 48 48" aria-hidden="true">
+            <ellipse class="mascot-shadow" cx="24" cy="43.4" rx="13" ry="2.1"/>
+            <path class="mascot-body" d="M24 9.6 C34.2 9.6 41.4 18.4 42.3 28.2 C43 35.6 36.8 40.4 24 40.4 C11.2 40.4 5 35.6 5.7 28.2 C6.6 18.4 13.8 9.6 24 9.6 Z"/>
+            <ellipse class="mascot-eye" cx="18.4" cy="26" rx="2.6" ry="3.4"/>
+            <ellipse class="mascot-eye" cx="29.6" cy="26" rx="2.6" ry="3.4"/>
+          </svg>
+          <span>soguem</span>
+        </span>
+        <nav class="foot-nav" aria-label="Project">
+          <a href="https://github.com/ParkJin0318/soguem">GitHub</a>
+          <a href="https://github.com/ParkJin0318/soguem#readme">README</a>
+          <a href="https://github.com/ParkJin0318/soguem/releases">Releases</a>
+          <a href="https://github.com/ParkJin0318/soguem/blob/main/LICENSE">MIT License</a>
+        </nav>
+      </div>
+      <p class="foot-legal">soguem is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic or Google. Claude and Claude Code are trademarks of Anthropic, PBC, Antigravity is a Google product, and other names belong to their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -23,7 +23,10 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/screenshot.png" width="800" alt="soguem new session screen: a sidebar with tabs and running sessions, and a folder picker asking where to start">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-dark.png">
+    <img src=".github/assets/screenshot.png" width="800" alt="soguem new session screen: a sidebar with tabs and running sessions, and a folder picker asking where to start">
+  </picture>
 </p>
 
 ## Why soguem
@@ -62,12 +65,33 @@ Agent sessions tend to scatter across terminal tabs, and the context they need (
 
 - An Apple silicon Mac on macOS 15 or later
 - At least one agent CLI, installed and signed in: [Claude Code](https://claude.com/claude-code) or Antigravity (`agy`)
-- To build: [Bun](https://bun.sh) 1.4, Node.js 24 and the Xcode Command Line Tools
+- The [GitHub CLI](https://cli.github.com), signed in with `gh auth login`. The install command below and the app's updater download releases with it
+- To build from source: [Bun](https://bun.sh) 1.4, Node.js 24 and the Xcode Command Line Tools
 - Optional: [Tailscale](https://tailscale.com) for the phone remote, and [Homebrew](https://brew.sh) so setup can install llama.cpp, uv and ffmpeg when you turn on knowledge search or transcription
 
 ## Install
 
-Build and install from source:
+Install the latest build from [GitHub Releases](https://github.com/ParkJin0318/soguem/releases/latest):
+
+```sh
+cd "$(mktemp -d)" &&
+gh release download -R ParkJin0318/soguem -p 'soguem-*.zip' &&
+ditto -x -k soguem-*.zip /Applications &&
+open /Applications/soguem.app
+```
+
+You only do this once. After that, the app checks the same releases for updates. Release builds are self-signed and not notarized (see [Security and privacy](#security-and-privacy)).
+
+On first launch, onboarding asks which agents and modules to turn on and sets up what they need. The app also links the CLI to `~/.local/bin/soguem`:
+
+```sh
+soguem doctor                 # check the server, proxy, CA and tools
+soguem knowledge search "…"   # search the wiki, meetings and past sessions
+soguem meeting list           # recorded meetings
+soguem commands               # everything else
+```
+
+### Build from source
 
 ```sh
 git clone https://github.com/ParkJin0318/soguem.git
@@ -81,15 +105,6 @@ scripts/install-app.sh             # build, sign and replace /Applications/sogue
 ```
 
 Quit soguem before installing. The install scripts stop the server and copy the database to `~/soguem-backup` first (the last three copies are kept).
-
-On first launch, onboarding asks which agents and modules to turn on and sets up what they need. The app also links the CLI to `~/.local/bin/soguem`:
-
-```sh
-soguem doctor                 # check the server, proxy, CA and tools
-soguem knowledge search "…"   # search the wiki, meetings and past sessions
-soguem meeting list           # recorded meetings
-soguem commands               # everything else
-```
 
 ### Phone remote without the app
 

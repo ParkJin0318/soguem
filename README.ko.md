@@ -23,7 +23,10 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/screenshot.png" width="800" alt="soguem 새 세션 화면: 탭과 실행 중인 세션이 있는 사이드바, 어디에서 시작할지 묻는 폴더 고르기">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-dark.png">
+    <img src=".github/assets/screenshot.png" width="800" alt="soguem 새 세션 화면: 탭과 실행 중인 세션이 있는 사이드바, 어디에서 시작할지 묻는 폴더 고르기">
+  </picture>
 </p>
 
 ## 왜 soguem 인가
@@ -62,12 +65,33 @@
 
 - macOS 15 이상의 Apple silicon 맥
 - 에이전트 CLI 하나 이상(설치하고 로그인한 것): [Claude Code](https://claude.com/claude-code) 또는 Antigravity(`agy`)
-- 빌드: [Bun](https://bun.sh) 1.4, Node.js 24, Xcode Command Line Tools
+- [GitHub CLI](https://cli.github.com)(`gh auth login` 으로 로그인한 것). 아래 설치 명령과 앱의 업데이터가 이것으로 릴리스를 받는다
+- 소스 빌드: [Bun](https://bun.sh) 1.4, Node.js 24, Xcode Command Line Tools
 - 선택: 폰 원격에는 [Tailscale](https://tailscale.com), 지식 검색·전사를 켤 때 llama.cpp·uv·ffmpeg 를 설치하는 데 [Homebrew](https://brew.sh)
 
 ## 설치
 
-소스에서 빌드해 설치한다.
+[GitHub Releases](https://github.com/ParkJin0318/soguem/releases/latest) 의 최신 빌드를 설치한다.
+
+```sh
+cd "$(mktemp -d)" &&
+gh release download -R ParkJin0318/soguem -p 'soguem-*.zip' &&
+ditto -x -k soguem-*.zip /Applications &&
+open /Applications/soguem.app
+```
+
+한 번만 하면 된다. 그 뒤로는 앱이 같은 릴리스에서 업데이트를 확인한다. 릴리스 빌드는 자체 서명이고 공증을 받지 않았다([보안과 개인정보](#보안과-개인정보) 참고).
+
+처음 열면 온보딩이 켤 에이전트와 모듈을 묻고 필요한 것을 설치한다. 앱은 CLI 를 `~/.local/bin/soguem` 에 링크한다.
+
+```sh
+soguem doctor                 # 서버·프록시·CA·도구 진단
+soguem knowledge search "…"   # 위키·미팅·지난 세션 검색
+soguem meeting list           # 녹음한 미팅
+soguem commands               # 나머지 전부
+```
+
+### 소스에서 빌드하기
 
 ```sh
 git clone https://github.com/ParkJin0318/soguem.git
@@ -81,15 +105,6 @@ scripts/install-app.sh             # 빌드·서명하고 /Applications/soguem.a
 ```
 
 설치 전에 soguem 을 종료한다. 설치 스크립트는 서버를 내리고 DB 를 `~/soguem-backup` 에 먼저 복사한다(최근 3개만 남긴다).
-
-처음 열면 온보딩이 켤 에이전트와 모듈을 묻고 필요한 것을 설치한다. 앱은 CLI 를 `~/.local/bin/soguem` 에 링크한다.
-
-```sh
-soguem doctor                 # 서버·프록시·CA·도구 진단
-soguem knowledge search "…"   # 위키·미팅·지난 세션 검색
-soguem meeting list           # 녹음한 미팅
-soguem commands               # 나머지 전부
-```
 
 ### 앱 없이 폰 원격 쓰기
 

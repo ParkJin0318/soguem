@@ -14,6 +14,13 @@
       "runtimeArgs": ["vite", "--host", "127.0.0.1", "--port", "5174"],
       "cwd": "client/pwa",
       "port": 5174
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5175", "--bind", "127.0.0.1"],
+      "cwd": "site",
+      "port": 5175
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "name": "soguem-client-shell",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "soguem 클라이언트 창 — Electron. 서버에 붙어 창·알림·위젯·캡처를 맡고 도메인 로직은 없다",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "bun build main.ts --target node --format cjs --external electron --outfile dist/main.cjs && bun build preload.ts --target node --format cjs --external electron --outfile dist/preload.cjs",
+    "dev": "bun run build && bash scripts/sign-electron.sh && SOGUEM_UI_URL=http://localhost:5173 electron .",
+    "start": "bun run build && bash scripts/sign-electron.sh && electron .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "electron": "^45.4.1",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+
+for candidate in "$SOGUEM_CLI_BIN" "$HOME/.local/bin/soguem" "$HOME/Library/Application Support/soguem/server/bin/soguem"; do
+  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+    exec "$candidate" "$@"
+  fi
+done
+
+echo "error: soguem 실행 파일을 찾을 수 없습니다." >&2
+echo "hint:  CLI 는 soguem 서버가 깝니다 — soguem 앱을 한 번 열어 주십시오(앱이 없는 맥은 soguem 레포의 scripts/install-server.sh)." >&2
+exit 127

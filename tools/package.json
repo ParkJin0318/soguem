@@ -1,0 +1,21 @@
+{
+  "name": "soguem-tools",
+  "version": "0.7.2",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "soguem 도구 — CLI 와 MCP. 앱 데이터와 vault 도구는 soguem 서버에 붙는다",
+  "bin": {
+    "soguem": "./dist/soguem"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "build": "bun build src/cli.ts --compile --outfile dist/soguem",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7.0.2"
+  }
+}

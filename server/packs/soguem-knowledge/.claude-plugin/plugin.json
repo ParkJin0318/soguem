@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-knowledge",
+  "displayName": "soguem-knowledge (soguem 앱의 지식 검색)",
+  "version": "0.1.0",
+  "description": "soguem 앱의 지식 검색(위키·미팅·세션을 한 색인에)을 `soguem knowledge` 로 쓰는 스킬. 앱 세션에는 같은 검색이 도구(mcp__knowledge__*)로 실린다. vault(vault.json 이 있는 레포)의 쪽 쓰기 절차(쓰기·디자인·도표·추출·전사 스킬과 쓰기·검토·반영 에이전트)와, 쪽을 쓴 직후 검증하고 커밋 전 검사를 까는 훅도 함께 싣는다. 지식 검색 바탕이 싣는다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "knowledge",
+    "search",
+    "rag",
+    "cli"
+  ],
+  "license": "MIT"
+}

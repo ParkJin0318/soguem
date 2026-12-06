@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<link href="sqlite.css" rel="stylesheet">
+<title>SQLite FTS5 Extension</title>
+<!-- path= -->
+</head>
+<body>
+<div class=nosearch>
+<a href="index.html">
+<img class="logo" src="images/sqlite370_banner.svg" alt="SQLite" border="0">
+</a>
+<div><!-- IE hack to prevent disappearing logo --></div>
+<div class="tagline desktoponly">
+Small. Fast. Reliable.<br>Choose any three.
+</div>
+<div class="menu mainmenu">
+<ul>
+<li><a href="index.html">Home</a>
+<li class='mobileonly'><a href="javascript:void(0)" onclick='toggle_div("submenu")'>Menu</a>
+<li class='wideonly'><a href='about.html'>About</a>
+<li class='desktoponly'><a href="docs.html">Documentation</a>
+<li class='desktoponly'><a href="download.html">Download</a>
+<li class='wideonly'><a href='copyright.html'>License</a>
+<li class='desktoponly'><a href="support.html">Support</a>
+<li class='desktoponly'><a href="prosupport.html">Purchase</a>
+<li class='search' id='search_menubutton'>
+<a href="javascript:void(0)" onclick='toggle_search()'>Search</a>
+</ul>
+</div>
+<div class="menu submenu" id="submenu">
+<ul>
+<li><a href='about.html'>About</a>
+<li><a href='docs.html'>Documentation</a>
+<li><a href='download.html'>Download</a>
+<li><a href='support.html'>Support</a>
+<li><a href='prosupport.html'>Purchase</a>
+</ul>
+</div>
+<div class="searchmenu" id="searchmenu">
+<form method="GET" action="search">
+<select name="s" id="searchtype">
+<option value="d">Search Documentation</option>
+<option value="c">Search Changelog</option>
+</select>
+<input type="text" name="q" id="searchbox" value="">
+<input type="submit" value="Go">
+</form>
+</div>
+</div>
+
+</p><a name="external_content_tables"></a>
+<h3 tags="FTS5 external content tables" id="external_content_tables"><span>4.4.3. </span>External Content Tables</h3>
+
+<p> An external content FTS5 table is created by setting the content
+option to the name of a table, virtual table or view (hereafter the "content
+table") within the same database. Whenever column values are required by
+FTS5, it queries the content table as follows, with the rowid of the row
+for which values are required bound to the SQL variable:
+
+</p><div class="codeblock"><pre>SELECT &lt;content_rowid&gt;, &lt;cols&gt; FROM &lt;content&gt; WHERE &lt;content_rowid&gt; = ?;
+</pre></div>
+
+<p> In the above, &lt;content&gt; is replaced by the name of the content table.
+By default, &lt;content_rowid&gt; is replaced by the literal text "rowid". Or,
+if the "content_rowid" option is set within the CREATE VIRTUAL TABLE statement,
+by the value of that option. &lt;cols&gt; is replaced by a comma-separated list
+of the FTS5 table column names. For example:
+
+</p><div class="codeblock"><pre><i>-- If the database schema is: </i>
+CREATE TABLE t1 (a, b, c, d INTEGER PRIMARY KEY);
+CREATE VIRTUAL TABLE ft USING fts5(a, c, content=t1, content_rowid=d);
+
+<i>-- Fts5 may issue queries such as:</i>
+SELECT d, a, c FROM t1 WHERE d = ?;
+</pre></div>
+
+<p> The content table may also be queried as follows:
+
+</p><div class="codeblock"><pre>SELECT &lt;content_rowid&gt;, &lt;cols&gt; FROM &lt;content&gt; ORDER BY &lt;content_rowid&gt; ASC;
+SELECT &lt;content_rowid&gt;, &lt;cols&gt; FROM &lt;content&gt; ORDER BY &lt;content_rowid&gt; DESC;
+</pre></div>
+
+<p> It is still the responsibility of the user to ensure that the contents of
+an external content FTS5 table are kept up to date with the content table.
+One way to do this is with triggers. For example:
+
+</p><div class="codeblock"><pre><i>-- Create a table. And an external content fts5 table to index it.</i>
+CREATE TABLE t1(a INTEGER PRIMARY KEY, b, c);
+CREATE VIRTUAL TABLE fts_idx USING fts5(b, c, content='t1', content_rowid='a');
+
+<i>-- Triggers to keep the FTS index up to date.</i>
+CREATE TRIGGER t1_ai AFTER INSERT ON t1 BEGIN
+  INSERT INTO fts_idx(rowid, b, c) VALUES (new.a, new.b, new.c);
+END;
+CREATE TRIGGER t1_ad AFTER DELETE ON t1 BEGIN
+  INSERT INTO fts_idx(fts_idx, rowid, b, c) VALUES('delete', old.a, old.b, old.c);
+END;
+CREATE TRIGGER t1_au AFTER UPDATE ON t1 BEGIN
+  INSERT INTO fts_idx(fts_idx, rowid, b, c) VALUES('delete', old.a, old.b, old.c);
+  INSERT INTO fts_idx(rowid, b, c) VALUES (new.a, new.b, new.c);
+END;
+</pre></div>
+
+<p> Like contentless tables, external content tables do not support REPLACE
+conflict handling. Any operations that specify REPLACE conflict handling are
+handled using ABORT.
+
+</p><a name="external_content_table_pitfalls"></a>
+<h3 tags="FTS5 external content pitfalls" id="external_content_table_pitfalls"><span>4.4.4. </span>External Content Table Pitfalls</h3>
+
+<p>
+It is the responsibility of the user to ensure that an FTS5 external content
+table (one with a non-empty content= option) is kept consistent with the
+content table itself (the table named by the content= option). If these are
+allowed to become inconsistent, then the results of queries against the FTS5
+table may become unintuitive and appear inconsistent.
+
+</p><p>
+In these situations, the apparently inconsistent results produced by queries
+against the FTS5 external content table may be understood as follows:
+
+</p><ul>
+  <li><p> If the query does not use the full-text index - does not contain a 
+  MATCH operator or equivalent table-valued function syntax - then the
+  query is effectively passed through to the external content table. In
+  this case the contents of the FTS index have no effect on the results
+  of the query.
+
+  </p></li><li><p> If the query does use the full text index, then the FTS5 module
+  queries it for the set of rowid values corresponding to documents that match
+  the query. For each such rowid, it then runs a query similar to the following
+  to retrieve any required column values, where '?' is replaced by the rowid
+  value, and &lt;content&gt; and &lt;content_rowid&gt; by the values specified
+  for the content= and content_rowid= options:
+</p></li></ul>
+
+<div class="codeblock"><pre>SELECT &lt;content_rowid&gt;, &lt;cols&gt; FROM &lt;content&gt; WHERE &lt;content_rowid&gt; = ?;
+</pre></div>
+
+<p>
+For example, if a database is created using the following script:
+
+</p><div class="codeblock"><pre><i>-- Create and populate a table. </i>
+CREATE TABLE t1(a INTEGER PRIMARY KEY, t TEXT);
+INSERT INTO t1 VALUES(1, 'all that glitters');
+INSERT INTO t1 VALUES(2, 'is not gold');
+
+<i>-- Create an external content FTS5 table </i>
+CREATE VIRTUAL TABLE ft USING fts5(t, content='t1', content_rowid='a');
+</pre></div>
+
+<p>then the content table contains two rows, but the FTS index contains no
+entries corresponding to them. In this case the following queries will return
+inconsistent results as follows:
+
+</p><div class="codeblock"><pre><i>-- Returns 2 rows.  Because the query does not use the FTS index, it is</i>
+<i>-- effectively executed against table 't1' directly, and so returns</i>
+<i>-- both rows.</i>
+SELECT * FROM ft;
+
+<i>-- Returns 0 rows.  This query does use the FTS index, which currently</i>
+<i>-- contains no entries. So it returns 0 rows.</i>
+SELECT rowid, t FROM ft('gold')
+</pre></div>
+
+<p>
+Alternatively, if the database were created and populated as follows:
+
+</p><div class="codeblock"><pre><i>-- Create and populate a table. </i>
+CREATE TABLE t1(a INTEGER PRIMARY KEY, t TEXT);
+
+<i>-- Create an external content FTS5 table </i>
+CREATE VIRTUAL TABLE ft USING fts5(t, content='t1', content_rowid='a');
+INSERT INTO ft(rowid, t) VALUES(1, 'all that glitters');
+INSERT INTO ft(rowid, t) VALUES(2, 'is not gold');
+</pre></div>
+
+<p>then the content table is empty, but the FTS index contains entries for
+6 different tokens. In this case the following queries will return
+inconsistent results as follows:
+
+</p><div class="codeblock"><pre><i>-- Returns 0 rows.  Since it does not use the FTS index, the query is</i>
+<i>-- passed directly through to table 't1', which contains no data.</i>
+SELECT * FROM ft;
+
+<i>-- Returns 1 row. The "rowid" field of the returned row is 2, and</i>
+<i>-- the "t" field set to NULL. "t" is set to NULL because when the external</i>
+<i>-- content table "t1" was queried for the data associated with the row</i>
+<i>-- with a=2 ("a" is the content_rowid column), none could be found.</i>
+SELECT rowid, t FROM ft('gold')
+</pre></div>
+
+<p>As described in the previous section, triggers on the content table are
+a good way to ensure that an FTS5 external content table is kept consistent.
+However, triggers are only fired when rows are inserted, updated or deleted
+in the content table. This means that if, for example, a database is created
+as follows:
+
+</p><div class="codeblock"><pre><i>-- Create and populate a table. </i>
+CREATE TABLE t1(a INTEGER PRIMARY KEY, t TEXT);
+INSERT INTO t1 VALUES(1, 'all that glitters');
+INSERT INTO t1 VALUES(2, 'is not gold');
+
+<i>-- Create an external content FTS5 table </i>
+CREATE VIRTUAL TABLE ft USING fts5(t, content='t1', content_rowid='a');
+
+<i>-- Create triggers to keep the FTS5 table up to date</i>
+CREATE TRIGGER t1_ai AFTER INSERT ON t1 BEGIN
+  INSERT INTO ft(rowid, t) VALUES (new.a, new.t);
+END;
+&lt;similar triggers for update + delete&gt;
+</pre></div>
+
+<p>then the content table and external content FTS5 table are inconsistent, as
+creating the triggers does not copy existing rows from the content table
+into the FTS index. The triggers are only able to ensure that updates made to
+the content table after they are created are reflected in the FTS index.
+
+</p><p>In this, and any other situation where the FTS index and its content table
+have become inconsistent, the <a href="#the_rebuild_command">'rebuild'</a>
+command may be used to completely discard the contents of the FTS index and
+rebuild it based on the current contents of the content table.
+
+</p><h4 id="updates_and_deletes_on_contentless_tables"><span>4.4.4.1. </span>Updates and Deletes on Contentless Tables</h4>
+
+<p>Contentless tables do support UPDATE and DELETE statements, although they
+must be used with care. When a DELETE is executed against the contentless
+table, for each affected row the current values are retrieved by querying the
+content table as follows:
+
+</p><div class="codeblock"><pre>SELECT &lt;content_rowid&gt;, &lt;cols&gt; FROM &lt;content&gt; WHERE &lt;content_rowid&gt; = ?;
+</pre></div>
+
+<p>The values retrieved are then passed to the table's configured tokenizer,
+which extracts from them the list of tokens that need to be removed from the
+FTS index. If the retrieved values do not match the set of entries in the
+FTS index for the row, then some tokens may be left in the FTS index, leading
+to inconsistent query results later on.
+
+</p><p>In practice, this means that to delete a row from both the content table and
+the FTS5 external content table, the FTS5 table must be updated first (so that
+the content table row is still available to it).
+
+</p><p>In FTS5, an UPDATE statement is implemented as a DELETE followed by an
+INSERT of the new values. It follows that when UPDATEing a row in both the
+content table and FTS5 external content table, the FTS5 table must be
+updated first (again, so that the content table row is available to it).
+
+<a name="the_bm25_function"></a>
+<h3 tags="FTS5 bm25" id="the_bm25_function"><span>5.1.1. </span>The bm25() function</h3>
+
+<p> The built-in auxiliary function bm25() returns a real value indicating
+how well the current row matches the full-text query. The better the match,
+the numerically smaller the value returned. A query such as the following may
+be used to return matches in order from best to worst match:
+
+</p><div class="codeblock"><pre>SELECT * FROM ft WHERE ft MATCH ? ORDER BY bm25(ft)
+</pre></div>
+
+<p> In order to calculate a documents score, the full-text query is separated
+    into its component phrases. The bm25 score for document <i>D</i> and
+    query <i>Q</i> is then calculated as follows:
+
+</p><p> <img src="images/fts5_formula1.png" style="width:75ex;margin-left:5ex">
+
+</p><p> In the above, <i>nPhrase</i> is the number of phrases in the query.
+    <i>|D|</i> is the number of tokens in the current document, and
+    <i>avgdl</i> is the average number of tokens in all documents within the
+    FTS5 table.  <i>k<sub>1</sub></i> and <i>b</i> are both constants,
+    hard-coded at 1.2 and 0.75 respectively.
+
+</p><p> The "-1" term at the start of the formula is not found in most
+implementations of the BM25 algorithm. Without it, a better match is assigned
+a numerically higher BM25 score. Since the default sorting order is
+"ascending", this means that appending "ORDER BY bm25(ft)" to a query would
+cause results to be returned in order from worst to best. The "DESC" keyword
+would be required in order to return the best matches first. In order to
+avoid this pitfall, the FTS5 implementation of BM25 multiplies the result
+by -1 before returning it, ensuring that better matches are assigned
+numerically lower scores.
+
+</p><p> <i>IDF(q<sub>i</sub>)</i> is the inverse-document-frequency of query
+    phrase <i>i</i>. It is calculated as follows, where <i>N</i> is the total
+    number of rows in the FTS5 table and <i>n(q<sub>i</sub>)</i> is the total
+    number of rows that contain at least one instance of phrase <i>i</i>:
+
+</p><p> <img src="images/fts5_formula2.png" style="width:75ex;margin-left:5ex">
+
+</p><p> Finally, <i>f(q<sub>i</sub>,D)</i> is the phrase frequency of phrase
+<i>i</i>. By default, this is simply the number of occurrences of the phrase
+within the current row. However, by passing extra real value arguments to
+the bm25() SQL function, each column of the table may be assigned a different
+weight and the phrase frequency calculated as follows:
+
+</p><p> <img src="images/fts5_formula3.png" style="width:75ex;margin-left:5ex">
+
+</p><p> where <i>w<sub>c</sub></i> is the weight assigned to column <i>c</i> and
+<i>n(q<sub>i</sub>,c)</i> is the number of occurrences of phrase <i>i</i> in
+column <i>c</i> of the current row. The first argument passed to bm25()
+following the table name is the weight assigned to the leftmost column of
+the FTS5 table. The second is the weight assigned to the second leftmost
+column, and so on. If there are not enough arguments for all table columns,
+remaining columns are assigned a weight of 1.0. If there are too many
+trailing arguments, the extras are ignored. For example:
+
+</p><div class="codeblock"><pre><i>-- Assuming the following schema:</i>
+CREATE VIRTUAL TABLE email USING fts5(sender, title, body);
+
+<i>-- Return results in bm25 order, with each phrase hit in the "sender"</i>
+<i>-- column considered the equal of 10 hits in the "body" column, and</i>
+<i>-- each hit in the "title" column considered as valuable as 5 hits in</i>
+<i>-- the "body" column.</i>
+SELECT * FROM email WHERE email MATCH ? ORDER BY bm25(email, 10.0, 5.0);
+</pre></div>
+
+<p>Refer to wikipedia for
+<a href="https://en.wikipedia.org/wiki/Okapi_BM25">more information regarding
+BM25</a> and its variants.
+
+</p><a name="the_highlight_function"></a>
+</p><h3 id="segment_b_tree_format"><span>9.2.4. </span>Segment B-Tree Format</h3>
+
+<h4 id="the_key_doclist_format"><span>9.2.4.1. </span>The Key/Doclist Format</h4>
+
+<p>The key/doclist format is a format used to store a series of keys (document
+terms or term prefixes prefixed by a single character to identify the specific
+index to which they belong) in sorted order, each with their associated
+doclist. The format consists of alternating keys and doclists packed together.
+
+</p><p>The first key is stored as:
+</p><ul>
+  <li> A varint indicating the number of bytes in the key (N), followed by
+  </li><li> The key data itself (N bytes).
+</li></ul>
+
+<p>Each subsequent key is stored as:
+</p><ul>
+  <li> A varint indicating the size of the prefix that the key has in common
+       with the previous key in bytes,
+  </li><li> A varint indicating the number of bytes in the key following the
+       common prefix (N), followed by
+  </li><li> The key suffix data itself (N bytes).
+</li></ul>
+
+<p>For example, if the first two keys in an FTS5 key/doclist record are
+"0challenger" and "0chandelier", then the first key is stored as varint 11
+followed by the 11 bytes "0challenger", and the second key is stored as varints
+4 and 7, followed by the 7 bytes "ndelier".
+
+</p><center><div style="max-width:967px;"><svg xmlns='http://www.w3.org/2000/svg' style='font-size:initial;' class="pikchr" viewBox="0 0 967.622 136.8" data-pikchr-date="20250319161943">
+<path d="M68.6304,82.8L97.4304,82.8L97.4304,54L68.6304,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M97.4304,82.8L155.03,82.8L155.03,54L97.4304,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M155.03,82.8L443.03,82.8L443.03,54L155.03,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="299.03" y="68.4" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">doclist 0</text>
+<path d="M443.03,82.8L471.83,82.8L471.83,54L443.03,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M471.83,82.8L500.63,82.8L500.63,54L471.83,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M500.63,82.8L543.83,82.8L543.83,54L500.63,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M543.83,82.8L831.83,82.8L831.83,54L543.83,54Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="687.83" y="68.4" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">doclist 1</text>
+<text x="898.646" y="68.4" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key/doclist 2...</text>
+<path d="M831.83,54L889.43,54"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M831.83,82.8L889.43,82.8"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="126.23" y="119.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key 0 data</text>
+<polygon points="126.23,82.8 130.55,94.32 121.91,94.32" style="fill:rgb(0,0,0)"/>
+<path d="M126.23,104.4L126.23,88.56"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="83.0304" y="17.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key 0 size (varint)</text>
+<polygon points="83.0304,54 78.7104,42.48 87.3504,42.48" style="fill:rgb(0,0,0)"/>
+<path d="M83.0304,32.4L83.0304,48.24"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="363.83" y="119.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key 1 prefix size (varint)</text>
+<polygon points="457.43,82.8 447.177,89.5998 445.234,81.181" style="fill:rgb(0,0,0)"/>
+<path d="M363.83,104.4L451.818,84.0952"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="486.23" y="17.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key 1 suffix size (varint)</text>
+<polygon points="486.23,54 481.91,42.48 490.55,42.48" style="fill:rgb(0,0,0)"/>
+<path d="M486.23,32.4L486.23,48.24"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="591.466" y="119.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">key 1 prefix data</text>
+<polygon points="522.23,82.8 534.514,82.107 531.941,90.3549" style="fill:rgb(0,0,0)"/>
+<path d="M591.466,104.4L527.729,84.5155"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+</svg>
+</div>
+<p><i>Figure 1 - Term/Doclist Format
+</i></p></center>
+</body></html>

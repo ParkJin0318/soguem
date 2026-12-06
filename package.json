@@ -1,0 +1,20 @@
+{
+  "name": "soguem",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "client/app",
+    "client/shell",
+    "client/pwa"
+  ],
+  "scripts": {
+    "test": "bun test ./shared ./drivers ./server ./client ./tests ./addons",
+    "typecheck": "tsc -p server && tsc -p client/app && tsc -p client/shell && tsc -p client/pwa",
+    "build": "cd client/app && bun run build",
+    "build:pwa": "cd client/pwa && bun run build"
+  },
+  "allowScripts": {
+    "fsevents": false
+  }
+}

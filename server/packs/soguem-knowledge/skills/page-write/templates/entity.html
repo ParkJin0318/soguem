@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{이름 그대로}</title>
+<meta name="description" content="{누가 만든 무엇인지 한 문장과, 이 위키의 source 들에서 어떤 자리로 나오는지}">
+<meta name="kb:type" content="entity">
+<meta name="kb:created" content="{오늘 YYYY-MM-DD}">
+<meta name="kb:updated" content="{오늘 YYYY-MM-DD}">
+<link rel="stylesheet" href="../kb.css">
+</head>
+<body>
+<article>
+<h1>{title 과 같게}</h1>
+<p>{무엇인지 두세 문장: 누가 언제 낸 어떤 갈래의 것인지, 크기·판 같은 이름표.}</p>
+<h2 id="{영문-slug}">{주제 절 이름(모델 크기 · 한국어 검색 점수 · 쓰는 법 …)}</h2>
+<p>{source 가 말하는 사실.} <small class="refs"><a href="../sources/{근거}.html">{근거 source 쪽 제목}</a></small></p>
+<h2 id="{source-slug}">{source 이름} 에서</h2>
+<p>{source 마다 이 개체를 어떻게 쓰고 무엇을 말하는지. source 가 여럿일 때 이렇게 나눈다} <small class="refs"><a href="../sources/{근거}.html">{근거 source 쪽 제목}</a></small></p>
+<h2 id="related">이어진 쪽</h2>
+<ul>
+<li><a rel="{part-of|uses|depends-on|example-of}" href="../concepts/{x}.html">{x 의 제목}</a> — {관계 한 줄}</li>
+</ul>
+</article>
+</body>
+</html>

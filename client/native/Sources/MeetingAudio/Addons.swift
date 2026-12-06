@@ -1,0 +1,1 @@
+../../../../addons/native/Addons.swift

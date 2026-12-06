@@ -1,0 +1,70 @@
+.mascot {
+  flex: none; align-self: flex-start; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  margin-inline-start: calc(-1 * var(--spacing-1)); margin-block-end: var(--spacing-2); border-radius: var(--radius-full);
+}
+.mascot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.mascot-stage { position: relative; display: block; width: 100%; height: 100%; }
+.mascot-part { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+
+.mascot-shadow { fill: var(--mascot-shadow); transform-origin: 50% 90.4167%; }
+.mascot-body { fill: var(--mascot-body); transition: fill var(--duration-pop) var(--ease-move); }
+.mascot-eye { fill: var(--mascot-eye); }
+.mascot-eye-line { fill: none; stroke: var(--mascot-eye); stroke-width: 1.8; stroke-linecap: round; }
+
+.mascot-figure { transform-origin: 50% 84.1667%; }
+.mascot[data-gesture="breathe"] .mascot-figure { animation: mascot-breathe 3.6s ease-in-out; }
+.mascot[data-gesture="breathe"] .mascot-shadow { animation: mascot-shadow 3.6s ease-in-out; }
+@keyframes mascot-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.965); } }
+@keyframes mascot-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.04); } }
+
+.mascot-blink { transform-origin: 50% 54.1667%; }
+.mascot[data-gesture="blink"] .mascot-blink { animation: mascot-blink 0.24s ease-in-out; }
+@keyframes mascot-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.12); } }
+.mascot-gaze { transition: transform var(--duration-pop) var(--ease-move); }
+.mascot[data-gesture="look"] .mascot-gaze { animation: mascot-look 4.2s ease-in-out; }
+@keyframes mascot-look { 0%, 100% { transform: translate(0, 0); } 16%, 42% { transform: translate(-2.9167%, 0.4167%); } 60%, 86% { transform: translate(2.9167%, -0.625%); } }
+
+.mascot-eyes-happy { opacity: 0; transition: opacity var(--duration-pop) var(--ease-move); }
+.mascot-eyes-open { transform-origin: 50% 61.25%; transition: opacity var(--duration-pop) var(--ease-move), transform var(--duration-pop) var(--ease-move); }
+.mascot[data-mood="done"] .mascot-eyes-open { opacity: 0; }
+.mascot[data-mood="done"] .mascot-eyes-happy { opacity: 1; }
+
+.mascot-prop { opacity: 0; transform: translateY(3.125%); transition: opacity var(--duration-pop) var(--ease-move), transform var(--duration-pop) var(--ease-move); }
+.mascot[data-mood="working"] .mascot-laptop,
+.mascot[data-mood="needs"] .mascot-alert,
+.mascot[data-mood="failed"] .mascot-drop,
+.mascot[data-mood="done"] .mascot-sparkles { opacity: 1; transform: none; }
+
+.mascot-lid { fill: var(--mascot-prop); stroke: var(--mascot-prop-edge); stroke-width: 0.5; }
+.mascot-base { fill: var(--mascot-prop-edge); }
+.mascot-bubble { fill: var(--mascot-spark); stroke: var(--mascot-spark-edge); stroke-width: 0.4; }
+.mascot-bang { fill: none; stroke: var(--mascot-spark-ink); stroke-width: 1.8; stroke-linecap: round; }
+.mascot-bang-dot { fill: var(--mascot-spark-ink); }
+.mascot-drop { fill: var(--mascot-drop); }
+.mascot-spark { fill: var(--mascot-spark); transform-origin: 84.5833% 17.5%; }
+.mascot-spark-small { transform-origin: 17.0833% 25.625%; }
+
+.mascot[data-mood="working"] .mascot-gaze { transform: translateY(3.75%); }
+.mascot[data-mood="working"] .mascot-figure { animation: mascot-type 0.46s ease-in-out infinite var(--loop-play-state, running); }
+@keyframes mascot-type { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(1.0417%) scale(1.012, 0.985); } }
+
+.mascot[data-mood="needs"] .mascot-figure { animation: mascot-bounce 2.8s ease-in-out infinite var(--loop-play-state, running); }
+.mascot[data-mood="needs"] .mascot-shadow { animation: mascot-bounce-shadow 2.8s ease-in-out infinite var(--loop-play-state, running); }
+.mascot[data-mood="needs"] .mascot-gaze { transform: translateY(-1.25%); }
+@keyframes mascot-bounce { 0%, 62%, 100% { transform: translateY(0) scale(1, 1); } 70% { transform: translateY(0) scale(1.05, 0.94); } 80% { transform: translateY(-6.6667%) scale(0.98, 1.03); } 90% { transform: translateY(0) scale(1, 1); } }
+@keyframes mascot-bounce-shadow { 0%, 70%, 90%, 100% { transform: scaleX(1); opacity: 1; } 80% { transform: scaleX(0.78); opacity: 0.6; } }
+
+.mascot[data-mood="failed"] .mascot-eyes-open { transform: translateY(1.6667%) scaleY(0.62); }
+.mascot[data-mood="failed"] .mascot-drop { animation: mascot-drip 2.6s ease-in infinite var(--loop-play-state, running); }
+@keyframes mascot-drip { 0% { opacity: 0; transform: translateY(-2.0833%); } 20% { opacity: 1; } 80% { opacity: 1; transform: translateY(5.4167%); } 100% { opacity: 0; transform: translateY(6.6667%); } }
+
+.mascot[data-mood="done"] .mascot-spark { animation: mascot-twinkle 1.8s ease-in-out infinite var(--loop-play-state, running); }
+.mascot[data-mood="done"] .mascot-spark-small { animation-delay: -0.9s; }
+@keyframes mascot-twinkle { 0%, 100% { transform: scale(0.7); opacity: 0.55; } 50% { transform: scale(1); opacity: 1; } }
+
+.mascot-hop[data-hopping] { transform-origin: 50% 84.1667%; animation: mascot-hop 0.56s ease-in-out; }
+@keyframes mascot-hop { 0% { transform: none; } 18% { transform: scale(1.08, 0.9); } 50% { transform: translateY(-12.5%) scale(0.96, 1.05); } 82% { transform: translateY(0) scale(1.03, 0.97); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot * { animation: none !important; }
+}

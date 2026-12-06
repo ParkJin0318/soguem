@@ -1,0 +1,11 @@
+.reading-header { flex: none; padding-block: var(--spacing-4) var(--spacing-2); -webkit-app-region: drag; }
+.reading-header-row { display: flex; align-items: flex-start; gap: var(--spacing-3); }
+.reading-header-row > * { -webkit-app-region: no-drag; }
+.reading-heading { display: flex; flex-direction: column; gap: var(--spacing-0-5); flex: 1; min-width: 0; -webkit-app-region: drag; }
+.reading-heading > * { -webkit-app-region: no-drag; }
+.reading-title { display: flex; align-items: center; gap: var(--spacing-2); min-width: 0; }
+.reading-meta { display: flex; align-items: center; gap: var(--spacing-2); min-width: 0; }
+.reading-actions { flex: none; display: flex; align-items: center; gap: var(--spacing-2); }
+.reading-body { padding-block: var(--spacing-4) var(--spacing-6); display: flex; flex-direction: column; gap: var(--spacing-4); }
+
+.reading-collapsible-body { padding-top: var(--spacing-2); display: flex; flex-direction: column; gap: var(--spacing-0-5); }

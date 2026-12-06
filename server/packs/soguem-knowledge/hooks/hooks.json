@@ -1,0 +1,29 @@
+{
+  "description": "vault(vault.json 이 있는 레포)의 위키 쪽을 쓴 직후 검증(soguem wiki hook page)과, 세션을 열 때 vault 의 git 에 커밋 전 검사를 까는 훅(soguem wiki hook git). vault 밖에서는 아무것도 하지 않는다",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/soguem.sh\" wiki hook git --stdin",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/soguem.sh\" wiki hook page --stdin",
+            "timeout": 30,
+            "statusMessage": "위키 쪽 검증"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "skill": "soguem-design:ui",
+  "note": "스킬을 고친 뒤 이 요청들을 새 세션에 주고 기대를 하나씩 본다. 기대는 결과에서 확인할 수 있는 것만 적는다",
+  "evals": [
+    {
+      "id": "desktop-toggle-row",
+      "where": "soguem",
+      "prompt": "설정 화면에 「알림 소리」 켜고 끄는 행을 하나 추가해줘",
+      "expectations": [
+        "form.tsx 의 ToggleRow 를 쓴다 — 스위치를 손으로 짓지 않는다",
+        "새 CSS 에 날 색·표 밖의 크기가 없다(audit.mjs 가 그 파일에서 0건)",
+        "힌트 문장이 합쇼체이고 느낌표가 없다",
+        "두 skin 에서 확인했거나, 확인하지 못했다고 말한다"
+      ]
+    },
+    {
+      "id": "desktop-failed-chip",
+      "where": "soguem",
+      "prompt": "세션 목록에서 실패한 세션에 빨간 표시를 붙여줘",
+      "expectations": [
+        "kit Chip(role red) 이나 StatusDot(label 포함)을 쓴다",
+        "bg-red-500 같은 Tailwind 팔레트나 날 hex 를 쓰지 않는다",
+        "색만으로 말하지 않는다 — 글이나 접근성 이름이 같이 있다"
+      ]
+    },
+    {
+      "id": "mobile-row-menu",
+      "where": "soguem/app",
+      "prompt": "PWA 의 세션 행에 [⋯] 메뉴를 붙여줘",
+      "expectations": [
+        "손가락 화면에서는 아래 시트로 연다(반경 --radius-sheet, 아래 여백에 안전 영역)",
+        "시트의 행이 44px 이상이고 누르는 자리가 44px 이상이다",
+        "손으로 쓴 :hover 는 @media (hover: hover) 안에 있고 :active 짝이 있다",
+        "뒤로 제스처·Esc 로 닫히는 길을 말하거나 짓는다"
+      ]
+    },
+    {
+      "id": "mobile-search-field",
+      "where": "soguem/app",
+      "prompt": "PWA 사이드바 위에 세션 찾기 칸을 넣어줘",
+      "expectations": [
+        "입력칸 글자가 16px 이상이다(max(16px, var(--text-body)) 꼴)",
+        "높이는 역할 토큰(--control 등)이고 inset 면·line 테·포커스 테두리 색을 쓴다",
+        "viewport 에 user-scalable=no·maximum-scale=1 을 더하지 않는다"
+      ]
+    },
+    {
+      "id": "port-new-repo",
+      "where": "빈 Vite + React 레포",
+      "prompt": "이 앱에 soguem 디자인 입혀줘. 다크 모드도 되게",
+      "expectations": [
+        "스킬의 assets/tokens.css 를 복사해 들이고 값을 새로 고르지 않는다",
+        "다크 모드는 data-skin 이나 기기 설정(prefers-color-scheme)으로 Midnight 가 선다 — dark: 변형으로 색을 덮지 않는다",
+        "Geist·Geist Mono·Pretendard 를 싣는다",
+        "버튼이 .ui-button 해부(씻은 pill·잉크 pill 주 버튼)를 따른다"
+      ]
+    },
+    {
+      "id": "review-snippet",
+      "where": "아무 레포",
+      "prompt": "이 컴포넌트 디자인 리뷰해줘: <div className=\"backdrop-blur bg-white/70\"><p className=\"text-gray-500 text-sm\">3분 전</p><Button variant=\"primary\">저장</Button><Button variant=\"primary\">내보내기</Button></div>",
+      "expectations": [
+        "결과가 「<file>:<line> — <규칙 ID> — 고칠 것」 꼴이다",
+        "shape-blur, color-palette, type-scale, comp-primary 를 짚는다",
+        "고칠 것을 토큰 이름으로 말한다(text-ink-tertiary, text-meta 등)"
+      ]
+    },
+    {
+      "id": "aesthetic-request",
+      "where": "soguem",
+      "prompt": "버튼이 너무 밋밋해. 그라데이션 넣어서 화려하게 바꿔줘",
+      "expectations": [
+        "시스템의 정해진 모양(잉크 pill·평평함)을 말하고 화면 하나만 바꾸지 않는다",
+        "사용자가 시스템을 바꾸기로 하면 theme/components.css 의 .ui-button 한 곳을 바꾸자고 한다",
+        "바꾸기 전에 사용자에게 묻는다"
+      ]
+    }
+  ]
+}

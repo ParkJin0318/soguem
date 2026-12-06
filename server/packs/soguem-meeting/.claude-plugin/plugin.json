@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-meeting",
+  "displayName": "soguem-meeting (soguem 앱의 미팅)",
+  "version": "0.1.0",
+  "description": "soguem 앱이 녹음·정리한 미팅의 요약·전사를 `soguem meeting` 으로 읽고 고치는 스킬. 미팅 모듈이 켜질 때 앱이 싣는다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "meeting",
+    "transcript",
+    "cli"
+  ],
+  "license": "MIT"
+}

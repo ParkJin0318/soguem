@@ -1,0 +1,4 @@
+===== turn =====
+Message from another session in this app ("로그인 기기 목록 구현", id session-2):
+
+PR-1 머지됐어요. PR-2 시작해도 됩니다.

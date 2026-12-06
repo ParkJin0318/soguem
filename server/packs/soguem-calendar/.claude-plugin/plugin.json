@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-calendar",
+  "displayName": "soguem-calendar (soguem 앱의 일정)",
+  "version": "0.1.0",
+  "description": "soguem 앱이 받아 둔 일정을 `soguem calendar` 로 읽는 스킬. 캘린더 모듈이 켜질 때 앱이 싣는다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "calendar",
+    "cli"
+  ],
+  "license": "MIT"
+}

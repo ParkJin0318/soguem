@@ -1,0 +1,4 @@
+===== turn =====
+<system-reminder>
+The user restored the working tree to its state from before an earlier message in this conversation. 3 files changed on disk since your last turn. Re-read files before editing them; do not assume your earlier edits are still present.
+</system-reminder>

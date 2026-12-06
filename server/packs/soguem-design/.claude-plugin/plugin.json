@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-design",
+  "displayName": "soguem-design (디자인 시스템 지침)",
+  "version": "0.1.0",
+  "description": "soguem 디자인 시스템(Midnight·Daylight 토큰, 부품, 화면 짜임)으로 데스크톱 창과 폰·태블릿 화면을 짓고 점검하는 지침. 토큰 표와 다른 레포에 들이는 토큰 CSS 는 soguem 레포 소스에서 짓는다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "design-system",
+    "ui",
+    "tokens",
+    "mobile",
+    "desktop"
+  ],
+  "license": "MIT"
+}

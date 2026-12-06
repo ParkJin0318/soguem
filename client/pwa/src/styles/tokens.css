@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light dark;
+
+  --color-app: #fcfcfc;
+  --color-panel: #f5f5f5;
+  --color-card: #efefef;
+  --color-inset: #e9e9e9;
+  --color-control: #e3e3e3;
+  --color-menu: #ffffff;
+  --color-menu-hover: #1c1c1c0f;
+  --color-menu-active: #1c1c1c14;
+  --color-composer: #ffffff;
+  --color-composer-ring: #1c1c1c1f;
+
+  --color-hairline: #1c1c1c3d;
+  --color-edge: #1c1c1c1f;
+  --color-line: #1c1c1c1f;
+
+  --color-ink: #1c1c1c;
+  --color-ink-secondary: #1c1c1cad;
+  --color-ink-tertiary: #1c1c1ca6;
+
+  --color-hover: #1c1c1c0f;
+  --color-pressed: #1c1c1c14;
+  --color-raised: #1c1c1c1b;
+  --color-raised-hover: #1c1c1c1f;
+
+  --color-accent: #126fd4;
+  --color-accent-border: #1680f3;
+  --color-accent-text: #0b69cc;
+  --color-accent-ink: #ffffff;
+  --color-focus: #0b6dd3;
+
+  --color-bubble-user: #1c1c1c;
+  --color-bubble-user-ink: #fcfcfc;
+
+  --color-success: #006b3c;
+  --color-success-ink: #ffffff;
+  --color-success-muted: #006b3c1f;
+  --color-danger: #b8202b;
+  --color-danger-ink: #ffffff;
+  --color-danger-muted: #b8202b1f;
+  --color-warning: #8a5000;
+  --color-warning-ink: #ffffff;
+  --color-warning-muted: #8a50001f;
+  --color-info: #0a5db8;
+  --color-info-ink: #ffffff;
+  --color-info-muted: #0a5db81f;
+
+  --color-scrim: #00000080;
+  --color-syntax-background: #f5f5f5;
+
+  --shadow-menu: 0 10px 20px -3px rgb(28 28 28 / 0.1), 0 4px 6px -4px rgb(28 28 28 / 0.1);
+  --shadow-modal: 0 20px 32px -5px rgb(28 28 28 / 0.1), 0 8px 12px -6px rgb(28 28 28 / 0.1);
+  --shadow-float: 0 4px 12px -1px rgb(28 28 28 / 0.08), 0 2px 4px -2px rgb(28 28 28 / 0.06);
+  --shadow-composer: 0 2px 8px -1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.03), 0 0 0 1px rgb(28 28 28 / 0.04);
+
+  --mascot-body: var(--color-accent);
+  --mascot-eye: var(--color-accent-ink);
+  --mascot-spark: #f2a93b;
+  --mascot-spark-ink: #241400;
+
+  --font-sans: "Geist Variable", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "SF Mono", SFMono-Regular, ui-monospace, Menlo, "Pretendard Variable", monospace;
+  --font-weight-normal: 415;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-scale: calc(16 / 17);
+  --rem: calc(1rem * var(--text-scale));
+  --text-key: calc(0.6875 * var(--rem));
+  --text-meta: calc(0.8125 * var(--rem));
+  --text-body: calc(0.875 * var(--rem));
+  --text-item: calc(0.9375 * var(--rem));
+  --text-chat: var(--rem);
+  --text-section: calc(1.0625 * var(--rem));
+  --text-title: calc(1.25 * var(--rem));
+  --text-display: calc(1.625 * var(--rem));
+  --text-sub: var(--text-body);
+  --text-micro: calc(0.75 * var(--rem));
+
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --gutter: 16px;
+  --column: 48rem;
+  --bubble-max: 35rem;
+  --sidebar-width: 300px;
+  --pad-l: max(var(--gutter), env(safe-area-inset-left));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right));
+
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control: 40px;
+  --control-lg: 44px;
+  --row: 44px;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-menu: 12px;
+  --radius-composer: 12px;
+  --radius-modal: 14px;
+  --radius-bubble: 18px;
+  --radius-sheet: 34px;
+  --radius-full: 9999px;
+
+  --duration-hover: 120ms;
+  --duration-pop: 200ms;
+  --duration-panel: 240ms;
+  --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+:root {
+  --color-ink-pressed: color-mix(in srgb, var(--color-ink) 88.5%, var(--color-app));
+  --color-ink-off: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --color-ink-off-text: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  --color-wash: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --color-wash-hover: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --color-wash-border: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --color-float-border: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --color-danger-border: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  --color-danger-surface: color-mix(in srgb, var(--color-danger) 12%, var(--color-app));
+  --color-overlay: rgb(0 0 0 / 0.62);
+  --color-overlay-ink: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --control-sm: 24px;
+    --control-md: 28px;
+    --control: 32px;
+    --control-lg: 36px;
+    --row: 34px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-app: #121212;
+    --color-panel: #0e0e0e;
+    --color-card: #1f1f1f;
+    --color-inset: #1b1b1b;
+    --color-control: #282828;
+    --color-menu: #1f1f1f;
+    --color-menu-hover: #f5f5f50f;
+    --color-menu-active: #f5f5f514;
+    --color-composer: #1f1f1f;
+    --color-composer-ring: #2a2a2a;
+
+    --color-hairline: #383838;
+    --color-edge: #f5f5f50f;
+    --color-line: #f5f5f51a;
+
+    --color-ink: #f5f5f5;
+    --color-ink-secondary: #f5f5f5a8;
+    --color-ink-tertiary: #f5f5f591;
+
+    --color-hover: #f5f5f50f;
+    --color-pressed: #f5f5f514;
+    --color-raised: #f5f5f514;
+    --color-raised-hover: #f5f5f521;
+
+    --color-accent: #1270db;
+    --color-accent-border: #459ffe;
+    --color-accent-text: #7fc0ff;
+    --color-accent-ink: #ffffff;
+    --color-focus: #459ffe;
+
+    --color-bubble-user: #5a5a5a;
+    --color-bubble-user-ink: #f5f5f5;
+
+    --color-success: #38d591;
+    --color-success-ink: #072114;
+    --color-success-muted: #38d5911f;
+    --color-danger: #ff5667;
+    --color-danger-ink: #1f0306;
+    --color-danger-muted: #ff56671f;
+    --color-warning: #ff9800;
+    --color-warning-ink: #241400;
+    --color-warning-muted: #ff98001f;
+    --color-info: #59a8ff;
+    --color-info-ink: #031326;
+    --color-info-muted: #59a8ff1f;
+
+    --color-scrim: #000000b3;
+    --color-syntax-background: #171717;
+
+    --shadow-menu: 0 14px 32px -10px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+    --shadow-modal: 0 24px 48px -12px rgb(0 0 0 / 0.75), 0 4px 12px rgb(0 0 0 / 0.4);
+    --shadow-float: 0 0 #0000;
+  }
+}

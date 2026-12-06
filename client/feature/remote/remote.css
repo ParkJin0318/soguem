@@ -1,0 +1,70 @@
+.remote-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.remote-check-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--text-body--line-height);
+}
+
+.remote-check-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.remote-actions {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.remote-check > .remote-actions {
+  flex: none;
+}
+
+.remote-address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.remote-url {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.remote-qr {
+  width: 144px;
+  height: 144px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #ffffff; /* design-ok: color-raw QR 은 skin 과 무관하게 흰 바탕이어야 읽힌다 */
+}
+
+.remote-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.remote-pair-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.2em;
+  color: var(--color-ink);
+}

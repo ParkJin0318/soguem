@@ -1,0 +1,22 @@
+{
+  "name": "soguem-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "soguem 서버 — DB 의 주인. 저장소·스캔·세션·가드·미팅·지식 검색을 돌리고 화면·CLI·MCP 가 붙는다",
+  "scripts": {
+    "dev": "bun run app/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "micromark": "^4.0.3",
+    "micromark-extension-cjk-friendly": "^2.0.2",
+    "micromark-extension-gfm": "^3.0.0",
+    "zod": "^4.6.7"
+  }
+}

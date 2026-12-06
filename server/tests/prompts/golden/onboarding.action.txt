@@ -1,0 +1,18 @@
+===== turn =====
+사람이 [이대로 갑니다] 단추를 눌렀다.
+
+```json
+{"action":{"name":"modules_done","surfaceId":"modules","sourceComponentId":"next","timestamp":"2026-11-10T03:00:00Z","context":{"modules":["sessions","calendar"],"ics":"(적혀 있음 — 값은 보이지 않습니다)"}}}
+```
+
+초안에 들어간 것
+- 켤 기능: 세션, 캘린더
+- 캘린더 ICS 주소: 적음(값은 보이지 않습니다)
+
+지금 초안
+```json
+{"modules":["sessions","calendar"],"claudeExecutable":"/Users/dev/.local/bin/claude","agyExecutable":"agy","soguemRepoPath":"/Users/dev/code/soguem","vaultPath":"","calendarICSURL":"(적혀 있음)","theme":{"mode":"system"},"filled":"3/3","missing":["전사 환경: mlx-whisper 가 없습니다."]}
+```
+
+남은 것
+- 준비물(ReadinessList): 1개 빠짐 — 전사 환경

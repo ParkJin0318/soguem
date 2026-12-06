@@ -1,0 +1,191 @@
+@theme static {
+  --color-*: initial;
+
+  --color-app: #fcfcfc;
+  --color-panel: #f5f5f5;
+  --color-frame: #f5f5f5;
+  --color-card: #efefef;
+  --color-inset: #e9e9e9;
+  --color-control: #e3e3e3;
+  --color-menu: #ffffff;
+  --color-menu-hover: #1c1c1c0f;
+  --color-menu-active: #1c1c1c14;
+  --color-composer: #ffffff;
+  --color-composer-ring: #1c1c1c1f;
+
+  --color-hairline: #1c1c1c3d;
+  --color-edge: #1c1c1c1f;
+  --color-line: #1c1c1c1f;
+
+  --color-ink: #1c1c1c;
+  --color-ink-secondary: #1c1c1cad;
+  --color-ink-tertiary: #1c1c1ca6;
+
+  --color-hover: #1c1c1c0f;
+  --color-pressed: #1c1c1c14;
+  --color-raised: #1c1c1c1b;
+  --color-raised-hover: #1c1c1c1f;
+
+  --color-accent: #126fd4;
+  --color-accent-border: #1680f3;
+  --color-accent-text: #0b69cc;
+  --color-accent-ink: #ffffff;
+  --color-focus: #0b6dd3;
+
+  --color-bubble-user: #1c1c1c;
+  --color-bubble-user-ink: #fcfcfc;
+
+  --color-success: #006b3c;
+  --color-success-ink: #ffffff;
+  --color-success-muted: #006b3c1f;
+  --color-danger: #b8202b;
+  --color-danger-ink: #ffffff;
+  --color-danger-muted: #b8202b1f;
+  --color-warning: #8a5000;
+  --color-warning-ink: #ffffff;
+  --color-warning-muted: #8a50001f;
+  --color-info: #0a5db8;
+  --color-info-ink: #ffffff;
+  --color-info-muted: #0a5db81f;
+
+  --color-scrollbar: #c4c4c4;
+  --color-scrim: #00000080;
+
+  --color-syntax-background: #f5f5f5;
+  --color-syntax-keyword: #8a2196;
+  --color-syntax-string: #0b6a1a;
+  --color-syntax-comment: #5f6368;
+  --color-syntax-number: #8a4100;
+  --color-syntax-function: #0b56a8;
+  --color-syntax-type: #8a2196;
+  --color-syntax-variable: #1c1c1c;
+  --color-syntax-operator: #5f6368;
+  --color-syntax-constant: #8a4100;
+  --color-syntax-tag: #a3111f;
+  --color-syntax-attribute: #6b5100;
+  --color-syntax-property: #006353;
+  --color-syntax-punctuation: #5f6368;
+  --color-syntax-added: #006b3c1a;
+  --color-syntax-removed: #b8202b1a;
+
+  --font-sans: "Geist Variable", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "SF Mono", SFMono-Regular, ui-monospace, Menlo, "Pretendard Variable", monospace;
+  --font-weight-normal: 415;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-key: 11px;
+  --text-key--line-height: 14px;
+  --text-meta: 12px;
+  --text-meta--line-height: 16px;
+  --text-body: 13px;
+  --text-body--line-height: 18px;
+  --text-item: 14px;
+  --text-item--line-height: 20px;
+  --text-chat: 15px;
+  --text-chat--line-height: 22px;
+  --text-section: 17px;
+  --text-section--line-height: 24px;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-code: 12px;
+  --text-code--line-height: 18px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 18px;
+
+  --shadow-lg: 0 6px 16px -8px rgb(0 0 0 / 0.18), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-xl: 0 10px 28px -12px rgb(0 0 0 / 0.24), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 16px 40px -16px rgb(0 0 0 / 0.3), 0 4px 10px -4px rgb(0 0 0 / 0.1);
+  --shadow-menu: 0 10px 20px -3px rgb(28 28 28 / 0.1), 0 4px 6px -4px rgb(28 28 28 / 0.1);
+  --shadow-modal: 0 20px 32px -5px rgb(28 28 28 / 0.1), 0 8px 12px -6px rgb(28 28 28 / 0.1);
+  --shadow-float: 0 4px 12px -1px rgb(28 28 28 / 0.08), 0 2px 4px -2px rgb(28 28 28 / 0.06);
+  --shadow-composer: 0 2px 8px -1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.03), 0 0 0 1px rgb(28 28 28 / 0.04);
+
+  --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  --animate-pop-in: pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop-out: pop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-panel-in: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-panel-beside-in: panel-beside-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-in: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-msg-in: msg-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-rise: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-status-pulse: status-pulse 1.6s steps(2, jump-none) infinite var(--loop-play-state, running);
+  --animate-spin: spin 0.8s linear infinite var(--loop-play-state, running);
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite var(--loop-play-state, running);
+}
+
+:root {
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+
+  --control-24: 24px;
+  --control-28: 28px;
+  --control-32: 32px;
+  --control-36: 36px;
+
+  --radius-menu: 12px;
+  --radius-modal: 14px;
+  --radius-composer: 12px;
+  --radius-full: 9999px;
+
+  --duration-hover: 120ms;
+  --duration-pop: 200ms;
+  --duration-panel: 240ms;
+  --duration-long: 600ms;
+
+  --tracking-ui: 0;
+
+  --chat-column-max: 52rem;
+  --chat-bubble-max: 35rem;
+
+}
+
+:root, [data-skin] {
+  --tint-blue: color-mix(in srgb, var(--identity-blue) 14%, transparent);
+  --tint-cyan: color-mix(in srgb, var(--identity-cyan) 14%, transparent);
+  --tint-silver: color-mix(in srgb, var(--identity-silver) 14%, transparent);
+  --tint-green: color-mix(in srgb, var(--identity-green) 14%, transparent);
+  --tint-orange: color-mix(in srgb, var(--identity-orange) 14%, transparent);
+  --tint-pink: color-mix(in srgb, var(--identity-pink) 14%, transparent);
+  --tint-purple: color-mix(in srgb, var(--identity-purple) 14%, transparent);
+  --tint-red: color-mix(in srgb, var(--identity-red) 14%, transparent);
+  --tint-teal: color-mix(in srgb, var(--identity-teal) 14%, transparent);
+  --tint-yellow: color-mix(in srgb, var(--identity-yellow) 16%, transparent);
+}
+
+:root, [data-skin] {
+  --web-canvas: #ffffff;
+  --shimmer-peak: color-mix(in srgb, var(--color-ink-secondary) 30%, var(--color-ink));
+  --icon: 16px;
+  --icon-stroke: 1.9;
+  --icon-xs: 14px;
+  --icon-xs-stroke: 1.9;
+  --mascot-body: var(--color-accent);
+  --mascot-eye: var(--color-accent-ink);
+  --mascot-shadow: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  --mascot-prop: color-mix(in oklab, #fcfcfc, #1c1c1c 22%);
+  --mascot-prop-edge: color-mix(in oklab, #fcfcfc, #1c1c1c 48%);
+  --mascot-drop: color-mix(in oklab, var(--identity-blue), #fcfcfc 35%);
+  --mascot-spark: #f2a93b;
+  --mascot-spark-edge: color-mix(in oklab, #f2a93b, #1c1c1c 25%);
+  --mascot-spark-ink: #241400;
+}

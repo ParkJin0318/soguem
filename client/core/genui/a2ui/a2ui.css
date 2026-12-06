@@ -1,0 +1,18 @@
+.a2ui-surface { min-width: 0; }
+
+.a2ui-column > .button, .a2ui-card .button { align-self: flex-start; }
+
+.a2ui-text { color: var(--color-ink-secondary); }
+.a2ui-text > :first-child { margin-top: 0; }
+.a2ui-text > :last-child { margin-bottom: 0; }
+.a2ui-icon { color: var(--color-ink-secondary); flex: none; }
+
+.a2ui-tile-icon {
+  display: grid; place-items: center; width: var(--control-32); height: var(--control-32); border-radius: var(--radius-lg);
+  background: var(--color-control); color: var(--color-ink-secondary);
+}
+.a2ui-tile-icon[data-on] { background: var(--color-raised); color: var(--color-accent-text); }
+
+.a2ui-failure { color: var(--color-danger); }
+
+.a2ui-keep { word-break: keep-all; }

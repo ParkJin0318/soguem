@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
+    "types": [
+      "bun",
+      "vite/client"
+    ],
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../core/**/*.ts",
+    "../core/**/*.tsx",
+    "../feature/**/*.ts",
+    "../feature/**/*.tsx",
+    "../../addons/shared.ts",
+    "../../addons/shared/**/*.ts",
+    "../../addons/client.tsx",
+    "../../addons/client/**/*.ts",
+    "../../addons/client/**/*.tsx"
+  ],
+  "exclude": [
+    "./dist",
+    "../../**/node_modules/**"
+  ]
+}

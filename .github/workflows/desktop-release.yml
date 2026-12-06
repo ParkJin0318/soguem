@@ -1,0 +1,120 @@
+name: desktop release
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      SOGUEM_SIGN_IDENTITY: soguem-release
+      SOGUEM_RELEASE_REPO: ${{ github.repository }}
+      SOGUEM_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: 의존 설치
+        run: |
+          npm ci --no-audit --no-fund
+          (cd tools && bun install --frozen-lockfile)
+
+      - name: PostgreSQL 캐시
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/soguem/postgres
+          key: postgres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-postgres.sh') }}
+
+      - name: PostgreSQL 짓기
+        run: ./scripts/build-postgres.sh
+
+      - name: 검사
+        run: |
+          bun run typecheck
+          bun run test
+
+      - name: 서명 신원
+        env:
+          SIGNING_P12: ${{ secrets.SOGUEM_SIGNING_P12 }}
+          SIGNING_PASSWORD: ${{ secrets.SOGUEM_SIGNING_PASSWORD }}
+        run: |
+          if [[ -z "$SIGNING_P12" || -z "$SIGNING_PASSWORD" ]]; then
+            echo "::error::SOGUEM_SIGNING_P12·SOGUEM_SIGNING_PASSWORD secret 이 없습니다 — scripts/make-release-identity.sh 로 만들어 주십시오"
+            exit 1
+          fi
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          password="$(openssl rand -base64 24)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$SIGNING_P12" | base64 --decode > "$RUNNER_TEMP/release.p12"
+          security import "$RUNNER_TEMP/release.p12" -k "$keychain" -P "$SIGNING_PASSWORD" -T /usr/bin/codesign
+          rm -f "$RUNNER_TEMP/release.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -p codesigning "$keychain"
+
+      - name: 패키징
+        run: ./scripts/release-bundle.sh
+
+      - name: 릴리스
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="desktop-build-${SOGUEM_BUILD_NUMBER}"
+          previous="$(gh release list --limit 100 --json tagName -q '[.[].tagName | select(startswith("desktop-build-"))][0] // ""')"
+          {
+            if [[ -n "$previous" ]] && git rev-parse -q --verify "refs/tags/$previous" > /dev/null; then
+              git log --format='- %s (%h)' "$previous..HEAD"
+            else
+              git log -20 --format='- %s (%h)'
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" dist/release/* \
+            --target "$GITHUB_SHA" \
+            --title "soguem 빌드 ${SOGUEM_BUILD_NUMBER}" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: 채널
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          channel=desktop-latest
+          if ! gh release view "$channel" > /dev/null 2>&1; then
+            gh release create "$channel" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "soguem 업데이트 채널" \
+              --notes "설치본이 읽는 업데이트 명세(soguem-update.json)만 둔다. 빌드는 desktop-build-* 릴리스에 있다."
+          fi
+          gh release upload "$channel" dist/release/soguem-update.json --clobber
+
+      - name: 옛 릴리스 지우기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 100 --json tagName -q '.[].tagName' | { grep '^desktop-build-' || true; } | tail -n +6 | while read -r old; do
+            gh release delete "$old" --cleanup-tag --yes
+          done
+
+      - name: 키체인 치우기
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/release.keychain-db" 2>/dev/null || true

@@ -1,0 +1,467 @@
+/*
+ * soguem 디자인 토큰 — 어느 화면에나 들이는 한 장(데스크톱 창·폰 PWA·설정 창). 이름이 곧 역할이고 화면은 이 이름으로만 칠한다.
+ * 생성 파일이다: 고치지 않는다. 정본은 soguem `client/core/designsystem/theme/tokens.css`·`skins.css`,
+ * 다시 짓기는 soguem 레포에서 `bun server/scripts/design-tokens.ts`.
+ *
+ * - skin 은 <html data-skin="daylight|midnight"> 이 고른다. 어느 요소든 제 아래에 skin 을 열 수 있다. 적지 않으면 기기의 다크 모드를 따른다
+ * - 끝의 플랫폼 층이 손가락·폰의 컨트롤 높이·글자 단계·안전 영역을 더한다(references/platforms.md)
+ * - 서체(Geist·Geist Mono·Pretendard)는 이 파일이 싣지 않는다. 화면이 따로 싣는다
+ */
+
+/* MARK: 모양 — skin 과 무관하다 */
+:root {
+  /* 서체 */
+  --font-sans: "Geist Variable", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "SF Mono", SFMono-Regular, ui-monospace, Menlo, "Pretendard Variable", monospace;
+  /* 굵기 */
+  --font-weight-normal: 415;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /* 글자 단계 */
+  --text-key: 11px;
+  --text-key--line-height: 14px;
+  --text-meta: 12px;
+  --text-meta--line-height: 16px;
+  --text-body: 13px;
+  --text-body--line-height: 18px;
+  --text-item: 14px;
+  --text-item--line-height: 20px;
+  --text-chat: 15px;
+  --text-chat--line-height: 22px;
+  --text-section: 17px;
+  --text-section--line-height: 24px;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-code: 12px;
+  --text-code--line-height: 18px;
+  /* 반경 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 18px;
+  --radius-menu: 12px;
+  --radius-modal: 14px;
+  --radius-composer: 12px;
+  --radius-full: 9999px;
+  /* 그림자(공통) */
+  --shadow-lg: 0 6px 16px -8px rgb(0 0 0 / 0.18), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-xl: 0 10px 28px -12px rgb(0 0 0 / 0.24), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 16px 40px -16px rgb(0 0 0 / 0.3), 0 4px 10px -4px rgb(0 0 0 / 0.1);
+  --shadow-composer: 0 2px 8px -1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.03), 0 0 0 1px rgb(28 28 28 / 0.04);
+  /* 움직임 */
+  --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --animate-pop-in: pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop-out: pop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-panel-in: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-panel-beside-in: panel-beside-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-in: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-msg-in: msg-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-rise: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-status-pulse: status-pulse 1.6s steps(2, jump-none) infinite var(--loop-play-state, running);
+  --animate-spin: spin 0.8s linear infinite var(--loop-play-state, running);
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite var(--loop-play-state, running);
+  --duration-hover: 120ms;
+  --duration-pop: 200ms;
+  --duration-panel: 240ms;
+  --duration-long: 600ms;
+  /* 간격 */
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  /* 컨트롤 높이 */
+  --control-24: 24px;
+  --control-28: 28px;
+  --control-32: 32px;
+  --control-36: 36px;
+  /* 글자 사이·대화 폭 */
+  --tracking-ui: 0;
+  --chat-column-max: 52rem;
+  --chat-bubble-max: 35rem;
+  /* 아이콘 */
+  --icon: 16px;
+  --icon-stroke: 1.9;
+  --icon-xs: 14px;
+  --icon-xs-stroke: 1.9;
+}
+
+/* MARK: Daylight — 기본 */
+:root, [data-skin="daylight"] {
+  color-scheme: light;
+  /* 면 */
+  --color-app: #fcfcfc;
+  --color-panel: #f5f5f5;
+  --color-frame: #f5f5f5;
+  --color-card: #efefef;
+  --color-inset: #e9e9e9;
+  --color-control: #e3e3e3;
+  --color-menu: #ffffff;
+  --color-menu-hover: #1c1c1c0f;
+  --color-menu-active: #1c1c1c14;
+  --color-composer: #ffffff;
+  --color-composer-ring: #1c1c1c1f;
+  /* 선 */
+  --color-hairline: #1c1c1c3d;
+  --color-edge: #1c1c1c1f;
+  --color-line: #1c1c1c1f;
+  /* 글자 */
+  --color-ink: #1c1c1c;
+  --color-ink-secondary: #1c1c1cad;
+  --color-ink-tertiary: #1c1c1ca6;
+  /* 올림·누름·고름 */
+  --color-hover: #1c1c1c0f;
+  --color-pressed: #1c1c1c14;
+  --color-raised: #1c1c1c1b;
+  --color-raised-hover: #1c1c1c1f;
+  /* 강조 */
+  --color-accent: #126fd4;
+  --color-accent-border: #1680f3;
+  --color-accent-text: #0b69cc;
+  --color-accent-ink: #ffffff;
+  --color-focus: #0b6dd3;
+  /* 내 말풍선 */
+  --color-bubble-user: #1c1c1c;
+  --color-bubble-user-ink: #fcfcfc;
+  /* 상태 */
+  --color-success: #006b3c;
+  --color-success-ink: #ffffff;
+  --color-success-muted: #006b3c1f;
+  --color-danger: #b8202b;
+  --color-danger-ink: #ffffff;
+  --color-danger-muted: #b8202b1f;
+  --color-warning: #8a5000;
+  --color-warning-ink: #ffffff;
+  --color-warning-muted: #8a50001f;
+  --color-info: #0a5db8;
+  --color-info-ink: #ffffff;
+  --color-info-muted: #0a5db81f;
+  /* 가림·스크롤 막대 */
+  --color-scrollbar: #c4c4c4;
+  --color-scrim: #00000080;
+  /* 코드 */
+  --color-syntax-background: #f5f5f5;
+  --color-syntax-keyword: #8a2196;
+  --color-syntax-string: #0b6a1a;
+  --color-syntax-comment: #5f6368;
+  --color-syntax-number: #8a4100;
+  --color-syntax-function: #0b56a8;
+  --color-syntax-type: #8a2196;
+  --color-syntax-variable: #1c1c1c;
+  --color-syntax-operator: #5f6368;
+  --color-syntax-constant: #8a4100;
+  --color-syntax-tag: #a3111f;
+  --color-syntax-attribute: #6b5100;
+  --color-syntax-property: #006353;
+  --color-syntax-punctuation: #5f6368;
+  --color-syntax-added: #006b3c1a;
+  --color-syntax-removed: #b8202b1a;
+  /* 갈래 색 */
+  --identity-green: #00864c;
+  --identity-blue: #2271e3;
+  --identity-red: #d63a42;
+  --identity-orange: #b35e15;
+  --identity-purple: #8057c8;
+  --identity-cyan: #0b7f99;
+  --identity-pink: #d2357a;
+  --identity-yellow: #91701b;
+  --identity-teal: #018375;
+  --identity-silver: #6e7580;
+  /* 떠 있는 것의 그림자 */
+  --shadow-menu: 0 10px 20px -3px rgb(28 28 28 / 0.1), 0 4px 6px -4px rgb(28 28 28 / 0.1);
+  --shadow-modal: 0 20px 32px -5px rgb(28 28 28 / 0.1), 0 8px 12px -6px rgb(28 28 28 / 0.1);
+  --shadow-float: 0 4px 12px -1px rgb(28 28 28 / 0.08), 0 2px 4px -2px rgb(28 28 28 / 0.06);
+}
+
+/* MARK: Midnight */
+[data-skin="midnight"] {
+  color-scheme: dark;
+  /* 면 */
+  --color-app: #121212;
+  --color-panel: #0e0e0e;
+  --color-frame: #0e0e0e;
+  --color-card: #1f1f1f;
+  --color-inset: #1b1b1b;
+  --color-control: #282828;
+  --color-menu: #1f1f1f;
+  --color-menu-hover: #f5f5f50f;
+  --color-menu-active: #f5f5f514;
+  --color-composer: #1f1f1f;
+  --color-composer-ring: #2a2a2a;
+  /* 선 */
+  --color-hairline: #383838;
+  --color-edge: #f5f5f50f;
+  --color-line: #f5f5f51a;
+  /* 글자 */
+  --color-ink: #f5f5f5;
+  --color-ink-secondary: #f5f5f5a8;
+  --color-ink-tertiary: #f5f5f591;
+  /* 올림·누름·고름 */
+  --color-hover: #f5f5f50f;
+  --color-pressed: #f5f5f514;
+  --color-raised: #f5f5f514;
+  --color-raised-hover: #f5f5f521;
+  /* 강조 */
+  --color-accent: #1270db;
+  --color-accent-border: #459ffe;
+  --color-accent-text: #7fc0ff;
+  --color-accent-ink: #ffffff;
+  --color-focus: #459ffe;
+  /* 내 말풍선 */
+  --color-bubble-user: #5a5a5a;
+  --color-bubble-user-ink: #f5f5f5;
+  /* 상태 */
+  --color-success: #38d591;
+  --color-success-ink: #072114;
+  --color-success-muted: #38d5911f;
+  --color-danger: #ff5667;
+  --color-danger-ink: #1f0306;
+  --color-danger-muted: #ff56671f;
+  --color-warning: #ff9800;
+  --color-warning-ink: #241400;
+  --color-warning-muted: #ff98001f;
+  --color-info: #59a8ff;
+  --color-info-ink: #031326;
+  --color-info-muted: #59a8ff1f;
+  /* 가림·스크롤 막대 */
+  --color-scrollbar: #3d3d3d;
+  --color-scrim: #000000b3;
+  /* 코드 */
+  --color-syntax-background: #171717;
+  --color-syntax-keyword: #efa8ff;
+  --color-syntax-string: #a4d6a3;
+  --color-syntax-comment: #a3a3a3;
+  --color-syntax-number: #ffb37e;
+  --color-syntax-function: #a1caff;
+  --color-syntax-type: #efa8ff;
+  --color-syntax-variable: #e2e2e2;
+  --color-syntax-operator: #b9b9b9;
+  --color-syntax-constant: #ffb37e;
+  --color-syntax-tag: #ffaea7;
+  --color-syntax-attribute: #eec448;
+  --color-syntax-property: #90d7c8;
+  --color-syntax-punctuation: #b9b9b9;
+  --color-syntax-added: #38d5911f;
+  --color-syntax-removed: #ff56671f;
+  /* 갈래 색 */
+  --identity-green: #2fbf7d;
+  --identity-blue: #5b9bf0;
+  --identity-red: #ec6a70;
+  --identity-orange: #ee9a52;
+  --identity-purple: #a88be0;
+  --identity-cyan: #36bcdb;
+  --identity-pink: #e874a6;
+  --identity-yellow: #e2bb4d;
+  --identity-teal: #2ec2ad;
+  --identity-silver: #a8adb4;
+  /* 떠 있는 것의 그림자 */
+  --shadow-menu: 0 14px 32px -10px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-modal: 0 24px 48px -12px rgb(0 0 0 / 0.75), 0 4px 12px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 0 #0000;
+}
+
+/* 기기가 다크 모드이고 skin 을 적지 않았으면 Midnight */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-skin]) {
+    color-scheme: dark;
+    /* 면 */
+    --color-app: #121212;
+    --color-panel: #0e0e0e;
+    --color-frame: #0e0e0e;
+    --color-card: #1f1f1f;
+    --color-inset: #1b1b1b;
+    --color-control: #282828;
+    --color-menu: #1f1f1f;
+    --color-menu-hover: #f5f5f50f;
+    --color-menu-active: #f5f5f514;
+    --color-composer: #1f1f1f;
+    --color-composer-ring: #2a2a2a;
+    /* 선 */
+    --color-hairline: #383838;
+    --color-edge: #f5f5f50f;
+    --color-line: #f5f5f51a;
+    /* 글자 */
+    --color-ink: #f5f5f5;
+    --color-ink-secondary: #f5f5f5a8;
+    --color-ink-tertiary: #f5f5f591;
+    /* 올림·누름·고름 */
+    --color-hover: #f5f5f50f;
+    --color-pressed: #f5f5f514;
+    --color-raised: #f5f5f514;
+    --color-raised-hover: #f5f5f521;
+    /* 강조 */
+    --color-accent: #1270db;
+    --color-accent-border: #459ffe;
+    --color-accent-text: #7fc0ff;
+    --color-accent-ink: #ffffff;
+    --color-focus: #459ffe;
+    /* 내 말풍선 */
+    --color-bubble-user: #5a5a5a;
+    --color-bubble-user-ink: #f5f5f5;
+    /* 상태 */
+    --color-success: #38d591;
+    --color-success-ink: #072114;
+    --color-success-muted: #38d5911f;
+    --color-danger: #ff5667;
+    --color-danger-ink: #1f0306;
+    --color-danger-muted: #ff56671f;
+    --color-warning: #ff9800;
+    --color-warning-ink: #241400;
+    --color-warning-muted: #ff98001f;
+    --color-info: #59a8ff;
+    --color-info-ink: #031326;
+    --color-info-muted: #59a8ff1f;
+    /* 가림·스크롤 막대 */
+    --color-scrollbar: #3d3d3d;
+    --color-scrim: #000000b3;
+    /* 코드 */
+    --color-syntax-background: #171717;
+    --color-syntax-keyword: #efa8ff;
+    --color-syntax-string: #a4d6a3;
+    --color-syntax-comment: #a3a3a3;
+    --color-syntax-number: #ffb37e;
+    --color-syntax-function: #a1caff;
+    --color-syntax-type: #efa8ff;
+    --color-syntax-variable: #e2e2e2;
+    --color-syntax-operator: #b9b9b9;
+    --color-syntax-constant: #ffb37e;
+    --color-syntax-tag: #ffaea7;
+    --color-syntax-attribute: #eec448;
+    --color-syntax-property: #90d7c8;
+    --color-syntax-punctuation: #b9b9b9;
+    --color-syntax-added: #38d5911f;
+    --color-syntax-removed: #ff56671f;
+    /* 갈래 색 */
+    --identity-green: #2fbf7d;
+    --identity-blue: #5b9bf0;
+    --identity-red: #ec6a70;
+    --identity-orange: #ee9a52;
+    --identity-purple: #a88be0;
+    --identity-cyan: #36bcdb;
+    --identity-pink: #e874a6;
+    --identity-yellow: #e2bb4d;
+    --identity-teal: #2ec2ad;
+    --identity-silver: #a8adb4;
+    /* 떠 있는 것의 그림자 */
+    --shadow-menu: 0 14px 32px -10px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+    --shadow-modal: 0 24px 48px -12px rgb(0 0 0 / 0.75), 0 4px 12px rgb(0 0 0 / 0.4);
+    --shadow-float: 0 0 #0000;
+  }
+}
+
+/* MARK: skin 에서 만든 값 — skin 을 연 요소마다 다시 계산한다 */
+:root, [data-skin] {
+  /* 옅은 면 */
+  --tint-blue: color-mix(in srgb, var(--identity-blue) 14%, transparent);
+  --tint-cyan: color-mix(in srgb, var(--identity-cyan) 14%, transparent);
+  --tint-silver: color-mix(in srgb, var(--identity-silver) 14%, transparent);
+  --tint-green: color-mix(in srgb, var(--identity-green) 14%, transparent);
+  --tint-orange: color-mix(in srgb, var(--identity-orange) 14%, transparent);
+  --tint-pink: color-mix(in srgb, var(--identity-pink) 14%, transparent);
+  --tint-purple: color-mix(in srgb, var(--identity-purple) 14%, transparent);
+  --tint-red: color-mix(in srgb, var(--identity-red) 14%, transparent);
+  --tint-teal: color-mix(in srgb, var(--identity-teal) 14%, transparent);
+  --tint-yellow: color-mix(in srgb, var(--identity-yellow) 16%, transparent);
+  /* 앱 표식 */
+  --mascot-body: var(--color-accent);
+  --mascot-eye: var(--color-accent-ink);
+  --mascot-shadow: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  --mascot-prop: color-mix(in oklab, #fcfcfc, #1c1c1c 22%);
+  --mascot-prop-edge: color-mix(in oklab, #fcfcfc, #1c1c1c 48%);
+  --mascot-drop: color-mix(in oklab, var(--identity-blue), #fcfcfc 35%);
+  --mascot-spark: #f2a93b;
+  --mascot-spark-edge: color-mix(in oklab, #f2a93b, #1c1c1c 25%);
+  --mascot-spark-ink: #241400;
+  /* 이 앱의 자리 */
+  --web-canvas: #ffffff;
+  --shimmer-peak: color-mix(in srgb, var(--color-ink-secondary) 30%, var(--color-ink));
+}
+
+/* MARK: 움직임 — `--animate-*` 의 키프레임. 아무것도 0 에서 커지지 않는다(96% 에서 자라며 나타난다). 줄인 모션이면 시간이 0 이다 */
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes pop-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.96); } }
+@keyframes panel-in { from { transform: translateX(28px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes panel-beside-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes msg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes status-pulse { 0% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-hover: 0ms;
+    --duration-pop: 0ms;
+    --duration-panel: 0ms;
+    --duration-long: 0ms;
+  }
+}
+
+/* MARK: 플랫폼 층 — 손가락과 폰. soguem 데스크톱 앱에는 없고 soguem PWA 가 정한 값이다(references/platforms.md) */
+:root {
+  /* 컨트롤 역할 — 손가락이 주 포인터면 한 단계씩 크다(32·36·40·44). 마우스·트랙패드면 데스크톱 높이(아래 미디어 질의) */
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control: 40px;
+  --control-lg: 44px;
+  /* 목록·사이드바·메뉴의 한 줄과 누르는 자리의 바닥 — 그려진 것이 작아도 누르는 자리는 44px 다 */
+  --row: 44px;
+  --touch-target: 44px;
+  /* 본문의 가장자리 여백 — 기기 모서리(노치·홈 막대)를 비켜 선다 */
+  --gutter: 16px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  /* 아래 시트는 기기 모서리를 따른다. 넓은 화면의 가운데 창은 --radius-modal */
+  --radius-sheet: 34px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --control-sm: var(--control-24);
+    --control-md: var(--control-28);
+    --control: var(--control-32);
+    --control-lg: var(--control-36);
+    --row: 32px;
+    --touch-target: 0px;
+  }
+}
+
+/*
+ * 폰 글자 — <html data-platform="mobile"> 이면 글자 단계를 rem 으로 잰다. html 에 font: -apple-system-body 를 걸면 iOS 글자 크기 설정을 따른다.
+ * 기본(Large, 17px)에서 대화의 글이 16px — 데스크톱보다 한 단계 크다. 입력칸은 16px 아래로 내리지 않는다(iOS 가 초점에서 화면을 키운다)
+ */
+[data-platform="mobile"] {
+  --text-scale: calc(16 / 17);
+  --rem: calc(1rem * var(--text-scale));
+  --text-key: calc(0.6875 * var(--rem));
+  --text-meta: calc(0.8125 * var(--rem));
+  --text-body: calc(0.875 * var(--rem));
+  --text-item: calc(0.9375 * var(--rem));
+  --text-chat: var(--rem);
+  --text-section: calc(1.0625 * var(--rem));
+  --text-title: calc(1.25 * var(--rem));
+  --text-code: calc(0.8125 * var(--rem));
+  --text-key--line-height: 1.273;
+  --text-meta--line-height: 1.333;
+  --text-body--line-height: 1.385;
+  --text-item--line-height: 1.429;
+  --text-chat--line-height: 1.467;
+  --text-section--line-height: 1.412;
+  --text-title--line-height: 1.3;
+  --text-code--line-height: 1.5;
+}

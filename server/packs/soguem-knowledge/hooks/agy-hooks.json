@@ -1,0 +1,30 @@
+{
+  "soguem-knowledge": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "\"./hooks/soguem.sh\" wiki hook git --stdin",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|write_to_file|replace_file_content|multi_replace_file_content|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"./hooks/soguem.sh\" wiki hook page --stdin --agent agy",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "\"./hooks/agy-report.sh\"",
+        "timeout": 10
+      }
+    ]
+  }
+}

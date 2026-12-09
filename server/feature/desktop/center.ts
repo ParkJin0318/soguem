@@ -8,6 +8,7 @@ import { errorMessage } from "../../../shared/strings.ts";
 import { toISO } from "../../../shared/time.ts";
 import { t } from "../../../shared/i18n.ts";
 import { DesktopUnavailable, desktopArgs, type DesktopEnvelope, type DesktopError, type DesktopRunning } from "./cli.ts";
+import { permissionHolder } from "./permissions.ts";
 
 export interface DesktopCenterInit {
   cli: DesktopRunning;
@@ -126,7 +127,7 @@ export class DesktopCenter {
       ? { state: "ready", ...version }
       : {
         state: "denied", title: t("No Accessibility permission"),
-        detail: t("Allow it from the setup status in Settings."), ...version,
+        detail: t("Turn on {app} under Accessibility from the setup status in Settings.", { app: permissionHolder() }), ...version,
       };
   }
 

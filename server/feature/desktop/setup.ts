@@ -1,6 +1,7 @@
 import { desktopArchive, desktopBinary, desktopStateRoot, desktopToolDirectory, AGENT_DESKTOP_VERSION } from "./binary.ts";
 import setupScript from "./resources/setup-desktop.sh" with { type: "text" };
 import { t } from "../../../shared/i18n.ts";
+import { permissionHolder } from "./permissions.ts";
 
 export type DesktopSetup = "desktop" | "desktopAccess";
 
@@ -34,7 +35,7 @@ export const DESKTOP_SETUP_NOTES: Record<DesktopSetup, string> = {
     return t("Downloads agent-desktop {AGENT_DESKTOP_VERSION} (about 2 MB) from GitHub releases, verifies its checksum and puts it in the app data folder. It isn't added to PATH.", { AGENT_DESKTOP_VERSION });
   },
   get desktopAccess() {
-    return t("Opens Accessibility in System Settings and shows which app to allow. After allowing it, check the setup status again.");
+    return t("Opens Accessibility in System Settings. Turn on {app} there. agent-desktop and the built-in browser run inside it, so they need no entries of their own. After allowing it, check the setup status again.", { app: permissionHolder() });
   },
 };
 

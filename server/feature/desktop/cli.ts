@@ -1,5 +1,6 @@
 import { failureReason, type ProcessRunning } from "../../core/data/process-runner.ts";
 import { t } from "../../../shared/i18n.ts";
+import { permissionHolder, withPermissionHints } from "./permissions.ts";
 
 export interface DesktopError {
   code: string;
@@ -58,7 +59,7 @@ export class DesktopCli implements DesktopRunning {
       environment: { AGENT_DESKTOP_HOME: this.init.home },
       timeout: options.timeout ?? DEFAULT_TIMEOUT,
     });
-    return parseEnvelope(result.stdout) ?? fail(args, failureReason(result));
+    return withPermissionHints(parseEnvelope(result.stdout) ?? fail(args, failureReason(result)), permissionHolder());
   }
 }
 

@@ -18,6 +18,7 @@ import { ENGINE_PACKS, serverPacksRoot } from "../core/session/packs.ts";
 import { androidSdk } from "../feature/devices/android.ts";
 import { desktopBinary } from "../feature/desktop/binary.ts";
 import { DESKTOP_SETUP_NOTES, desktopAccessAllowed, isDesktopSetup } from "../feature/desktop/setup.ts";
+import { permissionHolder } from "../feature/desktop/permissions.ts";
 import { browserBinary, browserChrome } from "../feature/browser/binary.ts";
 import { browserSetupNote, isBrowserSetup } from "../feature/browser/setup.ts";
 import { supportDirectory } from "../core/data/paths.ts";
@@ -279,7 +280,7 @@ export function checkSettings(
       add(
         any("desktop"), t("Accessibility permission"),
         seams.desktopAccessAllowed(binary) ? undefined
-          : { detail: t("Not allowed. Without it, app screens can't be read."), setup: "desktopAccess" },
+          : { detail: t("{app} isn't allowed. Without it, app screens can't be read.", { app: permissionHolder() }), setup: "desktopAccess" },
         t("Allowed. Reads and operates the screens of attached apps."),
       );
     }

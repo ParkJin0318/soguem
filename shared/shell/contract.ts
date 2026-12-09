@@ -1,3 +1,5 @@
+import { folderKey } from "../protocol/server.ts";
+
 export const SHELL_CHANNELS = {
   openPath: "open-path",
   revealPath: "reveal-path",
@@ -8,6 +10,10 @@ export const SHELL_CHANNELS = {
 } as const;
 
 export const SHELL_DATA_FOLDER = "soguem-shell";
+
+export function shellDataFolder(home: string, liveHome: string): string {
+  return home === liveHome ? SHELL_DATA_FOLDER : `${SHELL_DATA_FOLDER}.${folderKey(home)}`;
+}
 
 export const WIDGET_ROUTE = "widget";
 

@@ -127,6 +127,7 @@ export class OnboardingChat {
   private sequence = 0;
   private stderr = "";
   private turnSaid = "";
+  private textAfterTool = false;
   private readonly now: () => Date;
   private readonly candidates: readonly AgentDefinition[];
   private agent: AgentDefinition;
@@ -141,8 +142,11 @@ export class OnboardingChat {
   get value(): OnboardingChatValue {
     const { draft, checklist } = this.init.draft.topic;
     const { filled, fields } = checklistCount(checklist);
+    const availability: OnboardingChatAvailability = this.availability.state === "ready"
+      ? { ...this.availability, account: t({ message: "Signed in", context: "chat" }) }
+      : this.availability;
     return {
-      availability: this.availability, status: this.status, items: this.items,
+      availability, status: this.status, items: this.items,
       ...(this.failure === undefined ? {} : { failure: this.failure }),
       progress: { modules: draft.modules.length, filled, fields, steps: chatSteps(this.items) },
     };
@@ -274,6 +278,7 @@ export class OnboardingChat {
     this.turnSurface = undefined;
     this.turnText = undefined;
     this.turnSaid = "";
+    this.textAfterTool = false;
     if (session.opened !== true) return;
     void session.agent.prompt({ text, images: [], files: [] }).then((result) => {
       if (this.session !== session) return;
@@ -447,13 +452,15 @@ export class OnboardingChat {
   private receive(update: SessionUpdate): void {
     if (update.kind === "agentText") {
       if (update.parentToolUseID !== undefined) return;
-      const chunk = update.text;
+      const chunk = this.textAfterTool && /\S$/.test(this.turnSaid) && /^\S/.test(update.text) ? `\n\n${update.text}` : update.text;
+      this.textAfterTool = false;
       this.turnSaid += chunk;
       this.stream.text = { id: this.stream.text?.id ?? `stream-${this.sequence + 1}`, text: (this.stream.text?.text ?? "") + chunk };
       this.schedule();
       return;
     }
     if (update.kind === "toolCall") {
+      if (update.update.parentToolUseID === undefined) this.textAfterTool = true;
       const { toolCallId: id, name, rawInput: input } = update.update;
       const known = this.stream.tools.get(id);
       if (known === undefined && name !== qualified(A2UI_RENDER_TOOL)) return;

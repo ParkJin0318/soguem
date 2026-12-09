@@ -11,7 +11,7 @@
 
 지금 초안
 ```json
-{"modules":["sessions","calendar"],"claudeExecutable":"/Users/dev/.local/bin/claude","agyExecutable":"agy","soguemRepoPath":"/Users/dev/code/soguem","vaultPath":"","calendarICSURL":"(적혀 있음)","theme":{"mode":"system"},"filled":"3/3","missing":["전사 환경: mlx-whisper 가 없습니다."]}
+{"locale":"en","modules":["sessions","calendar"],"claudeExecutable":"/Users/dev/.local/bin/claude","agyExecutable":"agy","soguemRepoPath":"/Users/dev/code/soguem","vaultPath":"","calendarICSURL":"(적혀 있음)","theme":{"mode":"system"},"filled":"3/3","missing":["전사 환경: mlx-whisper 가 없습니다."]}
 ```
 
 남은 것

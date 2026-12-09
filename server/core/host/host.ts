@@ -247,7 +247,7 @@ export class AppHost {
     if (!this.onboardingValue || locale === this.settingsValue.locale) return;
     this.settingsValue = { ...this.settingsValue, locale };
     this.localeFn?.(locale);
-    this.publishOwnState();
+    void this.reload();
   }
 
   bootstrap(): Promise<void> {

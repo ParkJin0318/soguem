@@ -42,6 +42,7 @@ export function draftSummary(
 ): Record<string, unknown> {
   const { filled, fields } = checklistCount(checklist);
   return {
+    locale: draft.locale,
     modules: draft.modules,
     claudeExecutable: draft.claudeExecutable,
     agyExecutable: draft.agyExecutable,

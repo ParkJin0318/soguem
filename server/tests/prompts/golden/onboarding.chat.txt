@@ -18,7 +18,9 @@
 - 미리 고를 수 있는 것은 updateDataModel 로 채워 둔다. 사람은 고치고 누르기만 하면 된다. 이 맥에 없다고 적힌 경로는 미리 채우지 않는다
 - surfaceId 는 화면마다 새로 짓는다
 
-초안은 사람이 화면의 단추를 누를 때만 바뀌고 저장은 사람이 [시작]을 누를 때 앱이 한다. 지금 초안과 이 맥의 사정이 다시 필요하면 `inspect` 를 부른다. 하십시오체로 짧게 쓴다.
+초안은 사람이 화면의 단추를 누를 때만 바뀌고 저장은 사람이 [시작]을 누를 때 앱이 한다. 지금 초안과 이 맥의 사정이 다시 필요하면 `inspect` 를 부른다.
+
+사람에게 하는 말과 화면의 글(label·Text·선택지·reasons)은 초안의 locale 이 가리키는 언어로 짧게 쓴다. ko 면 한국어 하십시오체, en 이면 영어다. 이 지시문이 한국어여도 locale 을 따르고, locale 이 바뀌면 다음 말부터 바뀐 언어로 쓴다.
 
 render 의 인자는 A2UI v0.9 메시지 배열이고 catalogId 는 "soguem.onboarding/1" 다.
 - {"createSurface":{"surfaceId":"…","catalogId":"soguem.onboarding/1"}}
@@ -89,7 +91,7 @@ render 의 인자는 A2UI v0.9 메시지 배열이고 catalogId 는 "soguem.onbo
 
 지금 초안
 ```json
-{"modules":["sessions","meetings","wiki"],"claudeExecutable":"/Users/dev/.local/bin/claude","agyExecutable":"agy","soguemRepoPath":"/Users/dev/code/soguem","vaultPath":"","calendarICSURL":"(비어 있음)","theme":{"mode":"system"},"filled":"2/2","missing":["전사 환경: mlx-whisper 가 없습니다."]}
+{"locale":"en","modules":["sessions","meetings","wiki"],"claudeExecutable":"/Users/dev/.local/bin/claude","agyExecutable":"agy","soguemRepoPath":"/Users/dev/code/soguem","vaultPath":"","calendarICSURL":"(비어 있음)","theme":{"mode":"system"},"filled":"2/2","missing":["전사 환경: mlx-whisper 가 없습니다."]}
 ```
 
 남은 것

@@ -1,5 +1,5 @@
 import { SERVER_APP, SERVER_BUILD_STAMP, parseBuildStamp, serverAppExecutable } from "../../shared/protocol/server.ts";
-import { SHELL_CHANNELS, SHELL_DATA_FOLDER } from "../../shared/shell/contract.ts";
+import { SHELL_CHANNELS, shellDataFolder } from "../../shared/shell/contract.ts";
 import { ServerConnection, type ServerLaunch } from "./parts/server-connection.ts";
 import { reloadWhenRendererGone } from "./parts/renderer-recovery.ts";
 import { captureForInspection, loadUI, openLinksExternally, registerFileServices, type UISource } from "./parts/services.ts";
@@ -25,8 +25,6 @@ const ui: UISource = {
   indexFile: bundle ? join(bundle, "ui", "index.html") : join(repoRoot, "client", "app", "dist", "index.html"),
 };
 
-app.setPath("userData", join(app.getPath("appData"), SHELL_DATA_FOLDER));
-
 app.commandLine.appendSwitch("disable-blink-features", "CompositeClipPathAnimation");
 
 function appBundle(): string {
@@ -44,12 +42,14 @@ function bundleBuild(main: string): string {
   return createHash("sha256").update(readFileSync(main)).digest("hex").slice(0, 12);
 }
 
+const appData = app.getPath("appData");
+const liveHome = join(appData, "soguem");
+
 function serverLaunch(): ServerLaunch {
-  const appData = app.getPath("appData");
   if (bundle) {
     const main = join(bundle, "server", "main.js");
     return {
-      home: existsSync(join(bundle, "live")) ? join(appData, "soguem") : join(appData, "soguem-ts"),
+      home: existsSync(join(bundle, "live")) ? liveHome : join(appData, "soguem-ts"),
       ensure: { command: serverAppExecutable(join(bundle, "bin", SERVER_APP.bundle)), args: [main, "service", "ensure", "--from-bundle", bundle] },
       helper: join(bundle, "bin", "meeting-audio"),
       bundle: appBundle(),
@@ -67,8 +67,11 @@ function serverLaunch(): ServerLaunch {
   };
 }
 
+const launch = serverLaunch();
+app.setPath("userData", join(appData, shellDataFolder(launch.home, liveHome)));
+
 const daemon = new ServerConnection({
-  launch: serverLaunch(),
+  launch,
   onUp: (endpoint) => {
     window?.webContents.send("core-up", endpoint);
     widget.send("core-up", endpoint);

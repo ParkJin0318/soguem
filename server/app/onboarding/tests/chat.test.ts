@@ -9,6 +9,7 @@ import type { OnboardingChatStreamEvent, OnboardingChatValue } from "../../../..
 import type { SettingsSuggestValue } from "../../../../shared/protocol/app.ts";
 import type { JSONObject } from "../../../../shared/session/json-value.ts";
 import { SESSION_GATE_ENV } from "../../../../tools/src/app/protocol.ts";
+import { setLocale } from "../../../../shared/i18n.ts";
 import { ONBOARDING_MCP_SERVER, OnboardingChat, secretLike } from "../chat.ts";
 import { OnboardingDraft, type DraftSuggestions } from "../draft.ts";
 import type { OnboardingScan } from "../scan.ts";
@@ -124,6 +125,19 @@ describe("쓸 수 있는가", () => {
     expect(probe.spec).toMatchObject({ isolated: true, noBuiltinTools: true });
     expect(probe.agent.calls).toEqual(["open", "close"]);
     await until(() => !probe.agent.isRunning);
+  });
+
+  test("로그인 표시는 낼 때의 언어로 쓴다 — 확인한 뒤 첫 설정에서 언어를 바꿔도 앞 언어로 남지 않는다", async () => {
+    const { chat, last } = setup();
+    await chat.checkAvailability();
+    expect(last().availability).toMatchObject({ state: "ready", account: "로그인됨" });
+    setLocale("en");
+    try {
+      chat.refresh();
+      expect(last().availability).toMatchObject({ state: "ready", account: "Signed in" });
+    } finally {
+      setLocale("ko");
+    }
   });
 
   test("로그인이 없거나 에이전트가 하나도 없으면 까닭을 낸다", async () => {
@@ -288,6 +302,17 @@ describe("대화", () => {
     await tick();
     await render(workSurface());
     say("\n\n고른 뒤 [다음]을 눌러 주십시오.");
+    await finish();
+    expect(last().items.map((item) => (item.kind === "agent" ? item.text : item.kind))).toEqual(["먼저 하는 일을 골라 주십시오.\n\n고른 뒤 [다음]을 눌러 주십시오.", "surface"]);
+  });
+
+  test("도구 호출을 사이에 둔 두 말은 문단을 나눠 잇는다 — 앞 말의 마침표에 뒤 말이 붙지 않는다", async () => {
+    const { render, last, say, agent, finish } = await opened();
+    say("먼저 하는 일을 골라 주십시오.");
+    await tick();
+    agent().emit({ kind: "toolCall", created: true, update: { toolCallId: "r1", name: "mcp__onboarding__render", status: "in_progress", rawInput: {} } });
+    await render(workSurface());
+    say("고른 뒤 [다음]을 눌러 주십시오.");
     await finish();
     expect(last().items.map((item) => (item.kind === "agent" ? item.text : item.kind))).toEqual(["먼저 하는 일을 골라 주십시오.\n\n고른 뒤 [다음]을 눌러 주십시오.", "surface"]);
   });

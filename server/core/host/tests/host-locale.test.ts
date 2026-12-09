@@ -68,4 +68,15 @@ describe("언어 — 설정의 언어를 서버에 걸고 화면에 알린다", 
     host.previewLocale("en");
     expect(server.last<LocaleStateValue>(LOCALE_TOPIC)).toEqual({ locale: "ko" });
   });
+
+  test("첫 설정 중에 고른 언어로 모듈의 주제도 다시 낸다 — 앞 언어로 지은 이름이 화면에 남지 않는다", async () => {
+    const { host, applied } = make();
+    const republished: (Locale | undefined)[] = [];
+    host.use({ name: "probe", reload: () => { republished.push(applied.at(-1)); } });
+    await host.bootstrap();
+    republished.length = 0;
+    host.previewLocale("ko");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(republished).toEqual(["ko"]);
+  });
 });

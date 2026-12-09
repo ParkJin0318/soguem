@@ -64,15 +64,16 @@ export function OnboardingView(props: { app: AppStateValue }) {
   useEffect(() => {
     if (resumed.current || chat === undefined) return;
     resumed.current = true;
-    if (chat.items.length > 0 && stage === "welcome") setStage("setup");
+    const answered = chat.items.some((item) => item.kind === "human" || item.kind === "action");
+    if (answered && stage === "welcome") setStage("setup");
   }, [chat, stage]);
 
   const prewarmed = useRef(false);
   useEffect(() => {
-    if (prewarmed.current || availability?.state !== "ready" || chat?.status !== "idle" || mode === "form") return;
+    if (prewarmed.current || stage === "welcome" || availability?.state !== "ready" || chat?.status !== "idle" || mode === "form") return;
     prewarmed.current = true;
     void client.intent(ONBOARDING_INTENTS.chatStart, {}).catch(() => undefined);
-  }, [client, availability?.state, chat?.status, mode]);
+  }, [client, stage, availability?.state, chat?.status, mode]);
 
   const toForm = useCallback((step?: FormStepID) => {
     setFormStep(step);

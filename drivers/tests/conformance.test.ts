@@ -5,6 +5,8 @@ import type { AgentDefinition, AgentSessionSpec } from "../agents/agent.ts";
 import { agyAgent } from "../agy/agent.ts";
 import { AgyConnection } from "../agy/connection.ts";
 import { claudeAgent } from "../claude/agent.ts";
+import { localAgent } from "../local/agent.ts";
+import { LocalModelServers } from "../local/server.ts";
 import type { AgentConnection } from "../connection/connection.ts";
 import { AgentSession } from "../session/agent-session.ts";
 import { observeSession } from "../session/hooks.ts";
@@ -12,6 +14,7 @@ import { SessionClaims } from "../session/session-claims.ts";
 import { FakeAgy } from "./fake-agy.ts";
 import { until } from "./fake-agent.ts";
 import { FakeClaude, streamText, streamTool, toolResult } from "./fake-claude.ts";
+import { FakeOpenAI } from "./fake-openai.ts";
 import { ToolPresentation } from "../../shared/session/tool-presentation.ts";
 
 type Step =
@@ -22,7 +25,7 @@ type Step =
 interface Rig {
   agent: AgentKind;
   definition: AgentDefinition;
-  connection: AgentConnection;
+  connection?: AgentConnection;
   script(steps: Step[]): void;
 }
 
@@ -85,10 +88,25 @@ function agyRig(): Rig {
   };
 }
 
-const RIGS: readonly (() => Rig)[] = [claudeRig, agyRig];
+function localRig(): Rig {
+  const fake = new FakeOpenAI();
+  const definition = localAgent({ dataDirectory: "/tmp/soguem-conformance-local", endpoint: () => fake.base, fetcher: fake.fetcher, servers: new LocalModelServers() });
+  return {
+    agent: "local", definition,
+    script(steps) {
+      if (steps.some((step) => step.kind !== "say")) throw new Error("로컬 드라이버는 도구를 정말로 실행하므로 이 대본은 local-connection.test.ts 에서 본다");
+      fake.turns = [{ text: steps.map((step) => (step.kind === "say" ? step.text : "")).join("") }];
+    },
+  };
+}
+
+const RIGS: readonly (() => Rig)[] = [claudeRig, agyRig, localRig];
 
 async function trace(rig: Rig, steps: Step[], decide: (request: PermissionRequest) => "allow" | "reject" = () => "allow"): Promise<{ lines: string[]; text: string; stopReason: string }> {
-  const session = new AgentSession({ id: `conformance-${rig.agent}`, agent: rig.definition, spec: spec(rig.agent), connection: rig.connection, claims: new SessionClaims(() => false) });
+  const session = new AgentSession({
+    id: `conformance-${rig.agent}`, agent: rig.definition, spec: spec(rig.agent), claims: new SessionClaims(() => false),
+    ...(rig.connection !== undefined ? { connection: rig.connection } : {}),
+  });
   const lines: string[] = [];
   let text = "";
   session.listen((event) => {
@@ -127,11 +145,13 @@ async function both(steps: Step[]): Promise<{ claude: Awaited<ReturnType<typeof 
   return { claude, agy };
 }
 
-describe("적합성 — 두 드라이버가 같은 면을 낸다", () => {
+describe("적합성 — 드라이버들이 같은 면을 낸다", () => {
   test("글로만 답하는 턴", async () => {
-    const { claude, agy } = await both([{ kind: "say", text: "안녕" }, { kind: "say", text: "하세요" }]);
+    const steps: Step[] = [{ kind: "say", text: "안녕" }, { kind: "say", text: "하세요" }];
+    const { claude, agy } = await both(steps);
     expect(claude).toEqual({ lines: ["sessionStarted", "turnStarted:prompt", "turnEnded:end_turn"], text: "안녕하세요", stopReason: "end_turn" });
     expect(agy).toEqual(claude);
+    expect(await trace(localRig(), steps)).toEqual(claude);
   });
 
   test("권한을 묻는 셸 명령 — 묻는 모양과 답, 도구의 끝이 같다", async () => {
@@ -156,7 +176,10 @@ describe("적합성 — 두 드라이버가 같은 면을 낸다", () => {
   test("모드의 어휘 — 같은 뜻의 모드는 같은 id 로 서고 같은 id 로 바꾼다", async () => {
     for (const make of RIGS) {
       const rig = make();
-      const session = new AgentSession({ id: `modes-${rig.agent}`, agent: rig.definition, spec: spec(rig.agent), connection: rig.connection, claims: new SessionClaims(() => false) });
+      const session = new AgentSession({
+        id: `modes-${rig.agent}`, agent: rig.definition, spec: spec(rig.agent), claims: new SessionClaims(() => false),
+        ...(rig.connection !== undefined ? { connection: rig.connection } : {}),
+      });
       session.start();
       await session.opened();
       await until(() => session.isReady);

@@ -1,7 +1,8 @@
+import { t } from "../i18n.ts";
 import type { ContextUsage } from "./context-usage.ts";
 import type { JSONValue } from "./json-value.ts";
 
-export const AGENT_KINDS = ["claude", "agy"] as const;
+export const AGENT_KINDS = ["claude", "agy", "local"] as const;
 export type AgentKind = (typeof AGENT_KINDS)[number];
 
 export const LEGACY_AGENT_KIND: AgentKind = "claude";
@@ -10,10 +11,10 @@ export function isAgentKind(value: unknown): value is AgentKind {
   return (AGENT_KINDS as readonly unknown[]).includes(value);
 }
 
-const AGENT_LABELS: Record<AgentKind, string> = { claude: "Claude", agy: "Antigravity" };
+const AGENT_LABELS: Record<AgentKind, () => string> = { claude: () => "Claude", agy: () => "Antigravity", local: () => t("Local model") };
 
 export function agentLabel(agent: AgentKind): string {
-  return AGENT_LABELS[agent];
+  return AGENT_LABELS[agent]();
 }
 
 export interface AgentCapabilities {

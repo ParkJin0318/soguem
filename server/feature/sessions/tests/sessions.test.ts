@@ -117,6 +117,7 @@ async function makeWorld(init: {
   sessionCap?: number;
   enginePacks?: boolean;
   localTools?: SessionEngineOptions["localTools"];
+  probeAgent?: SessionEngineOptions["probeAgent"];
   prewarm?: boolean;
 } = {}): Promise<World> {
   const root = mkdtempSync(join(tmpdir(), "sessions-test-"));
@@ -175,6 +176,7 @@ async function makeWorld(init: {
     browserShimRoot: join(root, "browser"),
     ...(init.resolveExecutable !== undefined ? { resolveExecutable: init.resolveExecutable } : {}),
     ...(init.localTools !== undefined ? { localTools: init.localTools } : {}),
+    ...(init.probeAgent !== undefined ? { probeAgent: init.probeAgent, modelProbeDelayMs: 0 } : {}),
     publishIntervalMs: 1,
   });
   world.engine = engine;
@@ -1972,6 +1974,28 @@ describe("세션 탭 — 이어 열기", () => {
     await until(() => live(world).sessions[1]!.title === "붙여 둔 제목");
     await world.server.call("session.resume", { id, entry: { sessionID: "S-ended" } });
     await expect(world.server.call("session.resume", { id, entry: { sessionID: "" } })).rejects.toThrow("잘못된 인자입니다");
+  });
+});
+
+describe("세션 탭 — 모델 목록", () => {
+  test("설정에서 에이전트 실행 파일을 바꾸면 모델을 다시 물어 목록에 그 에이전트가 선다", async () => {
+    const asked: string[] = [];
+    const world = await makeWorld({
+      probeAgent: async (agent) => {
+        asked.push(agent);
+        if (agent !== "local" || world.host.settings.localExecutable === "") return undefined;
+        return { modes: [], configOptions: [{ id: "model", name: "모델", category: "model", currentValue: "qwen4", options: [{ value: "qwen4", name: "qwen4" }] }] };
+      },
+    });
+    await until(() => asked.includes("local"));
+    expect(world.engine.models.models("local")).toEqual([]);
+    const before = asked.length;
+    await world.host.saveSettings({ ...world.host.settings });
+    await Bun.sleep(20);
+    expect(asked).toHaveLength(before);
+    await world.host.saveSettings({ ...world.host.settings, localExecutable: "/Users/dev/.local/bin/qwen4" });
+    await until(() => world.engine.models.models("local").length > 0);
+    expect(world.engine.models.models("local").map((choice) => choice.value)).toEqual(["qwen4"]);
   });
 });
 

@@ -31,6 +31,7 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([key, value])
 const MODELS: Record<AgentKind, string> = {
   claude: process.env.AGENT_PARITY_CLAUDE_MODEL ?? "haiku",
   agy: process.env.AGENT_PARITY_AGY_MODEL ?? "gemini-3.8-flash",
+  local: process.env.AGENT_PARITY_LOCAL_MODEL ?? "",
 };
 const NEUTRAL_MODES = [SESSION_MODE.default, SESSION_MODE.acceptEdits, SESSION_MODE.plan, SESSION_MODE.bypass];
 

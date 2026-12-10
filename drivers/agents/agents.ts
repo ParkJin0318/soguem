@@ -2,11 +2,13 @@ import { AGENT_KINDS, type AgentKind } from "../../shared/session/agent-protocol
 import type { AgentDefinition } from "./agent.ts";
 import { agyAgent, type AgyAgentOptions } from "../agy/agent.ts";
 import { claudeAgent, type ClaudeAgentOptions } from "../claude/agent.ts";
+import { localAgent, type LocalAgentOptions } from "../local/agent.ts";
 import { t } from "../../shared/i18n.ts";
 
 export interface AgentsOptions {
   claude?: ClaudeAgentOptions;
   agy: AgyAgentOptions;
+  local?: LocalAgentOptions;
 }
 
 export class Agents {
@@ -31,5 +33,5 @@ export class Agents {
 }
 
 export function createAgents(options: AgentsOptions): Agents {
-  return new Agents([claudeAgent(options.claude), agyAgent(options.agy)]);
+  return new Agents([claudeAgent(options.claude), agyAgent(options.agy), ...(options.local !== undefined ? [localAgent(options.local)] : [])]);
 }

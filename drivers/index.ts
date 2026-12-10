@@ -16,6 +16,9 @@ export { TESTED_VERSIONS, compareVersions, versionStatus, type AgentVersionStatu
 export { claudeAgent, type ClaudeAgentOptions } from "./claude/agent.ts";
 export { agyAgent, agyIsolatedHome, agyWorkspace, prepareAgyWorkspace, type AgyAgentOptions } from "./agy/agent.ts";
 export { liveAgySessions, type AgyExternalSession } from "./agy/history.ts";
+export { localAgent, localSessionsDirectory, type LocalAgentOptions } from "./local/agent.ts";
+export { DEFAULT_LOCAL_MODEL_URL } from "./local/endpoint.ts";
+export { LocalModelServers } from "./local/server.ts";
 
 export {
   AGENT_INSPECT_TOPICS, NO_SESSION_ABILITIES,

@@ -2,9 +2,10 @@ import type { AgentKind } from "../../shared/session/agent-protocol.ts";
 import type { InspectSection } from "../connection/connection.ts";
 import agyWire from "../coverage/agy-wire.json";
 import claudeWire from "../coverage/claude-wire.json";
+import { LOCAL_TESTED_BUILD } from "../local/endpoint.ts";
 import { t } from "../../shared/i18n.ts";
 
-export const TESTED_VERSIONS: Record<AgentKind, string> = { claude: claudeWire.source.cli, agy: agyWire.source.cli };
+export const TESTED_VERSIONS: Record<AgentKind, string> = { claude: claudeWire.source.cli, agy: agyWire.source.cli, local: LOCAL_TESTED_BUILD };
 
 export type VersionDrift = "same" | "newer" | "older" | "unknown";
 

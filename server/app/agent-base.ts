@@ -3,7 +3,7 @@ import { GateHooks, ModelCatalog, probeAgentOptions, type AgentOptions, type Age
 import type { AgentKind } from "../../shared/session/agent-protocol.ts";
 import { APP_OPERATIONS, SESSION_GATE_AGENTS, type AppSessionGate } from "../../tools/src/app/protocol.ts";
 import { supportDirectory } from "../core/data/paths.ts";
-import { agentExecutableSetting, serverAgents } from "../core/engine/agents.ts";
+import { agentExecutableSetting, agentExecutablesKey, serverAgents } from "../core/engine/agents.ts";
 import type { AppHost, AppModule } from "../core/host/host.ts";
 import { SESSION_ENGINE } from "../core/session/engine.ts";
 import { PermissionModeMemory } from "../core/session/permission-memory.ts";
@@ -32,7 +32,7 @@ export function install(host: AppHost, options: AgentBaseOptions = {}): AgentBas
   const agents = options.agents ?? serverAgents();
   const shell = new SessionShellContext();
   let closed = false;
-  let scheduled = false;
+  let scheduled: string | undefined;
   let catalog: ModelCatalog | undefined;
 
   const probe = options.probeAgent ?? (async (agent: AgentKind): Promise<AgentOptions | undefined> => {
@@ -63,8 +63,10 @@ export function install(host: AppHost, options: AgentBaseOptions = {}): AgentBas
     name: AGENT_BASE_MODULE,
     refreshModels,
     reload(): void {
-      if (scheduled || closed || !owns()) return;
-      scheduled = true;
+      if (closed || !owns()) return;
+      const executables = agentExecutablesKey(host.settings);
+      if (scheduled === executables) return;
+      scheduled = executables;
       const timer = setTimeout(() => { void refreshModels().catch(() => undefined); }, options.delayMs ?? MODEL_PROBE_DELAY_MS);
       timer.unref?.();
     },

@@ -98,6 +98,9 @@ const AGY_MODELS = [
   { value: "gemini-4-neon", name: "Gemini 4 Neon" },
   { value: "gemini-3.8-flash", name: "Gemini 3.8 Flash" },
 ];
+const LOCAL_MODELS = [
+  { value: "Qwen4-35B-A3B-UD-IQ4_XS.gguf", name: "Qwen4-35B-A3B-UD-IQ4_XS" },
+];
 const CLAUDE_MODELS = [
   { value: "opus", name: "Opus 5.5", description: "For complex work and everyday tasks" },
   { value: "sonnet", name: "Sonnet 5.5", description: "Most efficient for simpler tasks" },
@@ -109,10 +112,11 @@ const AGENT_SAMPLES: Record<AgentKind, Pick<SessionHead, "capabilities" | "extra
     extraOptions: [{ id: "fast", label: "Fast mode", current: "off", choices: [{ value: "off", label: "Off" }, { value: "on", label: "On" }] }],
   },
   agy: { capabilities: { ultrathinkKeyword: false }, extraOptions: [] },
+  local: { capabilities: { ultrathinkKeyword: false }, extraOptions: [] },
 };
 
 function modelFields(agent: AgentKind, current: string | undefined, own?: { value: string; name: string; description?: string }[]): Pick<SessionHead, "capabilities" | "models" | "extraOptions"> {
-  const catalog: Record<AgentKind, { value: string; name: string; description?: string }[]> = { claude: CLAUDE_MODELS, agy: AGY_MODELS };
+  const catalog: Record<AgentKind, { value: string; name: string; description?: string }[]> = { claude: CLAUDE_MODELS, agy: AGY_MODELS, local: LOCAL_MODELS };
   const group = (kind: AgentKind): SessionModelGroup => ({
     agent: kind, label: agentLabel(kind),
     items: (kind === agent && own !== undefined && own.length > 0 ? own : catalog[kind]).map((choice) => ({

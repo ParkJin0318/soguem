@@ -15,7 +15,7 @@ import type { PlanUsage } from "../../../shared/session/plan-usage.ts";
 import type { CardSection, SessionCardName } from "../../../shared/session/command-card.ts";
 import { parseModelKey, type ModelRef } from "../../../shared/session/agent-models.ts";
 import type { IntegrationSettings } from "../../../shared/models/integration-settings.ts";
-import { EXECUTABLE_SETTING, headlessRunner, serverAgents } from "../engine/agents.ts";
+import { EXECUTABLE_SETTING, agentExecutablesKey, followLocalModelURL, headlessRunner, serverAgents } from "../engine/agents.ts";
 import { sessionModelMenu } from "./model-menu.ts";
 import { FileMention, FileMentionIndex } from "../engine/history/session-history.ts";
 import type { TerminalLaunchTarget } from "../../../shared/session/launch-target.ts";
@@ -81,6 +81,7 @@ export interface SessionLaunch {
 export interface SessionEngineOptions {
   makeConnection?: (spec: AgentSessionSpec, open: SessionOpen) => AgentConnection;
   resumeDelayMs?: number;
+  modelProbeDelayMs?: number;
   sleepWatch?: Pick<SleepWatchInit, "now" | "tickMs" | "gapMs" | "graceMs">;
   attentionTiming?: { summaryWaitMs: number; pollMs: number };
   sessionCap?: number;
@@ -135,7 +136,9 @@ export class SessionEngine implements AppModule {
 
   private closed = false;
   private resumedAtLaunch = false;
+  private probedExecutables: string | undefined;
   private readonly resumeDelayMs: number;
+  private readonly modelProbeDelayMs: number;
   readonly sleepWatch: SleepWatch;
   private readonly sources: SessionSource[] = [];
   private readonly extensions = new Map<string, SessionExtension>();
@@ -192,6 +195,7 @@ export class SessionEngine implements AppModule {
     this.makeConnection = options.makeConnection;
     this.home = options.home ?? homedir();
     this.resumeDelayMs = options.resumeDelayMs ?? 1_500;
+    this.modelProbeDelayMs = options.modelProbeDelayMs ?? MODEL_PROBE_DELAY_MS;
     this.sleepWatch = new SleepWatch({
       ...options.sleepWatch,
       sessions: () => this.allSessions().filter((session) => session.isRunning).map((session) => sleepTarget(session, (run) => this.host.clients.whenAttended(run))),
@@ -201,6 +205,7 @@ export class SessionEngine implements AppModule {
     this.fileIndex = options.fileIndex ?? new FileMentionIndex();
     this.publishIntervalMs = options.publishIntervalMs;
     this.resolveExecutable = options.resolveExecutable ?? realResolveExecutable;
+    followLocalModelURL(() => this.host.settings.localModelURL);
     this.agents = serverAgents(options.agyWorkspace);
     this.probesModels = options.probeModels === true;
     const runner = options.runner ?? new ShellProcessRunner();
@@ -265,9 +270,12 @@ export class SessionEngine implements AppModule {
     this.host.publish(SESSIONS_ATTENTION_TOPIC, this.attention.state());
     this.stopWatchingInput ??= watchInputPreferences(this.home, () => this.publishInput());
     this.sleepWatch.start();
+    const executables = agentExecutablesKey(this.host.settings);
+    if (this.resumedAtLaunch && executables !== this.probedExecutables) void this.models.refresh();
+    this.probedExecutables = executables;
     if (!this.resumedAtLaunch) {
       this.resumedAtLaunch = true;
-      const probe = setTimeout(() => { if (!this.closed) void this.models.refresh(); }, MODEL_PROBE_DELAY_MS);
+      const probe = setTimeout(() => { if (!this.closed) void this.models.refresh(); }, this.modelProbeDelayMs);
       probe.unref?.();
       const timer = setTimeout(() => this.host.clients.whenAttended(() => void this.resumeInterruptedTurns()), this.resumeDelayMs);
       timer.unref?.();

@@ -43,15 +43,18 @@ function honors(agent: AgentDefinition, spec: AgentSessionSpec): boolean {
 }
 
 export const ONBOARDING_MODEL = "sonnet";
-const ONBOARDING_MODELS: Record<AgentKind, string | undefined> = { claude: ONBOARDING_MODEL, agy: undefined };
+const ONBOARDING_MODELS: Record<AgentKind, string | undefined> = { claude: ONBOARDING_MODEL, agy: undefined, local: undefined };
 
-const AGENT_NAMES: Record<AgentKind, string> = { claude: "Claude Code", agy: "Antigravity" };
+const ONBOARDING_CANDIDATE: Record<AgentKind, boolean> = { claude: true, agy: true, local: false };
+
+const AGENT_NAMES: Record<AgentKind, () => string> = { claude: () => "Claude Code", agy: () => "Antigravity", local: () => t("Local model") };
 const loginHint = (kind: AgentKind): string => ({
   claude: t("You're not signed in to Claude Code. Open claude in Terminal and sign in to set up soguem in a conversation."),
   agy: t("You're not signed in to Antigravity. Open agy in Terminal and sign in to set up soguem in a conversation."),
+  local: t("The local model server isn't ready. Check the local model address and launch command in Settings."),
 })[kind];
 export const noAgentReason = (): string => t("Couldn't find Claude Code or Antigravity. Install one and sign in to set up soguem in a conversation.");
-const launchFailed = (kind: AgentKind, error: unknown): string => t("Couldn't launch {kind}: {error}", { kind: AGENT_NAMES[kind], error: connectionErrorText(error) });
+const launchFailed = (kind: AgentKind, error: unknown): string => t("Couldn't launch {kind}: {error}", { kind: AGENT_NAMES[kind](), error: connectionErrorText(error) });
 
 export const ONBOARDING_MCP_SERVER = "onboarding";
 const INSPECT_TOOL = "inspect";
@@ -135,7 +138,7 @@ export class OnboardingChat {
   constructor(private readonly init: OnboardingChatInit) {
     this.now = init.now ?? (() => new Date());
     const agents = serverAgents();
-    this.candidates = init.agent === undefined ? agents.all() : [agents.get(init.agent)];
+    this.candidates = init.agent === undefined ? agents.all().filter((definition) => ONBOARDING_CANDIDATE[definition.kind]) : [agents.get(init.agent)];
     this.agent = this.candidates[0]!;
   }
 
@@ -165,7 +168,7 @@ export class OnboardingChat {
       const outcome = await this.probe(candidate);
       if (outcome === undefined) {
         this.agent = candidate;
-        this.availability = { state: "ready", account: t({ message: "Signed in", context: "chat" }), agent: AGENT_NAMES[candidate.kind] };
+        this.availability = { state: "ready", account: t({ message: "Signed in", context: "chat" }), agent: AGENT_NAMES[candidate.kind]() };
         this.refresh();
         return;
       }

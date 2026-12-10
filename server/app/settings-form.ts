@@ -50,6 +50,7 @@ const notificationLevels = (): Record<SessionNotificationLevel, string> => ({ of
 const SUMMARY_MODELS: Record<AgentKind, readonly { value: string; label: string }[]> = {
   claude: CLAUDE_MODELS.map((model) => ({ value: model, label: claudeModelDisplayName(model) })),
   agy: [],
+  local: [],
 };
 
 export function summaryModelOptions(settings: IntegrationSettings, agents: Agents, catalog: readonly CatalogEntry[]): { value: string; label: string }[] {

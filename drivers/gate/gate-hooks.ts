@@ -3,11 +3,12 @@ import { t } from "../../shared/i18n.ts";
 import type { AgentGateDialect } from "../agents/agent.ts";
 import { agyGate } from "../agy/agent.ts";
 import { claudeGate } from "../claude/agent.ts";
+import { localGate } from "../local/agent.ts";
 import { BROWSER_GATE_TOOL, type GateCall, type GateDecision, type GateEntry } from "./gate-call.ts";
 
 export { BROWSER_GATE_TOOL, type GateCall, type GateDecision, type GateEntry } from "./gate-call.ts";
 
-const DIALECTS: Record<AgentKind, AgentGateDialect> = { claude: claudeGate, agy: agyGate };
+const DIALECTS: Record<AgentKind, AgentGateDialect> = { claude: claudeGate, agy: agyGate, local: localGate };
 
 export function gateDialect(agent: AgentKind): AgentGateDialect {
   return DIALECTS[agent];

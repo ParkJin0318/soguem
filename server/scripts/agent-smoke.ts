@@ -1,15 +1,23 @@
 import { createAgents, LiveSessionController, SessionClaims } from "../../drivers/index.ts";
-import { isAgentKind } from "../../shared/session/agent-protocol.ts";
+import { type AgentKind, isAgentKind } from "../../shared/session/agent-protocol.ts";
 
 const [agentArg, cwd, ...rest] = process.argv.slice(2);
 if (!isAgentKind(agentArg) || cwd === undefined) {
-  console.error("사용법: agent-smoke.ts <claude|agy> <cwd> [프롬프트]");
+  console.error("사용법: agent-smoke.ts <claude|agy|local> <cwd> [프롬프트]");
   process.exit(2);
 }
 const prompt = rest.join(" ") || "Reply with exactly: SMOKE-OK";
 const env = Object.fromEntries(Object.entries(process.env).filter(([key, value]) => value !== undefined && !key.startsWith("CLAUDE") && !key.startsWith("SOGUEM_"))) as Record<string, string>;
-const executable = agentArg === "claude" ? (process.env.AGENT_SMOKE_CLAUDE ?? Bun.which("claude") ?? "claude") : (Bun.which("agy") ?? "agy");
-const definition = createAgents({ agy: { workspace: `${cwd}/.agy-app` } }).get(agentArg);
+const EXECUTABLES: Record<AgentKind, () => string> = {
+  claude: () => process.env.AGENT_SMOKE_CLAUDE ?? Bun.which("claude") ?? "claude",
+  agy: () => Bun.which("agy") ?? "agy",
+  local: () => process.env.AGENT_SMOKE_LOCAL ?? Bun.which("qwen4") ?? "",
+};
+const executable = EXECUTABLES[agentArg]();
+const definition = createAgents({
+  agy: { workspace: `${cwd}/.agy-app` },
+  local: { dataDirectory: `${cwd}/.local-app`, ...(process.env.AGENT_SMOKE_LOCAL_URL !== undefined ? { endpoint: () => process.env.AGENT_SMOKE_LOCAL_URL } : {}) },
+}).get(agentArg);
 const controller = new LiveSessionController({
   id: "smoke",
   claims: new SessionClaims(() => false),

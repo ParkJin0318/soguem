@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Layers, PanelLeft, Settings2, type LucideIcon } from "lucide-react";
 import { MODULE_IDS } from "../../../shared/catalog.ts";
+import { DEFAULT_LOCAL_MODEL_URL } from "../../../shared/models/integration-settings.ts";
 import { ComboField, ProblemRow, Select, TextField } from "../../core/designsystem/index.ts";
 import { LOCALES, LOCALE_NAMES, t } from "../../../shared/i18n.ts";
 import { SettingRow, SettingsGroup } from "./group.tsx";
@@ -117,6 +118,26 @@ export function generalBodies(page: PageContext): Record<GeneralPage, () => Reac
                   <>
                     <ComboField placeholder="agy" value={settings.agyExecutable} options={suggest.agyExecutable} onChange={(agyExecutable) => change({ agyExecutable })} />
                     {pickPath("file", settings.agyExecutable.startsWith("/") ? settings.agyExecutable : "", (agyExecutable) => change({ agyExecutable }))}
+                  </>
+                )}
+              />
+            </SettingsGroup>
+          )}
+          {usesAgents(settings) && (
+            <SettingsGroup title={t("Local model")}>
+              <SettingRow
+                title={t("Model server address")}
+                description={t("The address of an OpenAI-compatible server such as llama-server, Ollama or LM Studio. Sessions that use a local model talk to it.")}
+                detail={<TextField placeholder={DEFAULT_LOCAL_MODEL_URL} value={settings.localModelURL} onChange={(localModelURL) => change({ localModelURL })} />}
+              />
+              <SettingRow
+                title={t("Launch command")}
+                description={t("The executable that starts the model server. soguem runs it when the address doesn't answer, and stops a server it started after 10 idle minutes. Leave empty to turn local models off.")}
+                help={ABSOLUTE_PATH_HELP}
+                detail={(
+                  <>
+                    <TextField placeholder={t("Executable path")} value={settings.localExecutable} onChange={(localExecutable) => change({ localExecutable })} />
+                    {pickPath("file", settings.localExecutable.startsWith("/") ? settings.localExecutable : "", (localExecutable) => change({ localExecutable }))}
                   </>
                 )}
               />

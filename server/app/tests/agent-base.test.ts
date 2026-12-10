@@ -52,7 +52,7 @@ describe("모델 카탈로그", () => {
     host.use(base);
     await host.bootstrap();
     await base.refreshModels();
-    expect(asked.sort()).toEqual(["agy", "claude"]);
+    expect(asked.sort()).toEqual(["agy", "claude", "local"]);
     expect(changed).toBeGreaterThan(0);
     const catalog = new PermissionModeMemory(store).catalog();
     expect(catalog.map((entry) => [entry.agent, entry.models.map((model) => model.value)])).toEqual([["agy", ["gemini-x", "gemini-y"]]]);
@@ -62,6 +62,31 @@ describe("모델 카탈로그", () => {
     expect(choices.at(-1)).toEqual({ value: "agy:gemini-y", label: "Antigravity · GEMINI-Y" });
     const kept = summaryModelOptions({ ...host.settings, summaryModel: "agy:gone" }, serverAgents(), []);
     expect(kept.at(-1)).toEqual({ value: "agy:gone", label: "Antigravity · gone" });
+  });
+
+  test("실행 파일 설정이 바뀌면 다시 묻는다 — 늦게 설정한 에이전트도 목록에 선다", async () => {
+    const { host } = make({ modules: ["meetings"] });
+    const asked: AgentKind[] = [];
+    const base = install(host, {
+      delayMs: 0,
+      probeAgent: async (agent) => {
+        asked.push(agent);
+        return agent === "local" && host.settings.localExecutable !== "" ? options(["qwen4"]) : undefined;
+      },
+    });
+    host.use(base);
+    await host.bootstrap();
+    const wait = async (done: () => boolean) => {
+      for (let tries = 0; tries < 200 && !done(); tries += 1) await Bun.sleep(5);
+    };
+    await wait(() => asked.includes("local"));
+    const before = asked.length;
+    await host.saveSettings({ ...host.settings });
+    await Bun.sleep(20);
+    expect(asked.length).toBe(before);
+    await host.saveSettings({ ...host.settings, localExecutable: "/Users/dev/.local/bin/qwen4" });
+    await wait(() => asked.filter((agent) => agent === "local").length === 2);
+    expect(asked.filter((agent) => agent === "local")).toHaveLength(2);
   });
 
   test("세션 엔진이 꽂혀 있으면 엔진이 채운다 — 여기서는 묻지 않는다. 온보딩 동안에도 묻지 않는다", async () => {

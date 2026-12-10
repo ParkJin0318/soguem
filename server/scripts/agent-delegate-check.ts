@@ -39,7 +39,7 @@ const workerAgent: AgentKind = workerArg;
 const cwd = resolve(cwdArg);
 const repo = resolve(import.meta.dir, "../..");
 const isRepository = existsSync(join(cwd, ".git"));
-const MODELS: Record<AgentKind, string> = { claude: "haiku", agy: "gemini-3.8-flash" };
+const MODELS: Record<AgentKind, string> = { claude: "haiku", agy: "gemini-3.8-flash", local: "" };
 const SEND_MESSAGE_FULL_NAME = `mcp__${SESSION_MCP_SERVER}__${SEND_MESSAGE_TOOL}`;
 
 const cli = serverCliPath();

@@ -28,6 +28,8 @@ const DEFAULT_SESSION_NOTIFICATIONS: SessionNotificationLevels = { permission: "
 
 export const SESSION_TEXT_SIZE = { min: 12, max: 18, default: 15 } as const;
 
+export const DEFAULT_LOCAL_MODEL_URL = "http://127.0.0.1:8181/v1";
+
 export const DEFAULT_SCHEDULED_PROMPT = { leadMinutes: 1, trailMinutes: 3 } as const;
 export const SCHEDULED_PROMPT_MAX_MINUTES = 120;
 
@@ -36,6 +38,8 @@ export interface IntegrationSettings {
   soguemRepoPath: string;
   claudeExecutable: string;
   agyExecutable: string;
+  localExecutable: string;
+  localModelURL: string;
   claudeModel: (typeof CLAUDE_MODELS)[number];
   summaryModel: string;
   transcriptionLanguage: string;
@@ -67,6 +71,8 @@ export function newIntegrationSettings(init: Partial<Omit<IntegrationSettings, "
     soguemRepoPath: "",
     claudeExecutable: "claude",
     agyExecutable: "agy",
+    localExecutable: "",
+    localModelURL: DEFAULT_LOCAL_MODEL_URL,
     claudeModel: DEFAULT_CLAUDE_MODEL,
     summaryModel: "",
     transcriptionLanguage: "ko",
@@ -111,6 +117,8 @@ export const integrationSettingsSchema: z.ZodType<IntegrationSettings> = z
     soguemRepoPath: z.string().optional(),
     claudeExecutable: z.string().optional(),
     agyExecutable: z.string().optional(),
+    localExecutable: z.string().optional(),
+    localModelURL: z.string().optional(),
     claudeModel: z.enum(CLAUDE_MODELS).optional().catch(undefined),
     summaryModel: z.string().optional().catch(undefined),
     transcriptionLanguage: z.string().optional(),

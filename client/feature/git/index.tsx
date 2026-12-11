@@ -191,6 +191,7 @@ export function GitView(props: { active: boolean }) {
         </ListColumn>
         <DetailColumn
           onKeyDown={onDetailKey}
+          swap={local.pane !== "changes" ? local.commits.join("\n") : changes?.kind === "file" ? changes.path : changes?.kind === "files" ? changes.paths.join("\n") : changes?.kind}
           bar={(
             <DetailBar
               {...(fileAt >= 0 ? {

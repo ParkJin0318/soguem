@@ -1,11 +1,11 @@
 import {
-  BookOpen, Calendar, ChartColumn, GitBranch, Mic, Puzzle, Settings, SquareTerminal, type LucideIcon,
+  BookOpen, Calendar, ChartColumn, GitBranch, GraduationCap, Mic, Puzzle, Settings, SquareTerminal, type LucideIcon,
 } from "lucide-react";
 import { t } from "../../../shared/i18n.ts";
 
 export type BuiltinSectionID =
   | "meetings" | "calendar" | "plugins" | "session"
-  | "wiki" | "git" | "usage" | "settings";
+  | "wiki" | "learning" | "git" | "usage" | "settings";
 export type SectionID = BuiltinSectionID | (string & {});
 
 export interface SectionInfo {
@@ -22,6 +22,7 @@ export const SECTIONS: Record<BuiltinSectionID, SectionInfo> = {
   plugins: info("plugins", t("Plugins"), Puzzle),
   session: info("session", t("Sessions"), SquareTerminal),
   wiki: info("wiki", "Wiki", BookOpen),
+  learning: info("learning", t("Learning"), GraduationCap),
   git: info("git", "Git", GitBranch),
   usage: info("usage", t("Usage"), ChartColumn),
   settings: info("settings", t("Settings"), Settings),

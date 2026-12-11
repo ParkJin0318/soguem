@@ -3,7 +3,7 @@ import { Folder, FolderOpen, GitBranch, History } from "lucide-react";
 import { Kbd, List, ListItem, Text, ToggleButton } from "../../core/designsystem/ui/index.ts";
 import { SESSIONS_LIVE_TOPIC, type LiveSessionsState } from "../../../shared/protocol/sessions.ts";
 import { t } from "../../../shared/i18n.ts";
-import { Button, Spinner, TextField } from "../../core/designsystem/index.ts";
+import { Button, Rise, RiseScope, Spinner, TextField } from "../../core/designsystem/index.ts";
 import { useTopic } from "../../core/data/hooks.ts";
 import { usePaneFocused } from "../../core/ui/pane.ts";
 import { tildePath } from "../../core/session/local.ts";
@@ -60,19 +60,21 @@ export function SessionHome(props: { active: boolean }) {
       <div className="ss-home-drag" />
       <div className="ss-home-scroll">
       <div className="ss-home-column">
-        <div className="ss-home-greeting">
+        <Rise index={0} className="ss-home-greeting">
           <SessionMascot active={props.active} />
           <div className="ss-home-where">
             <Text type="large" as="h2" maxLines={1}>{t("New session")}</Text>
           </div>
           <Text type="display-2" as="h1">{t("Where do you want to start?")}</Text>
-        </div>
+        </Rise>
 
         {targets.length > 0 && (
-          <TextField
-            ref={field} value={query} placeholder={t("Find a folder")} aria-label={t("Find a folder")} spellCheck={false}
-            onChange={(value) => { setQuery(value); setCursor(0); }} onKeyDown={onKeyDown}
-          />
+          <Rise index={1}>
+            <TextField
+              ref={field} value={query} placeholder={t("Find a folder")} aria-label={t("Find a folder")} spellCheck={false}
+              onChange={(value) => { setQuery(value); setCursor(0); }} onKeyDown={onKeyDown}
+            />
+          </Rise>
         )}
 
         {targets.length === 0 ? (
@@ -84,6 +86,7 @@ export function SessionHome(props: { active: boolean }) {
         ) : shown.length === 0 ? (
           <Text as="p" type="body" color="secondary" className="ss-home-note">{t({ message: "No folders match “{query}”.", context: "sessions" }, { query: query.trim() })}</Text>
         ) : (
+          <RiseScope from={2}>
           <List
             density="compact" className="ss-home-folders"
             header={live?.launchTargetsTitle !== undefined
@@ -99,9 +102,10 @@ export function SessionHome(props: { active: boolean }) {
               />
             ))}
           </List>
+          </RiseScope>
         )}
 
-        <div className="ss-home-options">
+        <Rise index={3} className="ss-home-options">
           {shell !== undefined && (
             <Button size="sm" pending={starting && opening === undefined} disabled={starting} onClick={actions.chooseFolder}>
               <FolderOpen size={16} />{t("Choose folder…")}
@@ -110,7 +114,7 @@ export function SessionHome(props: { active: boolean }) {
           <span className="spacer" />
           <ToggleButton size="sm" label={t("Start in worktree")} icon={<GitBranch size={16} />} isPressed={worktree} onPressedChange={actions.toggleWorktree} />
           <ToggleButton size="sm" label={t("Continue latest conversation")} icon={<History size={16} />} isPressed={continueLatest} onPressedChange={actions.toggleContinueLatest} />
-        </div>
+        </Rise>
       </div>
       </div>
     </div>

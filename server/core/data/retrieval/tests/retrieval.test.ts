@@ -103,6 +103,11 @@ describe("색인과 검색", () => {
     const wikiOnly = await search(index, { embedder }, "검색", { sources: ["wiki"] });
     expect(wikiOnly.every((hit) => hit.source === "wiki")).toBe(true);
     expect(wikiOnly[0]!.ref).toBe("search");
+    expect(index.documentsOf("wiki")).toEqual([
+      { id: "wiki:ledger", ref: "ledger", title: "ledger", info: {} },
+      { id: "wiki:search", ref: "search", title: "search", info: {} },
+    ]);
+    expect(index.documentsOf("session")).toEqual([]);
   });
 
   test("문서 안(within)은 묶지 않고 그 문서의 조각만 매긴다 — 다른 문서가 더 맞아도 들지 않는다", async () => {

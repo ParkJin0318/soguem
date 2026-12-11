@@ -110,11 +110,16 @@
 
   --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-press: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --ease-fold: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glow: cubic-bezier(0.33, 0, 0.2, 1);
 
   --animate-pop-in: pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-pop-out: pop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   --animate-panel-in: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-panel-beside-in: panel-beside-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-panel-beside-in: panel-beside-in 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-in: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-msg-in: msg-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-in: fade-in 0.2s ease-out both;
@@ -122,6 +127,7 @@
   --animate-status-pulse: status-pulse 1.6s steps(2, jump-none) infinite var(--loop-play-state, running);
   --animate-spin: spin 0.8s linear infinite var(--loop-play-state, running);
   --animate-shimmer: shimmer 1.6s ease-in-out infinite var(--loop-play-state, running);
+  --animate-breathe: breathe 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite var(--loop-play-state, running);
 }
 
 :root {
@@ -147,10 +153,22 @@
   --radius-composer: 12px;
   --radius-full: 9999px;
 
+  --duration-exit: 100ms;
   --duration-hover: 120ms;
+  --duration-enter: 140ms;
+  --duration-press: 160ms;
   --duration-pop: 200ms;
+  --duration-fold: 220ms;
   --duration-panel: 240ms;
+  --duration-slide: 300ms;
   --duration-long: 600ms;
+  --duration-stagger: 40ms;
+  --duration-lift: 180ms;
+  --duration-swap: 180ms;
+  --duration-check: 220ms;
+  --duration-rise: 240ms;
+  --duration-ring: 500ms;
+  --duration-flash: 1500ms;
 
   --tracking-ui: 0;
 

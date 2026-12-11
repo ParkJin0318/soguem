@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { useConnectionStatus, useCore, useQuery, useTopic } from "../../core/data/hooks.ts";
 import { useWidth } from "../../core/designsystem/chart/use-width.ts";
-import { IconButton, PageHeader, ProgressBar, Spinner } from "../../core/designsystem/index.ts";
+import { cn, IconButton, PageHeader, ProgressBar, RiseScope, Spinner, Swap, useRise } from "../../core/designsystem/index.ts";
 import { ListColumn } from "../../core/designsystem/list-detail.tsx";
 import {
   Badge, Heading, SegmentedControl, SegmentedControlItem, Table, Text, Timestamp, type TableColumn,
@@ -86,8 +86,9 @@ function Plans(props: { plans: readonly UsagePlanValue[]; settled: boolean }) {
 
 function Plan(props: { plan: UsagePlanValue }) {
   const { plan } = props;
+  const rise = useRise();
   return (
-    <div className="us-plan" aria-busy={plan.state === "loading"}>
+    <div className={cn("us-plan", rise.className)} style={rise.style} aria-busy={plan.state === "loading"}>
       <div className="us-plan-head">
         <Text type="label" weight="semibold" maxLines={1}>{plan.label}</Text>
         {plan.subscription !== undefined && <Badge variant="neutral" label={plan.subscription} />}
@@ -143,7 +144,8 @@ function Tokens(props: {
       ) : tokens.total.total === 0 ? (
         <Text as="p" type="supporting" color="secondary" className="us-text">{t("No tokens counted in this period.")}</Text>
       ) : (
-        <>
+        <Swap on={tokens.rangeLabel} className="us-tokens">
+          <RiseScope>
           <dl className="us-tiles">
             <Tile label={t("Total tokens")} value={tokens.total.total} detail={responsesText(tokens.total.responses)} lead />
             <Tile label={t("Input")} value={tokens.total.input} />
@@ -163,7 +165,8 @@ function Tokens(props: {
           <Text as="p" type="supporting" color="secondary" className="us-text">
             {t("Counted from the history left on this Mac. Usage on other devices isn't included.")}
           </Text>
-        </>
+          </RiseScope>
+        </Swap>
       )}
     </section>
   );
@@ -175,8 +178,9 @@ function responsesText(responses: number): string {
 }
 
 function Tile(props: { label: string; value: number; detail?: string; lead?: boolean }) {
+  const rise = useRise();
   return (
-    <div className="us-tile" data-lead={props.lead === true ? "" : undefined}>
+    <div className={cn("us-tile", rise.className)} style={rise.style} data-lead={props.lead === true ? "" : undefined}>
       <dt>{props.label}</dt>
       <dd title={exactLabel(props.value)}>{amountLabel(props.value)}</dd>
       {props.detail !== undefined && <span className="us-tile-detail us-num">{props.detail}</span>}

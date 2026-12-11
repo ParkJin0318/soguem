@@ -11,7 +11,7 @@ import { Kbd } from "../core/designsystem/ui/index.ts";
 import { Layout, LayoutContent, LayoutFooter, LayoutHeader } from "../core/designsystem/ui/index.ts";
 import { SegmentedControl, SegmentedControlItem } from "../core/designsystem/ui/index.ts";
 import { Text } from "../core/designsystem/ui/index.ts";
-import { Button, MarkedText, Spinner } from "../core/designsystem/index.ts";
+import { Button, MarkedText, Spinner, cn, useSwap } from "../core/designsystem/index.ts";
 import { useLiveSearch } from "../core/data/hooks.ts";
 import { navigate } from "../core/ui/nav.ts";
 import { isSectionID, sectionInfo } from "../core/ui/sections.ts";
@@ -164,7 +164,7 @@ export function KnowledgePalette(props: { open: boolean; onClose: () => void; st
                   <span className="sp-spinner">{pending && <Spinner size={12} />}</span>
                   {filters.length > 2 && (
                     <SegmentedControl
-                      label={t("Category")} size="sm" value={filter}
+                      label={t("Category")} size="sm" value={filter} panelId="sp-list"
                       onChange={(next) => { setFilter(next as Filter); input.current?.focus(); }}
                     >
                       {filters.map((entry, at) => {
@@ -286,8 +286,9 @@ export function KnowledgePalette(props: { open: boolean; onClose: () => void; st
 function Preview(props: { hit: KnowledgeHitValue; onOpen: (beside: boolean) => void }) {
   const { hit } = props;
   const where = sectionTitle(hit.target?.section);
+  const swap = useSwap(hit.id);
   return (
-    <div className="sp-preview-body">
+    <div className={cn("sp-preview-body", swap)}>
       <div className="sp-preview-head">
         <Text as="div" type="large" weight="semibold" wordBreak="break-word">{hit.title}</Text>
         <Text as="div" type="supporting" color="secondary" maxLines={1}>{[hit.sourceLabel, hit.meta].filter((part) => part !== undefined).join(" · ")}</Text>

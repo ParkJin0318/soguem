@@ -8,7 +8,7 @@ import {
 import { hourMinute } from "../../../shared/time-text.ts";
 import { errorMessage } from "../../../shared/strings.ts";
 import { t } from "../../../shared/i18n.ts";
-import { Button, IconButton, Menu, type MenuItem } from "../../core/designsystem/index.ts";
+import { Button, IconButton, Menu, RiseScope, useFresh, type MenuItem } from "../../core/designsystem/index.ts";
 import { useCore, useCoreEvent, useTopic } from "../../core/data/hooks.ts";
 import { PanelRow, closeSessionPanel, type SessionPanelSpec } from "../../core/session/panels.tsx";
 import "./desktop.css";
@@ -29,6 +29,7 @@ function DesktopPanel(props: { sessionID: string; active: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const fail = (failure: unknown) => setError(errorMessage(failure));
   const ready = status?.state === "ready";
+  const fresh = useFresh(session.activity.map((entry) => entry.id), session === EMPTY_DESKTOP_SESSION ? "" : sessionID);
 
   const loadChoices = useCallback(() => {
     void intent("desktop.apps", { id: sessionID }).then(setChoices).catch(() => setChoices([]));
@@ -109,6 +110,7 @@ function DesktopPanel(props: { sessionID: string; active: boolean }) {
         </div>
       ) : (
         <div className="scroll dk-body">
+          <RiseScope>
           <section className="dk-section" aria-label={t("Attached apps")}>
             <Text as="div" type="supporting" color="tertiary" className="dk-section-head">{t("Attached apps")}</Text>
             {session.apps.length === 0
@@ -118,9 +120,10 @@ function DesktopPanel(props: { sessionID: string; active: boolean }) {
           {session.activity.length > 0 && (
             <section className="dk-section" aria-label={t("Recent actions")}>
               <Text as="div" type="supporting" color="tertiary" className="dk-section-head">{t("Recent actions")}</Text>
-              {session.activity.map((entry) => <ActivityRow key={entry.id} entry={entry} />)}
+              {session.activity.map((entry) => <ActivityRow key={entry.id} entry={entry} fresh={fresh.has(entry.id)} />)}
             </section>
           )}
+          </RiseScope>
         </div>
       )}
     </div>
@@ -140,7 +143,7 @@ function AppRow(props: { app: DesktopAppView; onDetach: () => void }) {
   );
 }
 
-function ActivityRow(props: { entry: DesktopActivityView }) {
+function ActivityRow(props: { entry: DesktopActivityView; fresh: boolean }) {
   const { entry } = props;
   const at = new Date(entry.at);
   const detail = entry.app === undefined && entry.detail === undefined ? undefined : (
@@ -151,7 +154,7 @@ function ActivityRow(props: { entry: DesktopActivityView }) {
   );
   return (
     <PanelRow
-      labelLines={1} descriptionLines={2} title={entry.detail ?? entry.label}
+      labelLines={1} descriptionLines={2} title={entry.detail ?? entry.label} {...(props.fresh ? { className: "ui-flash" } : {})}
       label={entry.label}
       {...(detail !== undefined ? { description: detail } : {})}
       endContent={<time className="dk-time" dateTime={entry.at}>{hourMinute(at.getHours(), at.getMinutes())}</time>}

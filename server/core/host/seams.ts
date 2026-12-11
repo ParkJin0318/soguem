@@ -4,9 +4,39 @@ import type { KnowledgeSearchArgs, KnowledgeSourceName } from "../../../shared/p
 import type { DocumentInfo, IndexDocument } from "../data/retrieval/knowledge-index.ts";
 import type { AppModule } from "./host.ts";
 
+export interface KnowledgeCatalogEntry {
+  id: string;
+  ref: string;
+  title: string;
+  info: DocumentInfo;
+}
+
+export interface KnowledgeOriginal {
+  ref: string;
+  path: string;
+}
+
+export interface KnowledgeLinkedDocument {
+  id: string;
+  title: string;
+  rel?: string;
+  direction: "outgoing" | "incoming";
+}
+
+export interface SessionPlaceInput {
+  directory: string;
+  initialPrompt?: string;
+  display?: string;
+  title?: string;
+  model?: string;
+}
+
 export interface SessionsSeam extends AppModule {
   publishLive(): void;
   worktreeOpenIn(path: string): string | undefined;
+  openPlace(input: SessionPlaceInput): Promise<{ id: string }>;
+  closePlace(directory: string): Promise<void>;
+  reservePlaces(root: string): void;
 }
 
 export interface CalendarSeam extends AppModule {
@@ -39,6 +69,7 @@ export interface KnowledgeSource {
 
 export interface KnowledgeGraph {
   links(ref: string): { outgoing: { ref: string; rel?: string; missing?: boolean }[]; incoming: { ref: string; rel?: string }[] } | undefined;
+  originals?(ref: string): KnowledgeOriginal[];
   frame?(): KnowledgeFrame | undefined;
   parse(path: string, text: string): IndexDocument | undefined;
 }
@@ -48,6 +79,9 @@ export interface KnowledgeSeam extends AppModule {
   unregister(name: KnowledgeSource["name"]): void;
   changed(name: KnowledgeSource["name"]): void;
   documents(name: KnowledgeSource["name"]): number;
+  catalog(name: KnowledgeSource["name"]): KnowledgeCatalogEntry[];
+  linked(id: string): KnowledgeLinkedDocument[] | undefined;
+  originals(id: string): KnowledgeOriginal[];
   search(args: KnowledgeSearchArgs): Promise<AppKnowledgeSearch>;
   document(id: string, offset?: number): AppKnowledgeDocument | undefined;
 }

@@ -73,6 +73,7 @@ export interface SessionLaunch {
   open?: SessionOpen;
   mode?: string;
   model?: string;
+  ownChoices?: boolean;
   workerOf?: string;
   earlier?: readonly EarlierSession[];
   carried?: CarriedConversation;
@@ -167,6 +168,7 @@ export class SessionEngine implements AppModule {
   private readonly lastPhase = new Map<string, LiveSessionPhase["kind"]>();
   readonly attention: SessionAttention;
   private readonly times = new SessionTimes();
+  private readonly ownChoices = new Set<string>();
   private readonly sessionCap: number;
   readonly previews: PreviewService;
   private readonly browserShim: BrowserShim;
@@ -678,7 +680,7 @@ export class SessionEngine implements AppModule {
     if (status.permissionMode !== undefined) {
       this.permissionModes.remember(PermissionModeMemory.key(session.launchTarget, session.agent), status.permissionMode);
     }
-    if (status.model !== undefined || status.effort !== undefined) {
+    if (!this.ownChoices.has(session.id) && (status.model !== undefined || status.effort !== undefined)) {
       this.permissionModes.rememberConfig(session.agent, {
         ...(status.model !== undefined ? { model: status.model } : {}),
         ...(status.effort !== undefined ? { effort: status.effort } : {}),
@@ -772,7 +774,8 @@ export class SessionEngine implements AppModule {
     });
     const remembered = this.permissionModes.config(agent);
     const mode = launch.mode ?? this.permissionModes.mode(PermissionModeMemory.key(target, agent));
-    const model = launch.model ?? remembered.model;
+    const own = launch.ownChoices === true;
+    const model = own ? launch.model : launch.model ?? remembered.model;
     const spec: AgentSessionSpec = {
       agent, cwd, env, executable, packs, additionalDirectories: [], ...wiring.spec,
       systemPromptAppend: merged.systemPrompt.join("\n\n"),
@@ -782,7 +785,7 @@ export class SessionEngine implements AppModule {
     const preferences: SessionPreferences = {
       ...(mode !== undefined ? { mode } : {}),
       ...(model !== undefined ? { model } : {}),
-      ...(remembered.effort !== undefined ? { effort: remembered.effort } : {}),
+      ...(!own && remembered.effort !== undefined ? { effort: remembered.effort } : {}),
     };
     const autoAllow = (name: string, input: unknown): boolean =>
       merged.autoAllow.has(name) || merged.autoAllowWhen.some((when) => when(name, input));
@@ -822,9 +825,13 @@ export class SessionEngine implements AppModule {
       models: {
         menu: (live) => sessionModelMenu({ agents: this.agents, catalog: this.models, agent: live.agent, status: live.model.status }),
         resolve: (value, live) => this.resolveModel(value, live.agent),
-        chosen: (ref) => this.permissionModes.rememberAgent(ref.agent),
+        chosen: (ref) => { if (!own) this.permissionModes.rememberAgent(ref.agent); },
       },
     });
+    if (own) {
+      this.ownChoices.add(session.id);
+      void live.exited.then(() => this.ownChoices.delete(session.id));
+    }
     if (input.spare === true) {
       this.spares.add(session.id);
       void live.exited.then(() => this.spares.delete(session.id));

@@ -3076,3 +3076,78 @@ describe("세션 탭 — 다른 에이전트에게 맡기기", () => {
     expect(await workersOf(world).consult(asker.id, { prompt: "다시 묻는다" }, undefined)).toEqual({ ok: false, text: "Claude ended without a text answer." });
   });
 });
+
+describe("세션 탭 — 다른 모듈이 자리를 정해 여는 세션", () => {
+  test("openPlace 는 그 폴더에 새 세션을 열어 첫 말을 보내고, 보던 탭은 그대로 둔다. 다시 부르면 도는 세션을 돌려준다", async () => {
+    const world = await makeWorld();
+    const front = await openTab(world);
+    const place = join(world.workspace, "study");
+    mkdirSync(place, { recursive: true });
+
+    const opened = await world.module.openPlace({ directory: place, initialPrompt: "경로 짜기를 시작하자", display: "시작합니다", title: "선형대수" });
+    await booted(world, opened.id);
+    const agent = world.agents.at(-1)!;
+    await turnsDone(world, opened.id, agent);
+    expect(opened.id).not.toBe(front.id);
+    expect(texts(agent)).toEqual(["경로 짜기를 시작하자"]);
+    expect(world.engine.session(opened.id)!.cwd).toBe(place);
+    expect(head(world, opened.id)!.title).toBe("선형대수");
+    expect(live(world).focusedSessionID).toBe(front.id);
+    expect(live(world).sessions.map((session) => session.id)).toEqual([front.id, opened.id]);
+
+    expect((await world.module.openPlace({ directory: place, initialPrompt: "다시" })).id).toBe(opened.id);
+    expect(texts(agent)).toEqual(["경로 짜기를 시작하자"]);
+    expect(world.agents).toHaveLength(2);
+    await expect(world.module.openPlace({ directory: join(world.root, "없는-폴더") })).rejects.toThrow("시작할 폴더를 찾지 못했습니다.");
+  });
+
+  test("reservePlaces 로 맡아 둔 폴더 아래의 세션은 사이드바 목록에 나오지 않는다", async () => {
+    const world = await makeWorld();
+    const front = await openTab(world);
+    const reserved = join(world.workspace, "places");
+    const place = join(reserved, "study");
+    mkdirSync(place, { recursive: true });
+    const opened = await world.module.openPlace({ directory: place, title: "튜터" });
+    await booted(world, opened.id);
+    const keys = (): string[] => world.server.last<SessionListState>(SESSIONS_LIST_TOPIC)!.groups.flatMap((group) => group.rows.map((row) => row.key)).sort();
+    expect(keys()).toEqual([`live:${opened.id}`, `live:${front.id}`].sort());
+
+    world.module.reservePlaces(reserved);
+    expect(keys()).toEqual([`live:${front.id}`]);
+    expect(live(world).sessions.map((session) => session.id)).toEqual([front.id, opened.id]);
+  });
+
+  test("맡아 둔 폴더의 세션은 고른 모델만 받고 기억한 모델·노력도를 물려받지 않으며, 거기서 바꾼 설정은 다른 세션으로 번지지 않는다", async () => {
+    const world = await makeWorld();
+    const front = await openTab(world);
+    await world.server.call("session.submit", { id: front.id, text: "/model haiku", images: [] });
+    await world.server.call("session.submit", { id: front.id, text: "/effort high", images: [] });
+    await until(() => head(world, front.id)?.status.effort === "high" && head(world, front.id)?.status.model === "haiku");
+    const reserved = join(world.workspace, "places");
+    const plain = join(reserved, "plain");
+    const picked = join(reserved, "picked");
+    mkdirSync(plain, { recursive: true });
+    mkdirSync(picked, { recursive: true });
+    world.module.reservePlaces(reserved);
+
+    const first = await world.module.openPlace({ directory: plain });
+    await booted(world, first.id);
+    const firstAgent = world.agents.at(-1)!;
+    expect(firstAgent.configChanges).toEqual([]);
+    expect(head(world, first.id)!.status).toMatchObject({ model: "sonnet", effort: "medium" });
+
+    const second = await world.module.openPlace({ directory: picked, model: "claude:haiku" });
+    await booted(world, second.id);
+    const secondAgent = world.agents.at(-1)!;
+    await until(() => secondAgent.configChanges.length === 1);
+    expect(secondAgent.configChanges).toEqual([{ configId: "model", value: "haiku" }]);
+
+    await world.server.call("session.submit", { id: first.id, text: "/effort low", images: [] });
+    await until(() => head(world, first.id)?.status.effort === "low");
+    const next = await openTab(world, "soguem");
+    expect(next.agent.configChanges).toEqual([{ configId: "model", value: "haiku" }, { configId: "effort", value: "high" }]);
+
+    await world.module.closePlace(plain);
+    expect(live(world).sessions.map((session) => session.id)).toEqual([front.id, second.id, next.id]);
+  });
+});

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { statSync } from "node:fs";
 import { basename, posix } from "node:path";
 import { WikiScope } from "../../../shared/wiki/graph.ts";
 import { vaultFrame, type VaultRules } from "../../../shared/wiki/vault-rules.ts";
@@ -12,7 +13,16 @@ import { t } from "../../../shared/i18n.ts";
 export const WIKI_SOURCE = "wiki";
 
 const ROOT_INDEX = /^index\.(html?|md|markdown)$/i;
+const ORIGINAL_FILE = /\.(md|markdown|txt|html?)$/i;
 const ANCHOR = /<a\b[^>]*>/gi;
+
+function isFile(path: string): boolean {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
+}
 
 export function contentHash(text: string): string {
   return createHash("sha256").update(text).digest("hex");
@@ -154,6 +164,24 @@ export function wikiKnowledgeSource(wiki: () => WikiIndex | undefined, vaults: V
           return { ref: page.id, ...(rel === undefined ? {} : { rel }) };
         });
         return { outgoing, incoming };
+      },
+      originals: (ref) => {
+        const index = wiki();
+        if (index === undefined || index.page(ref) === undefined || !/\.html?$/i.test(ref)) return [];
+        let text = "";
+        try {
+          text = index.content(ref);
+        } catch {
+          return [];
+        }
+        const rawFolders = vaults.rawFolders(index.vaultRoot).map((folder) => `${folder}/`);
+        const found = new Map<string, string>();
+        for (const anchor of anchors(ref, text)) {
+          if (found.has(anchor.path) || !ORIGINAL_FILE.test(anchor.path) || !rawFolders.some((folder) => anchor.path.startsWith(folder))) continue;
+          const path = index.filePath(anchor.path);
+          if (path !== null && isFile(path)) found.set(anchor.path, path);
+        }
+        return [...found].map(([original, path]) => ({ ref: original, path }));
       },
       frame: () => {
         const index = wiki();

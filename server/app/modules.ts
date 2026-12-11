@@ -10,6 +10,7 @@ import { install as installDesktop } from "../feature/desktop/module.ts";
 import { install as installBrowser } from "../feature/browser/module.ts";
 import { install as installMeetings } from "../feature/meetings/install.ts";
 import { install as installGit } from "../feature/git/module.ts";
+import { install as installLearning } from "../feature/learning/module.ts";
 import { install as installPlugins } from "../feature/plugins/module.ts";
 import { install as installSessions } from "../feature/sessions/module.ts";
 import { install as installUsage } from "../feature/usage/module.ts";
@@ -32,6 +33,7 @@ const INSTALLERS: Record<BuiltinModuleID, (host: AppHost) => AppModule[]> = {
     return [...engine.fresh, installSessions(host, engine.module, { prewarm: true })];
   },
   calendar: (host) => [installCalendar(host)],
+  learning: (host) => [installLearning(host)],
   wiki: (host) => [installWiki(host)],
   plugins: (host) => [installPlugins(host)],
   git: (host) => [installGit(host)],
@@ -57,7 +59,7 @@ const INSTALLERS: Record<BuiltinModuleID, (host: AppHost) => AppModule[]> = {
 };
 
 const ORDER: readonly BuiltinModuleID[] = [
-  "sessions", "genui", "devices", "desktop", "browser", "remote", "calendar", "wiki", "plugins", "git", "usage", "meetings",
+  "sessions", "genui", "devices", "desktop", "browser", "remote", "calendar", "wiki", "plugins", "git", "usage", "meetings", "learning",
 ];
 
 function sessionEngine(host: AppHost): { module: SessionEngine; fresh: AppModule[] } {

@@ -164,7 +164,7 @@ export function installRuntime(resources: string, home: string): { build: string
     if (existsSync(cli)) cpSync(cli, join(staging, BUNDLED_CLI));
     const packs = join(resources, BUNDLED_PACKS);
     if (existsSync(packs)) cpSync(packs, join(staging, BUNDLED_PACKS), { recursive: true });
-    for (const part of ["meeting", "knowledge"]) {
+    for (const part of ["meeting", "knowledge", "learning"]) {
       const from = join(resources, part, "resources");
       if (existsSync(from)) cpSync(from, join(staging, part, "resources"), { recursive: true });
     }
@@ -260,6 +260,7 @@ export function serviceSpec(options: EnsureOptions, requirement: string | undefi
     program = [runtimeExecutable(home), join(current, "main.js")];
     environment.MEETING_RESOURCES = join(current, "meeting", "resources");
     environment.KNOWLEDGE_RESOURCES = join(current, "knowledge", "resources");
+    environment.LEARNING_RESOURCES = join(current, "learning", "resources");
     environment.PWA_RESOURCES = join(current, "pwa");
     environment.MEETING_AUDIO_HELPER = join(current, "bin", "meeting-audio");
   } else {

@@ -11,7 +11,7 @@ export const SIDEBAR_TITLE_MAX = 24;
 export const SESSION_SECTION = "session";
 
 const DEFAULT_GROUPS: readonly SidebarGroup[] = [
-  { id: "main", title: "", sections: ["calendar", "meetings", "wiki", "session", "git", "plugins", "usage"] },
+  { id: "main", title: "", sections: ["calendar", "meetings", "wiki", "learning", "session", "git", "plugins", "usage"] },
 ];
 
 const SECTION_HOME = new Map(

@@ -6,7 +6,7 @@ import type { ConversationItem } from "../../../shared/session/conversation-mode
 import { subagentView } from "../../../shared/session/subagent-view.ts";
 import { t } from "../../../shared/i18n.ts";
 import { SegmentedControl, SegmentedControlItem, Text } from "../designsystem/ui/index.ts";
-import { Chip, Empty, IconButton, Spinner } from "../designsystem/index.ts";
+import { Chip, cn, Empty, IconButton, Spinner, useSwap } from "../designsystem/index.ts";
 import { BackgroundOutput } from "./background-output.tsx";
 import { PanelRow, PanelToggleButton } from "./panels.tsx";
 import { tasksPanel, useTasksPanel } from "./tasks-panel-state.ts";
@@ -43,6 +43,7 @@ export function TasksPanel(props: {
   const intent = useSessionIntent();
   const list = head.backgroundTasks;
   const activeAgentID = panel.agentStack.at(-1);
+  const swap = useSwap(panel.view);
 
   if (activeAgentID !== undefined) {
     return (
@@ -67,7 +68,7 @@ export function TasksPanel(props: {
         <IconButton size="sm" label={t("Close panel")} onClick={() => state.set({ open: false })}><X size={16} /></IconButton>
       </div>
 
-      <div className="scroll ss-task-body">
+      <div className={cn("scroll ss-task-body", swap)}>
         {list === undefined ? (
           <Empty
             title={t("No background tasks.")}

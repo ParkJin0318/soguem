@@ -9,6 +9,8 @@ import { Check, CircleAlert, MoreHorizontal, X } from "lucide-react";
 import { cn } from "../cn.ts";
 import { SKINS, themeSkin } from "../theme/theme.ts";
 import { Button, IconButton, type ButtonSize } from "./button.tsx";
+import { useHeld, usePresence } from "./hooks.ts";
+import { RiseScope } from "./motion.tsx";
 import { floatingStyle, pointStyle, useAnchorName, useKeepInViewport, useLayer, type Alignment, type Placement } from "./layer.tsx";
 import { t } from "../../../../shared/i18n.ts";
 
@@ -199,18 +201,25 @@ export function usePopover(options: {
   const role = options.role ?? "dialog";
   const closeLabel = options.closeButtonLabel ?? t("Close");
   const hasCloseButton = options.hasCloseButton ?? true;
+  const shown = usePresence(isOpen);
+  const held = useRef<{ children: ReactNode; renderOptions: PopoverRenderOptions } | null>(null);
 
-  const render = (children: ReactNode, renderOptions: PopoverRenderOptions = {}): ReactNode => (isOpen ? (
-    <div
-      ref={contentRef as RefObject<HTMLDivElement | null>} popover="manual" id={id}
-      role={role === "dialog" ? "dialog" : undefined} aria-label={role === "dialog" ? options.dialogLabel : undefined}
-      className={cn("popover-surface animate-pop-in motion-reduce:animate-none", renderOptions.className)}
-      style={surfaceStyle(anchorName, renderOptions.placement ?? "below", renderOptions.alignment ?? "start", renderOptions.width, options.padding)}
-    >
-      {children}
-      {hasCloseButton && role === "dialog" && <button type="button" data-fallback-close="" className="sr-only" onClick={hide}>{closeLabel}</button>}
-    </div>
-  ) : null);
+  const render = (children: ReactNode, renderOptions: PopoverRenderOptions = {}): ReactNode => {
+    if (isOpen) held.current = { children, renderOptions };
+    const last = held.current;
+    if (!shown || last === null) return null;
+    return (
+      <div
+        ref={contentRef as RefObject<HTMLDivElement | null>} popover="manual" id={id} inert={!isOpen}
+        role={role === "dialog" ? "dialog" : undefined} aria-label={role === "dialog" ? options.dialogLabel : undefined}
+        className={cn("popover-surface", last.renderOptions.className)}
+        style={surfaceStyle(anchorName, last.renderOptions.placement ?? "below", last.renderOptions.alignment ?? "start", last.renderOptions.width, options.padding)}
+      >
+        <RiseScope off>{last.children}</RiseScope>
+        {hasCloseButton && role === "dialog" && <button type="button" data-fallback-close="" className="sr-only" onClick={hide}>{closeLabel}</button>}
+      </div>
+    );
+  };
 
   return {
     show, hide, toggle, isOpen, triggerRef, contentRef, id, anchorId: anchorName, render,
@@ -310,12 +319,14 @@ export function Popover(props: PopoverProps) {
   }, [mode, open, id]);
 
   const layer = useSurface({ open, onDismiss: hasLightDismiss ? () => setOpen(false) : undefined, anchor, focus: hasAutoFocus ? focusInside : undefined });
-  const surface = open ? (
+  const shown = usePresence(open);
+  const body = useHeld(content, open);
+  const surface = shown ? (
     <div
-      ref={layer as RefObject<HTMLDivElement | null>} popover="manual" id={id} role={role === "dialog" ? "dialog" : undefined} aria-label={label}
-      className={cn("popover-surface animate-pop-in motion-reduce:animate-none", className)} style={surfaceStyle(anchorName, placement, alignment, width, padding)}
+      ref={layer as RefObject<HTMLDivElement | null>} popover="manual" id={id} inert={!open} role={role === "dialog" ? "dialog" : undefined} aria-label={label}
+      className={cn("popover-surface", className)} style={surfaceStyle(anchorName, placement, alignment, width, padding)}
     >
-      {content}
+      {body}
       {hasCloseButton && role === "dialog" && <button type="button" data-fallback-close="" className="sr-only" onClick={() => setOpen(false)}>{closeButtonLabel}</button>}
     </div>
   ) : null;
@@ -545,15 +556,22 @@ export function useHoverCard(options: HoverLayerOptions & { label?: string; onSh
   const layer = useLayer({ open: hover.open, onDismiss: dismissable ? () => hover.set(false) : undefined, anchor: interaction });
   cardHolder.current = layer;
   useDescribedBy(interaction, id, hover.open);
-  const renderHoverCard = (children: ReactNode, renderOptions: { className?: string } = {}): ReactNode => (hover.open && children != null ? (
-    <div
-      ref={layer as RefObject<HTMLDivElement | null>} popover="manual" id={id} role={label === undefined ? "group" : "dialog"} aria-label={label}
-      className={cn("popover-surface p-3 animate-pop-in motion-reduce:animate-none", renderOptions.className)} style={surfaceStyle(anchorName, placement, alignment, undefined, undefined, 6)}
-      onPointerOver={() => hover.cardOver()} onPointerOut={(event) => hover.cardOut(event.nativeEvent, interaction.current)}
-    >
-      {children}
-    </div>
-  ) : null);
+  const shown = usePresence(hover.open);
+  const held = useRef<ReactNode>(null);
+  const renderHoverCard = (children: ReactNode, renderOptions: { className?: string } = {}): ReactNode => {
+    if (hover.open) held.current = children;
+    const body = held.current;
+    if (!shown || body == null) return null;
+    return (
+      <div
+        ref={layer as RefObject<HTMLDivElement | null>} popover="manual" id={id} inert={!hover.open} role={label === undefined ? "group" : "dialog"} aria-label={label}
+        className={cn("popover-surface p-3", renderOptions.className)} style={surfaceStyle(anchorName, placement, alignment, undefined, undefined, 6)}
+        onPointerOver={() => hover.cardOver()} onPointerOut={(event) => hover.cardOut(event.nativeEvent, interaction.current)}
+      >
+        {body}
+      </div>
+    );
+  };
   return { ref, positionRef, interactionRef, anchorId: anchorName, describedBy: id, renderHoverCard, show: () => hover.set(true), hide: () => hover.set(false), isOpen: hover.open };
 }
 
@@ -632,7 +650,7 @@ function focusRow(menu: HTMLElement, which: "first" | "last"): void {
 }
 
 function MenuSurface(props: {
-  id?: string; labelledBy?: string; label?: string; anchorName?: string; anchor: RefObject<Element | null>; point?: { x: number; y: number };
+  open: boolean; id?: string; labelledBy?: string; label?: string; anchorName?: string; anchor: RefObject<Element | null>; point?: { x: number; y: number };
   placement?: Placement; alignment?: Alignment; width?: number | string; maxHeight?: number; focusLast?: boolean; onClose: () => void;
   className?: string; children: ReactNode;
 }) {
@@ -644,8 +662,9 @@ function MenuSurface(props: {
   const { onClose } = props;
   const scope = useMemo<MenuScope>(() => ({ close: onClose, gutter: claims > 0, claimGutter }), [onClose, claims, claimGutter]);
   const focusLast = props.focusLast === true;
-  const layer = useSurface({ open: true, onDismiss: onClose, anchor: props.anchor, focus: (node) => focusRow(node, focusLast ? "last" : "first") });
+  const layer = useSurface({ open: props.open, onDismiss: onClose, anchor: props.anchor, focus: (node) => focusRow(node, focusLast ? "last" : "first") });
   useKeepInViewport(layer, props.point !== undefined, props.point ?? null);
+  const rows = useHeld(props.children, props.open);
   const typed = useRef({ text: "", at: 0 });
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -684,11 +703,11 @@ function MenuSurface(props: {
   };
   return (
     <div
-      ref={layer as RefObject<HTMLDivElement | null>} popover="manual" role="menu" id={props.id} aria-labelledby={props.labelledBy} aria-label={props.label}
-      className={cn("menu-surface overscroll-contain animate-pop-in motion-reduce:animate-none", props.className)} style={style} onKeyDown={onKeyDown}
+      ref={layer as RefObject<HTMLDivElement | null>} popover="manual" role="menu" id={props.id} inert={!props.open} aria-labelledby={props.labelledBy} aria-label={props.label}
+      className={cn("menu-surface overscroll-contain", props.className)} style={style} onKeyDown={onKeyDown}
       onContextMenu={(event) => { event.preventDefault(); event.stopPropagation(); }}
     >
-      <MenuContext value={scope}>{props.children}</MenuContext>
+      <MenuContext value={scope}>{rows}</MenuContext>
     </div>
   );
 }
@@ -852,14 +871,15 @@ export function DropdownMenu(props: DropdownMenuProps) {
     setFocusLast(event.key === "ArrowUp");
     setOpen(true);
   }, [setOpen]);
+  const shown = usePresence(open);
   return (
     <>
       {props.renderTrigger?.({
         ref: triggerRef, id: triggerID, onClick, onKeyDown, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": menuID,
       })}
-      {open && (
+      {shown && (
         <MenuSurface
-          id={menuID} {...(props.label === undefined ? { labelledBy: triggerID } : { label: props.label })} anchorName={anchorName} anchor={trigger}
+          open={open} id={menuID} {...(props.label === undefined ? { labelledBy: triggerID } : { label: props.label })} anchorName={anchorName} anchor={trigger}
           placement={props.placement ?? "below"} alignment={props.alignment ?? "start"} focusLast={focusLast} onClose={close}
           {...(props.menuWidth === undefined ? {} : { width: props.menuWidth })} {...(props.menuMaxHeight === undefined ? {} : { maxHeight: props.menuMaxHeight })}
           {...(props.className === undefined ? {} : { className: props.className })}
@@ -885,6 +905,8 @@ export function ContextMenu(props: {
     change.current?.(false);
   }, []);
   const Tag = props.triggerAs === "span" ? "span" : "div";
+  const shown = usePresence(at !== null);
+  const point = useHeld(at, at !== null);
   return (
     <Tag
       className={props.className}
@@ -901,9 +923,9 @@ export function ContextMenu(props: {
       }}
     >
       {props.children}
-      {at !== null && (
+      {shown && point !== null && (
         <span className="contents" onClick={(event) => event.stopPropagation()}>
-          <MenuSurface key={`${at.x}:${at.y}`} point={at} anchor={NO_ANCHOR} label={props.label ?? t("Menu")} onClose={close} {...(props.menuWidth === undefined ? {} : { width: props.menuWidth })}>
+          <MenuSurface key={`${point.x}:${point.y}`} open={at !== null} point={point} anchor={NO_ANCHOR} label={props.label ?? t("Menu")} onClose={close} {...(props.menuWidth === undefined ? {} : { width: props.menuWidth })}>
             {props.items !== undefined ? renderMenuOptions(props.items) : props.menuContent}
           </MenuSurface>
         </span>
@@ -953,13 +975,14 @@ function hasDismissableLayer(): boolean {
   }
 }
 
-function useModal(dialog: RefObject<HTMLDialogElement | null>, options: { onOpenChange: ((open: boolean) => void) | undefined; purpose: "required" | "form" | "info"; focusTitle: boolean }) {
+function useModal(dialog: RefObject<HTMLDialogElement | null>, options: { open: boolean; onOpenChange: ((open: boolean) => void) | undefined; purpose: "required" | "form" | "info"; focusTitle: boolean }) {
   const latest = useRef(options);
   latest.current = options;
   const pressedBackdrop = useRef(false);
+  const open = options.open;
   useLayoutEffect(() => {
     const node = dialog.current;
-    if (node === null) return;
+    if (!open || node === null) return;
     const previous = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     try {
       if (!node.open) node.showModal();
@@ -980,7 +1003,7 @@ function useModal(dialog: RefObject<HTMLDialogElement | null>, options: { onOpen
         if (previous?.isConnected === true && (active === null || active === document.body)) previous.focus({ preventScroll: true });
       });
     };
-  }, [dialog]);
+  }, [dialog, open]);
   return {
     onCancel: (event: SyntheticEvent<HTMLDialogElement>) => {
       event.preventDefault();
@@ -1021,18 +1044,20 @@ function dialogPlace(position: Readonly<DialogPosition> | undefined): CSSPropert
 }
 
 export function Dialog(props: DialogProps) {
-  if (!props.isOpen) return null;
+  const shown = usePresence(props.isOpen);
+  if (!shown) return null;
   return <OpenDialog {...props} />;
 }
 
 function OpenDialog(props: DialogProps) {
   const {
-    isOpen: _isOpen, onOpenChange, purpose = "info", width = 400, maxHeight = "75dvh", padding, position, className, children, style,
+    isOpen, onOpenChange, purpose = "info", width = 400, maxHeight = "75dvh", padding, position, className, children, style,
     "aria-label": ariaLabel, "aria-labelledby": labelledBy, ...rest
   } = props;
   const ref = useRef<HTMLDialogElement>(null);
   const titleID = useId();
-  const modal = useModal(ref, { onOpenChange, purpose, focusTitle: true });
+  const modal = useModal(ref, { open: isOpen, onOpenChange, purpose, focusTitle: true });
+  const body = useHeld(children, isOpen);
   const box: CSSProperties = {
     ...dialogPlace(position),
     width: typeof width === "number" ? `min(${width}px, calc(100vw - 32px))` : width,
@@ -1043,15 +1068,11 @@ function OpenDialog(props: DialogProps) {
   };
   return (
     <dialog
-      {...rest} ref={ref} aria-label={ariaLabel} aria-labelledby={ariaLabel === undefined ? labelledBy ?? titleID : labelledBy}
-      className={cn(
-        "ui-modal fixed h-fit flex-col overflow-auto text-ink outline-none open:flex",
-        "animate-pop-in backdrop:bg-scrim backdrop:animate-fade-in motion-reduce:animate-none motion-reduce:backdrop:animate-none",
-        className,
-      )}
+      {...rest} ref={ref} inert={!isOpen} aria-label={ariaLabel} aria-labelledby={ariaLabel === undefined ? labelledBy ?? titleID : labelledBy}
+      className={cn("ui-modal fixed h-fit flex-col overflow-auto text-ink outline-none open:flex", className)}
       style={box} onCancel={modal.onCancel} onClick={modal.onClick}
     >
-      <DialogTitleContext value={titleID}>{children}</DialogTitleContext>
+      <DialogTitleContext value={titleID}>{body}</DialogTitleContext>
     </dialog>
   );
 }
@@ -1104,13 +1125,15 @@ export function Drawer(props: {
   isOpen: boolean; onOpenChange?: (isOpen: boolean) => void; side?: "start" | "end"; width?: number | string; padding?: SpacingStep; label: string;
   purpose?: "required" | "form" | "info"; className?: string; children: ReactNode;
 }) {
-  if (!props.isOpen) return null;
+  const shown = usePresence(props.isOpen);
+  if (!shown) return null;
   return <OpenDrawer {...props} />;
 }
 
 function OpenDrawer(props: Parameters<typeof Drawer>[0]) {
   const ref = useRef<HTMLDialogElement>(null);
-  const modal = useModal(ref, { onOpenChange: props.onOpenChange, purpose: props.purpose ?? "info", focusTitle: false });
+  const modal = useModal(ref, { open: props.isOpen, onOpenChange: props.onOpenChange, purpose: props.purpose ?? "info", focusTitle: false });
+  const body = useHeld(props.children, props.isOpen);
   const end = (props.side ?? "end") === "end";
   const width = props.width ?? 400;
   const style: CSSProperties = {
@@ -1122,19 +1145,15 @@ function OpenDrawer(props: Parameters<typeof Drawer>[0]) {
     height: "100dvh",
     maxHeight: "none",
     padding: (props.padding ?? 4) * 4,
+    ...(end ? { "--layer-shift-x": "28px" } : {}),
   };
   return (
     <dialog
-      ref={ref} aria-label={props.label}
-      className={cn(
-        "fixed flex-col overflow-auto border-edge bg-app text-ink shadow-modal outline-none open:flex",
-        end ? "border-s-[0.5px] animate-panel-in" : "border-e-[0.5px] animate-fade-in",
-        "backdrop:bg-scrim backdrop:animate-fade-in motion-reduce:animate-none motion-reduce:backdrop:animate-none",
-        props.className,
-      )}
+      ref={ref} inert={!props.isOpen} aria-label={props.label}
+      className={cn("ui-drawer fixed flex-col overflow-auto border-edge bg-app text-ink shadow-modal outline-none open:flex", end ? "border-s-[0.5px]" : "border-e-[0.5px]", props.className)}
       style={style} onCancel={modal.onCancel} onClick={modal.onClick}
     >
-      {props.children}
+      {body}
     </dialog>
   );
 }

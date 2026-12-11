@@ -56,10 +56,22 @@ dialog, [popover], .floating { -webkit-app-region: no-drag; }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --duration-exit: 0ms;
     --duration-hover: 0ms;
+    --duration-enter: 0ms;
+    --duration-press: 0ms;
     --duration-pop: 0ms;
+    --duration-fold: 0ms;
     --duration-panel: 0ms;
+    --duration-slide: 0ms;
     --duration-long: 0ms;
+    --duration-stagger: 0ms;
+    --duration-lift: 0ms;
+    --duration-swap: 0ms;
+    --duration-check: 0ms;
+    --duration-rise: 0ms;
+    --duration-ring: 0ms;
+    --duration-flash: 0ms;
   }
   :not(.ui-spinner, .ui-spinner *), ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
@@ -72,6 +84,12 @@ dialog, [popover], .floating { -webkit-app-region: no-drag; }
 @keyframes msg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes swap-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes swap-in-again { from { opacity: 0; transform: translateY(4px); } }
+@keyframes check-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes flash { 0%, 38% { background-color: color-mix(in srgb, var(--color-accent) 22%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); } 62% { background-color: color-mix(in srgb, var(--color-accent) 12%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent); } }
 @keyframes status-pulse { 0% { opacity: 1; } 100% { opacity: 0.35; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }

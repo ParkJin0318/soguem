@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import type { BranchCarry, CarriedConversation, SessionOpen } from "../../../drivers/index.ts";
 import type { ComposerInjection, SessionCloseReply } from "../../../shared/protocol/sessions.ts";
@@ -10,6 +10,7 @@ import type { TerminalLaunchTarget } from "../../../shared/session/launch-target
 import { ClaudeSessionSoguem } from "../../core/engine/terminal/claude-session-registry.ts";
 import { TerminalLaunchTargets } from "../../core/engine/terminal/terminal-launch.ts";
 import type { AppHost } from "../../core/host/host.ts";
+import type { SessionPlaceInput } from "../../core/host/seams.ts";
 import type { InterruptedTurn } from "../../core/session/auto-continue.ts";
 import type { SessionEngine } from "../../core/session/engine.ts";
 import type { LiveSession, LiveSessionRequest } from "../../core/session/live-session.ts";
@@ -28,6 +29,7 @@ export interface OpenTabInput {
   automatic?: { display: string };
   permissionMode?: string;
   model?: string;
+  ownChoices?: boolean;
   background?: boolean;
   workerOf?: string;
   earlier?: readonly EarlierSession[];
@@ -68,6 +70,7 @@ export class SessionTabs {
   private launchTargetsTitle = "";
 
   private readonly resuming = new Set<string>();
+  private readonly ownChoiceRoots = new Set<string>();
   private readonly standing = new Map<string, { sessionID: string; agent: AgentKind }>();
   private spare: SpareTab | undefined;
   private spareTimer: ReturnType<typeof setTimeout> | undefined;
@@ -140,6 +143,31 @@ export class SessionTabs {
     return this.resumePast(latest.sessionID, picked.directory, latest.title, undefined, latest.agent);
   }
 
+  async openPlace(input: SessionPlaceInput): Promise<LiveSession> {
+    const picked = this.launchTarget(input.directory);
+    if (picked === undefined) throw new Error(t("Couldn't find the folder to start in."));
+    const running = this.tab.find((candidate) => candidate.isRunning && candidate.cwd === picked.directory);
+    if (running !== undefined) return running;
+    const focused = this.focusedSessionID;
+    const found = this.engine.latestSessionIn(picked.directory, new Set());
+    const model = input.model === undefined ? undefined : this.engine.resolveModel(input.model, found?.agent ?? await this.engine.defaultAgent());
+    const latest = found !== undefined && (model === undefined || model.agent === found.agent) ? found : undefined;
+    const prompt = input.initialPrompt;
+    const session = latest !== undefined
+      ? await this.resumePast(latest.sessionID, picked.directory, input.title ?? latest.title, undefined, latest.agent, model?.model)
+      : await this.open(picked, {
+        background: true,
+        ...(model !== undefined ? { agent: model.agent, model: model.model } : {}),
+        ...(prompt === undefined ? {} : { initialPrompt: prompt, ...(input.display === undefined ? {} : { automatic: { display: input.display } }) }),
+      });
+    if (latest === undefined && input.title !== undefined) session.rename(input.title);
+    if (this.focusedSessionID !== focused) {
+      this.focusedSessionID = focused;
+      this.init.publish();
+    }
+    return session;
+  }
+
   private async openInWorktree(directory: string, input: OpenTabInput = {}): Promise<LiveSession> {
     const { worktree, cwd } = await this.worktrees.all.create(directory);
     try {
@@ -160,8 +188,9 @@ export class SessionTabs {
     const parent = parentRef === undefined ? undefined : this.tab.find((candidate) => candidate.id === parentRef || candidate.sessionID === parentRef);
     const workerOf = parent?.id ?? parentRef;
     const earlier = input.earlier ?? (input.resumeSessionID !== undefined ? this.records.earlierOf(input.resumeSessionID) : undefined);
+    const ownChoices = input.ownChoices === true || this.keepsOwnChoices(resolved.directory);
     const plain = input.resumeSessionID === undefined && input.fork === undefined && input.model === undefined && input.permissionMode === undefined
-      && workerOf === undefined && input.background !== true && input.carried === undefined && (earlier === undefined || earlier.length === 0);
+      && !ownChoices && workerOf === undefined && input.background !== true && input.carried === undefined && (earlier === undefined || earlier.length === 0);
     const claimed = plain ? this.claimSpare(resolved, agent) : undefined;
     if (claimed !== undefined) {
       this.tab.push(claimed);
@@ -183,6 +212,7 @@ export class SessionTabs {
           : input.resumeSessionID !== undefined ? { open: { kind: "resume" as const, sessionID: input.resumeSessionID, replay: true } } : {}),
         ...(input.permissionMode !== undefined ? { mode: input.permissionMode } : {}),
         ...(model !== undefined ? { model: model.model } : {}),
+        ...(ownChoices ? { ownChoices: true } : {}),
         ...(workerOf !== undefined ? { workerOf } : {}),
         ...(earlier !== undefined && earlier.length > 0 ? { earlier } : {}),
         ...(input.carried !== undefined ? { carried: input.carried } : {}),
@@ -302,8 +332,27 @@ export class SessionTabs {
   }
 
 
+  async closePlace(directory: string): Promise<void> {
+    const target = this.launchTarget(directory)?.directory ?? directory;
+    await Promise.all(this.tab.filter((candidate) => candidate.isRunning && candidate.cwd === target).map((session) => this.shut(session.id, { succeeded: true })));
+  }
+
+  reserve(root: string): void {
+    this.ownChoiceRoots.add(root);
+    try {
+      this.ownChoiceRoots.add(realpathSync.native(root));
+    } catch {
+      return;
+    }
+  }
+
+  private keepsOwnChoices(directory: string): boolean {
+    for (const root of this.ownChoiceRoots) if (directory === root || directory.startsWith(`${root}/`)) return true;
+    return false;
+  }
+
   async resumePast(
-    sessionID: string, cwd: string, title: string | undefined, automatic?: { prompt: string; display: string }, agent?: AgentKind,
+    sessionID: string, cwd: string, title: string | undefined, automatic?: { prompt: string; display: string }, agent?: AgentKind, model?: string,
   ): Promise<LiveSession> {
     const existing = this.tab.find((candidate) => candidate.sessionID === sessionID && candidate.isRunning);
     if (existing !== undefined) {
@@ -315,6 +364,7 @@ export class SessionTabs {
     this.records.reopened(sessionID);
     const resumed = await this.worktrees.whileOpening(cwd, () => this.open(this.worktrees.all.targetAt(cwd), {
       resumeSessionID: sessionID, agent: agent ?? known ?? LEGACY_AGENT_KIND,
+      ...(model !== undefined ? { model } : {}),
       ...(automatic !== undefined ? { initialPrompt: automatic.prompt, automatic: { display: automatic.display } } : {}),
     }));
     if (title !== undefined && title !== "") resumed.customTitle = title;
@@ -603,21 +653,24 @@ export class SessionTabs {
   }
 
   close(id: string, options: { discardWorktree?: boolean; succeeded?: boolean } = {}): void {
+    void this.shut(id, options);
+  }
+
+  private shut(id: string, options: { discardWorktree?: boolean; succeeded?: boolean }): Promise<void> {
     const index = this.tab.findIndex((session) => session.id === id);
-    if (index === -1) return;
+    if (index === -1) return Promise.resolve();
     const [session] = this.tab.splice(index, 1);
     if (options.succeeded !== true) {
       this.records.forget(session?.model.status.sessionID);
       this.records.forget(this.standing.get(id)?.sessionID);
     }
     this.standing.delete(id);
-    if (session !== undefined) {
-      void session.close({ discard: true }).then(
-        () => this.worktrees.release(session.launchTarget.directory, options.discardWorktree === true),
-        () => undefined,
-      );
-    }
+    const closed = session === undefined ? Promise.resolve() : session.close({ discard: true }).then(
+      () => this.worktrees.release(session.launchTarget.directory, options.discardWorktree === true),
+      () => undefined,
+    );
     this.init.publish();
+    return closed.then(() => undefined);
   }
 
   async closeUnconfirmed(id: string | undefined): Promise<void> {

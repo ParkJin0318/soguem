@@ -214,6 +214,32 @@ describe("지난 세션 저장소", () => {
     expect(launch?.kind === "toolCall" && launch.update.subagent).toEqual({ type: "Explore", task: "코드 찾기", prompt: "찾아라" });
   });
 
+  test("Claude — 첫 말이 블록 배열로 적힌 대화도 제목을 얻고 그 폴더의 지난 대화로 잡힌다", () => {
+    const home = realpathSync(mkdtempSync(join(tmpdir(), "soguem-store-home-")));
+    const cwd = realpathSync(mkdtempSync(join(tmpdir(), "soguem-store-cwd-")));
+    const directory = join(home, ".claude", "projects", projectDirectoryName(cwd));
+    mkdirSync(directory, { recursive: true });
+    const line = (entry: Record<string, unknown>): string => JSON.stringify({ sessionId: "sess-2", ...entry });
+    writeFileSync(join(directory, "sess-2.jsonl"), [
+      line({ type: "queue-operation", operation: "enqueue" }),
+      line({ type: "user", uuid: "u1", parentUuid: null, message: { role: "user", content: [
+        { type: "text", text: "<system-reminder>곁들인 글</system-reminder>" },
+        { type: "text", text: "  배우기를 시작하자.\n둘째 줄" },
+      ] } }),
+      line({ type: "assistant", uuid: "a1", parentUuid: "u1", message: { id: "msg_1", role: "assistant", content: [{ type: "text", text: "네" }] } }),
+      line({ type: "user", uuid: "r1", parentUuid: "a1", message: { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_1", content: "결과" }] } }),
+    ].join("\n") + "\n");
+    writeFileSync(join(directory, "sess-3.jsonl"), [
+      line({ type: "user", uuid: "r1", parentUuid: null, message: { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_1", content: "결과" }] } }),
+    ].join("\n") + "\n");
+
+    expect(claudeSessionStore({ home }).info("sess-2", cwd)?.title).toBe("배우기를 시작하자.");
+    expect(claudeSessionStore({ home }).info("sess-3", cwd)?.title).toBeUndefined();
+    const history = claudeAgent().history!;
+    expect(history.latestIn(cwd, { home, excluding: new Set() })).toMatchObject({ sessionID: "sess-2", title: "배우기를 시작하자.", cwd });
+    expect(history.latestIn(cwd, { home, excluding: new Set(["sess-2"]) })).toBeUndefined();
+  });
+
   test("Claude — 제목은 CLI 가 적는 줄 그대로 파일 끝에 더한다", () => {
     const { home, cwd, path } = claudeHome();
     const store = claudeSessionStore({ home });

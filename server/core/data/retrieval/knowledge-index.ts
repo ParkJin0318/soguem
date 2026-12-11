@@ -336,6 +336,12 @@ export class KnowledgeIndex {
     return row === null ? undefined : { source: row.source, ref: row.ref, title: row.title, info: parseInfo(row.info) };
   }
 
+  documentsOf(source: string): { id: string; ref: string; title: string; info: DocumentInfo }[] {
+    return this.db.query<{ id: string; ref: string; title: string; info: string }>(
+      `SELECT id, ref, title, info FROM ${this.s}.docs WHERE source = $1 ORDER BY ref`, [source],
+    ).map((row) => ({ id: row.id, ref: row.ref, title: row.title, info: parseInfo(row.info) }));
+  }
+
   stats(): IndexStats {
     const documents = Object.fromEntries(
       this.db.query<{ source: string; n: string }>(`SELECT source, count(*) AS n FROM ${this.s}.docs GROUP BY source`).map((row) => [row.source, Number(row.n)]),

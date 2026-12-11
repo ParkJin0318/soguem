@@ -49,6 +49,7 @@ export interface SessionListSourceInit {
 export class SessionListSource {
   private view: SessionListView = DEFAULT_SESSION_LIST_VIEW;
   private readonly directoryFacts = new Map<string, { at: number; folder: string; branch?: string }>();
+  private readonly reserved = new Set<string>();
 
   constructor(private readonly init: SessionListSourceInit) {
     const view = init.store.fetch("sessionListView", "default", sessionListViewSchema);
@@ -88,13 +89,24 @@ export class SessionListSource {
     this.directoryFacts.clear();
   }
 
+  reserve(root: string): void {
+    this.reserved.add(root);
+    this.reserved.add(realPath(root));
+  }
+
   entries(): ListEntry[] {
     const records = this.init.records;
-    return [
+    const all = [
       ...this.liveEntries(),
       ...records.dormantRows().map((record) => this.pastEntry(record, false)),
       ...records.archivedRows().map((record) => this.pastEntry(record, true)),
     ];
+    return this.reserved.size === 0 ? all : all.filter((entry) => entry.directory === undefined || !this.isReserved(entry.directory));
+  }
+
+  private isReserved(directory: string): boolean {
+    for (const root of this.reserved) if (directory === root || directory.startsWith(`${root}/`)) return true;
+    return false;
   }
 
   private liveEntries(): ListEntry[] {

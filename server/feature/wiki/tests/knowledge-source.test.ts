@@ -67,6 +67,34 @@ describe("위키 지식 소스", () => {
     index.close();
   });
 
+  test("쪽이 가리키는 원본 폴더의 글 파일을 원본으로 알려 준다 — 하위 vault 의 원본 폴더도, 규칙이 없으면 raw 폴더를 본다", () => {
+    const root = vault();
+    mkdirSync(join(root, "wiki", "sources"), { recursive: true });
+    mkdirSync(join(root, "raw", "20261124-lecture"), { recursive: true });
+    mkdirSync(join(root, "company", "raw", "20261124-x"), { recursive: true });
+    writeFileSync(join(root, "raw", "20261124-lecture", "transcript.md"), "# 전사\n");
+    writeFileSync(join(root, "raw", "20261124-lecture", "slide-01.jpg"), "그림");
+    writeFileSync(join(root, "company", "raw", "20261124-x", "x.md"), "# 원본\n");
+    writeFileSync(join(root, "wiki", "sources", "lecture.html"), page("강의", [
+      '<a href="../../raw/20261124-lecture/transcript.md">전사</a>', '<a href="../../raw/20261124-lecture/transcript.md#t=10">다시</a>',
+      '<a href="../../raw/20261124-lecture/slide-01.jpg">그림</a>', '<a href="../../raw/20261124-lecture/missing.md">없는 것</a>',
+      '<a href="../../company/raw/20261124-x/x.md">회사 원본</a>', '<a href="../concepts/a.html">A</a>',
+    ].join(" ")));
+    const index = new WikiIndex(root, null);
+    index.refresh();
+    const source = wikiKnowledgeSource(() => index);
+    expect(source.graph!.originals!("wiki/sources/lecture.html")).toEqual([
+      { ref: "raw/20261124-lecture/transcript.md", path: join(root, "raw", "20261124-lecture", "transcript.md") },
+    ]);
+    writeFileSync(join(root, "vault.json"), JSON.stringify({ ...RULES, vaults: { company: "company" } }));
+    expect(source.graph!.originals!("wiki/sources/lecture.html").map((original) => original.ref)).toEqual([
+      "raw/20261124-lecture/transcript.md", "company/raw/20261124-x/x.md",
+    ]);
+    expect(source.graph!.originals!("wiki/concepts/a.html")).toEqual([]);
+    expect(source.graph!.originals!("wiki/없는.html")).toEqual([]);
+    index.close();
+  });
+
   test("틀 자리는 vault.json 에서 읽고, 없거나 틀리면 내지 않고, 고치면 다시 읽는다", () => {
     const root = vault();
     const index = new WikiIndex(root, null);

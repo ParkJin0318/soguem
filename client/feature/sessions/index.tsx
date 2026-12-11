@@ -2,7 +2,7 @@ import {
   SESSIONS_LIST_TOPIC, SESSIONS_LIVE_TOPIC, SESSIONS_REGISTRY_TOPIC,
   type LiveSessionsState, type RegistryState, type SessionListState,
 } from "../../../shared/protocol/sessions.ts";
-import { InlineError } from "../../core/designsystem/index.ts";
+import { cn, InlineError, useSwap } from "../../core/designsystem/index.ts";
 import { useTopic } from "../../core/data/hooks.ts";
 import { LiveSessionDetail, PastSessionDetail, RegistrySessionDetail } from "./details.tsx";
 import { SessionHome } from "./home.tsx";
@@ -34,8 +34,10 @@ export function SessionsView({ active }: { active: boolean }) {
       : selectedPast ? `past:${selectedPast.sessionID}`
         : selection?.kind === "worktrees" ? selection.kind : "home";
 
+  const swap = useSwap(detailKey);
+
   return (
-    <div key={detailKey} className="ss-detail">
+    <div key={detailKey} className={cn("ss-detail", swap)}>
       {!listShown && actions.error !== null && (
         <div className="ss-detail-error"><InlineError message={actions.error} onDismiss={actions.clearError} /></div>
       )}

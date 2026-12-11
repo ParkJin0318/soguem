@@ -92,7 +92,7 @@ export function PluginsView(_props: { active: boolean }) {
               hits.data === undefined ? <div className="plugin-note"><Spinner /></div> : hits.data.length === 0 ? (
                 <Text as="div" type="supporting" color="secondary" className="plugin-note">{t("No matching documents.")}</Text>
               ) : (
-                <div role="listbox" aria-label={t("Found documents")} className="plugin-hits">
+                <div role="listbox" aria-label={t("Found documents")} className="plugin-hits ui-swap">
                   {hits.data.map((id) => entries.get(id)).filter((hit) => hit !== undefined).map(({ document: hit, pack }) => {
                     const current = selection?.kind === "document" && selection.id === hit.id;
                     return (

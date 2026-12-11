@@ -40,6 +40,7 @@ Agent sessions tend to scatter across terminal tabs, and the context they need (
 - **Meetings.** Records the call (microphone and system audio), transcribes it and labels speakers on the Mac, then has an agent write the summary note. Audio never leaves the machine.
 - **Wiki and knowledge search.** Reads and searches a wiki vault and shows its link graph. The wiki, meetings and past sessions share one vector + full-text index that agents can query.
 - **Calendar.** Shows ICS feeds by week and reminds you when a meeting starts.
+- **Learning.** A tutor session builds a mastery path toward a goal and teaches it point by point, reads a PDF or a document beside you, and a question bank brings questions back on a spaced schedule.
 - **Git.** Pick lines to commit, switch branches, read history, pull and push.
 - **Tools beside the chat.** A built-in browser you share with the session, Android emulator and iOS Simulator screens, and Mac app control through the accessibility tree (attached apps only, asking first for apps you did not build).
 - **Generated UI.** Sessions can answer with diagrams, charts, calculators and tables drawn inline.

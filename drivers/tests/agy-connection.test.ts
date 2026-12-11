@@ -154,6 +154,28 @@ describe("기동과 재생", () => {
       .toEqual({ kind: "userText", text: "@x" });
   });
 
+  test("포장 도구(call_mcp_tool)로 부른 MCP 도구는 포장을 풀어 제 이름과 제 인자로 싣는다 — 세션이 제 도구 호출로 알아본다", () => {
+    expect(decodeSessionUpdate({
+      sessionUpdate: "tool_call", toolCallId: "w1", name: "call_mcp_tool", kind: "execute", status: "in_progress", title: "MCP Tool mastery_status",
+      rawInput: { ServerName: "learning", ToolName: "mastery_status", Arguments: {} },
+    })).toEqual({
+      kind: "toolCall", created: true,
+      update: { toolCallId: "w1", name: "mcp__learning__mastery_status", title: "MCP Tool mastery_status", kind: "other", status: "in_progress", rawInput: {} },
+    });
+    const called = decodeSessionUpdate({
+      sessionUpdate: "tool_call_update", toolCallId: "w2", name: "call_mcp_tool", kind: "execute",
+      rawInput: { ServerName: "learning", ToolName: "mastery_quiz", Arguments: { questions: [{ kind: "short", prompt: "벡터란?" }] } },
+    });
+    expect(called).toMatchObject({ kind: "toolCall", update: { name: "mcp__learning__mastery_quiz", rawInput: { questions: [{ kind: "short", prompt: "벡터란?" }] } } });
+    const early = decodeSessionUpdate({ sessionUpdate: "tool_call", toolCallId: "w3", name: "call_mcp_tool", kind: "execute", status: "pending", title: "MCP Tool" });
+    expect(early.kind === "toolCall" && early.update.name).toBeUndefined();
+    const asked = decodePermissionRequest({
+      toolCall: { toolCallId: "w4", name: "call_mcp_tool", rawInput: { ServerName: "learning", ToolName: "mastery_status", Arguments: {} } },
+      options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
+    });
+    expect(asked).toMatchObject({ toolUseID: "w4", toolName: "mcp__learning__mastery_status", input: {} });
+  });
+
   test("도구 결과의 그림 블록은 갱신의 그림으로 옮긴다", () => {
     expect(decodeSessionUpdate({
       sessionUpdate: "tool_call_update", toolCallId: "t1", status: "completed",

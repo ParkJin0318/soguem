@@ -1,7 +1,7 @@
 import {
   Button as GroupButton, ButtonGroup, Calendar, Heading, IconButton as GroupIconButton, Link, Popover, Text, type ISODateString,
 } from "../../core/designsystem/ui/index.ts";
-import { Button, CopyButton, Empty, IconButton, InlineError, PageHeader, Spinner } from "../../core/designsystem/index.ts";
+import { Button, cn, CopyButton, Empty, IconButton, InlineError, PageHeader, Rise, Spinner, useFresh } from "../../core/designsystem/index.ts";
 import { ListColumn } from "../../core/designsystem/list-detail.tsx";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import {
@@ -110,6 +110,7 @@ function WeekGrid(props: {
   const { week } = props;
   const key = week.days[0]?.date ?? "week";
   const enter = useWeekEntry(key, props.direction);
+  const fresh = useFresh(week.days.flatMap((day) => day.occurrences.map((occurrence) => occurrence.key)), key);
   return (
     <div className="cal-grid">
       <div className="cal-schedule">
@@ -120,10 +121,10 @@ function WeekGrid(props: {
             <div className="cal-rule" />
             <div className="cal-columns scroll">
               {week.days.map((day) => (
-                <div key={day.date} className="cal-column" data-today={day.isToday}>
+                <Rise key={day.date} className="cal-column" data-today={day.isToday}>
                   {day.occurrences.map((occurrence) => (
                     <button
-                      key={occurrence.key} type="button" className="cal-card" data-tentative={occurrence.isTentative} data-private={occurrence.isPrivate}
+                      key={occurrence.key} type="button" className={cn("cal-card ui-lift", fresh.has(occurrence.key) && "ui-flash")} data-tentative={occurrence.isTentative} data-private={occurrence.isPrivate}
                       aria-haspopup="dialog" aria-expanded={props.openedKey === occurrence.key}
                       onClick={(event) => props.onOpen(occurrence, event.currentTarget)}
                     >
@@ -134,7 +135,7 @@ function WeekGrid(props: {
                       <span className="cal-card-title">{occurrence.title}</span>
                     </button>
                   ))}
-                </div>
+                </Rise>
               ))}
             </div>
           </div>

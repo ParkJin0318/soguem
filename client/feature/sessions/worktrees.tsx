@@ -6,7 +6,7 @@ import { Text } from "../../core/designsystem/ui/index.ts";
 import type { SessionRowTarget, SessionWorktreeList, SessionWorktreeRow } from "../../../shared/protocol/sessions.ts";
 import { errorMessage } from "../../../shared/strings.ts";
 import { t } from "../../../shared/i18n.ts";
-import { Button, Chip, ConfirmDialog, Dialog, Empty, IconButton, InlineError, Spinner } from "../../core/designsystem/index.ts";
+import { Button, Chip, ConfirmDialog, Dialog, Empty, IconButton, InlineError, RiseScope, Spinner } from "../../core/designsystem/index.ts";
 import { useQuery } from "../../core/data/hooks.ts";
 import { tildePath } from "../../core/session/local.ts";
 import { longDayTimeText } from "../../core/designsystem/time-text.ts";
@@ -65,6 +65,7 @@ export function WorktreesView(props: {
       />
       <div className="scroll">
         <div className="readable ss-manage">
+          <RiseScope>
           <Text as="div" type="supporting" color="secondary">{t("When you archive or close a session, its worktree is deleted too if it has no changes. The conversation stays.")}</Text>
           {error !== null && <InlineError message={error} onDismiss={() => setError(null)} />}
           {query.error !== undefined && <InlineError message={query.error} onRetry={query.refetch} />}
@@ -121,6 +122,7 @@ export function WorktreesView(props: {
               </div>
             </section>
           ))}
+          </RiseScope>
         </div>
       </div>
       <ConfirmDialog

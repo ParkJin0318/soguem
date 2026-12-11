@@ -8,7 +8,7 @@ import {
 } from "../../../shared/protocol/sessions.ts";
 import type { SessionRowAction } from "../../../shared/session/session-list.ts";
 import { t } from "../../../shared/i18n.ts";
-import { IconButton, InlineError, Menu, type MenuItem } from "../../core/designsystem/index.ts";
+import { IconButton, InlineError, Menu, RiseScope, useFresh, type MenuItem } from "../../core/designsystem/index.ts";
 import { useTopic } from "../../core/data/hooks.ts";
 import { useSessionIntent } from "../../core/session/use-session.ts";
 import { selects, targetSelection } from "./session-actions.ts";
@@ -68,6 +68,8 @@ export function SessionSidebar(props: {
   const unseen = new Set(attention?.unseen ?? []);
   const groupKeys = groups.map((group) => group.key);
   const empty = pinned.length === 0 && elsewhere.length === 0 && groups.every((group) => group.rows.length === 0);
+  const liveIDs = [...pinned, ...groups.flatMap((group) => group.rows), ...elsewhere].flatMap((row) => (row.liveID === undefined ? [] : [row.liveID]));
+  const fresh = useFresh(liveIDs, list === undefined ? "" : JSON.stringify(list.view));
 
   const groupMenu = (group: SessionListGroup): MenuItem[] => [
     ...(group.directory !== undefined ? [{ label: <><Plus size={13} />{t("New session")}</>, onSelect: () => start(group.directory!, worktree) }] : []),
@@ -86,6 +88,7 @@ export function SessionSidebar(props: {
       indicator={row.indicator} statusLabel={row.statusLabel} badge={row.badge}
       emphasized={row.indicator === "needsInput" || (row.liveID !== undefined && unseen.has(row.liveID) && !selects(selection, row.target))}
       dim={row.archived === true} {...(row.parentKey !== undefined ? { nested: true } : {})} selected={selects(selection, row.target)} menu={rowMenu(row)}
+      fresh={row.liveID !== undefined && fresh.has(row.liveID)}
       onSelect={() => actions.show(targetSelection(row.target))}
       {...(actions.renamingKey === row.key && row.target.kind === "live" ? {
         renaming: { onCancel: () => actions.finishRename(row), onCommit: (title: string) => actions.finishRename(row, title) },
@@ -120,6 +123,7 @@ export function SessionSidebar(props: {
         <div className="ss-side-error"><InlineError message={actions.error} onDismiss={actions.clearError} /></div>
       )}
       <div className="ss-session-list" role="listbox" aria-label={t("Sessions")}>
+        <RiseScope>
         {pinned.length > 0 && (
           <SessionGroupView
             group={{ key: "pinned", title: t({ message: "Pinned", context: "sessions" }), rows: pinned, archivable: 0 }} headless={false}
@@ -148,6 +152,7 @@ export function SessionSidebar(props: {
             collapsed={collapsed.has("elsewhere")} onToggle={() => toggleCollapsed("elsewhere")} menu={[]} renderRow={renderRow}
           />
         )}
+        </RiseScope>
       </div>
     </div>
   );

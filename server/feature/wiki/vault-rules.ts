@@ -40,6 +40,20 @@ export class VaultWikis {
     return this.main.current();
   }
 
+  rawFolders(root: string): string[] {
+    const folder = (dir: string | undefined): string => posix.normalize(dir ?? "raw").replace(/\/+$/, "");
+    const out = [folder(this.rules(root)?.raw?.dir)];
+    for (const given of Object.values(this.rules(root)?.vaults ?? {})) {
+      const sub = posix.normalize(given).replace(/\/+$/, "");
+      if (sub === "" || sub === "." || sub.startsWith("..") || sub.startsWith("/")) continue;
+      const key = `${root}/${sub}`;
+      let file = this.subs.get(key);
+      if (file === undefined) this.subs.set(key, (file = new VaultRulesFile(key)));
+      out.push(`${sub}/${folder(file.current()?.raw?.dir)}`);
+    }
+    return out.filter((each) => each !== "" && each !== "." && !each.startsWith(".."));
+  }
+
   subWikiFolders(root: string): string[] {
     const out: string[] = [];
     for (const folder of Object.values(this.rules(root)?.vaults ?? {})) {

@@ -2,7 +2,7 @@ import { ADDON_MODULES } from "../addons/shared.ts";
 import { t } from "./i18n.ts";
 
 export const BUILTIN_MODULE_IDS = [
-  "sessions", "meetings", "wiki", "calendar", "plugins", "git", "usage", "genui", "devices", "desktop", "browser", "remote",
+  "sessions", "meetings", "wiki", "calendar", "learning", "plugins", "git", "usage", "genui", "devices", "desktop", "browser", "remote",
 ] as const;
 export type BuiltinModuleID = (typeof BUILTIN_MODULE_IDS)[number];
 export type ModuleID = BuiltinModuleID | (string & {});
@@ -58,6 +58,11 @@ const BUILTIN_CATALOG: readonly ModuleSpec[] = [
     { id: "calendar", requires: [], sections: [{ id: "calendar", group: "tools" }] },
     () => t("Calendar"),
     () => t("Shows events from an ICS feed by week and reminds you when meetings start."),
+  ),
+  builtin(
+    { id: "learning", requires: ["sessions"], sections: [{ id: "learning", group: "tools" }] },
+    () => t("Learning"),
+    () => t("Study with a tutor session: build a mastery path toward a goal, read documents beside the tutor, and review questions on a spaced schedule."),
   ),
   builtin(
     { id: "plugins", requires: [], sections: [{ id: "plugins", group: "dev" }] },

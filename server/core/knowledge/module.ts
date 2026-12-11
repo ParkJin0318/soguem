@@ -8,7 +8,7 @@ import { adoptLegacyModels } from "../data/llama/models.ts";
 import { adoptLegacyDerived } from "../data/derived-index.ts";
 import type { AppHost } from "../host/host.ts";
 import type { BaseServices } from "../host/services.ts";
-import type { KnowledgeSeam, KnowledgeSource, MeetingsSeam } from "../host/seams.ts";
+import type { KnowledgeCatalogEntry, KnowledgeLinkedDocument, KnowledgeOriginal, KnowledgeSeam, KnowledgeSource, MeetingsSeam } from "../host/seams.ts";
 import { SESSION_ENGINE, type SessionEngine } from "../session/engine.ts";
 import { packDirectory } from "../session/packs.ts";
 import type { KnowledgeGateContext } from "./gate.ts";
@@ -213,6 +213,34 @@ export class KnowledgeModule implements KnowledgeSeam {
 
   documents(name: KnowledgeSource["name"]): number {
     return this.index().stats().documents[name] ?? 0;
+  }
+
+  catalog(name: KnowledgeSource["name"]): KnowledgeCatalogEntry[] {
+    return this.index().documentsOf(name);
+  }
+
+  linked(id: string): KnowledgeLinkedDocument[] | undefined {
+    const index = this.index();
+    const doc = index.document(id);
+    const found = doc === undefined ? undefined : this.sources.get(doc.source as KnowledgeSource["name"])?.graph?.links(doc.ref);
+    if (doc === undefined || found === undefined) return undefined;
+    const documents: KnowledgeLinkedDocument[] = [];
+    const seen = new Set<string>([id]);
+    const add = (entry: { ref: string; rel?: string }, direction: "outgoing" | "incoming"): void => {
+      const target = documentID(doc.source, entry.ref);
+      const known = seen.has(target) ? undefined : index.document(target);
+      if (known === undefined) return;
+      seen.add(target);
+      documents.push({ id: target, title: known.title, ...(entry.rel !== undefined ? { rel: entry.rel } : {}), direction });
+    };
+    for (const entry of found.outgoing) add(entry, "outgoing");
+    for (const entry of found.incoming) add(entry, "incoming");
+    return documents;
+  }
+
+  originals(id: string): KnowledgeOriginal[] {
+    const doc = this.index().document(id);
+    return doc === undefined ? [] : this.sources.get(doc.source as KnowledgeSource["name"])?.graph?.originals?.(doc.ref) ?? [];
   }
 
   async syncAll(): Promise<void> {

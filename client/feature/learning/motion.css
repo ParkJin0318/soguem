@@ -1,0 +1,176 @@
+:root {
+  --ln-lift-time: var(--duration-lift);
+  --ln-rise-time: var(--duration-rise);
+  --ln-rise-step: var(--duration-stagger);
+  --ln-swap-time: var(--duration-swap);
+  --ln-ring-time: var(--duration-ring);
+  --ln-check-time: var(--duration-check);
+  --ln-pop-time: 620ms;
+  --ln-halo-time: 820ms;
+  --ln-halo-gap: 130ms;
+  --ln-glow-time: 1600ms;
+  --ln-flash-time: var(--duration-flash);
+  --ln-pulse-time: 2.4s;
+  --ln-live-time: 1.25s;
+  --ln-side-time: 300ms;
+  --ln-ease-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
+  --ln-ease-overshoot: var(--ease-overshoot);
+  --ln-ease-halo: cubic-bezier(0.25, 0.6, 0.35, 1);
+  --ln-ease-glow: var(--ease-glow);
+  --ln-ease-live: cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.ln-lift {
+  transition:
+    transform var(--ln-lift-time) var(--ease-move),
+    box-shadow var(--ln-lift-time) var(--ease-move),
+    background-color var(--duration-hover) var(--ease-settle),
+    border-color var(--duration-hover) var(--ease-settle);
+}
+
+@media (hover: hover) {
+  .ln-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+.ln-lift:active {
+  transform: scale(0.99);
+  transition-duration: var(--duration-hover);
+}
+
+.ln-nudge {
+  transition: transform var(--duration-pop) var(--ease-move);
+}
+
+@media (hover: hover) {
+  .ln-lift:hover .ln-nudge,
+  .ln-nudge-host:hover .ln-nudge {
+    transform: translateX(2px);
+  }
+}
+
+.ln-rise {
+  animation: ln-rise var(--ln-rise-time) var(--ease-move) both;
+  animation-delay: calc(var(--ui-i, 0) * var(--ln-rise-step));
+}
+
+@keyframes ln-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ln-swap {
+  animation: swap-in var(--ln-swap-time) var(--ease-move) both;
+}
+
+.ln-bar-smooth .ui-progress-value,
+.ln-bar-smooth > span {
+  transition-duration: var(--ln-ring-time);
+}
+
+.ln-pulse {
+  animation: ln-pulse var(--ln-pulse-time) ease-in-out infinite var(--loop-play-state, running);
+}
+
+@keyframes ln-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent); }
+  50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-accent) 4%, transparent); }
+}
+
+.ln-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  flex: none;
+  animation: ln-live var(--ln-live-time) var(--ln-ease-live) infinite var(--loop-play-state, running);
+}
+
+@keyframes ln-live {
+  0%, 100% { opacity: 0.3; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.ln-check-pop {
+  animation: check-pop var(--ln-check-time) var(--ln-ease-overshoot) both;
+}
+
+.ln-cele {
+  position: relative;
+}
+
+.ln-cele-dot {
+  animation: ln-cele-dot var(--ln-pop-time) var(--ln-ease-spring) both;
+}
+
+@keyframes ln-cele-dot {
+  0% { transform: scale(0.3); }
+  55% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+.ln-cele-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-success);
+  pointer-events: none;
+  opacity: 0;
+  animation: ln-cele-halo var(--ln-halo-time) var(--ln-ease-halo) both;
+}
+
+.ln-cele-halo + .ln-cele-halo {
+  animation-delay: var(--ln-halo-gap);
+}
+
+@keyframes ln-cele-halo {
+  0% { transform: scale(1); opacity: 0.85; }
+  70% { opacity: 0.28; }
+  100% { transform: scale(5); opacity: 0; }
+}
+
+.ln-cele-row {
+  animation: ln-cele-row var(--ln-glow-time) var(--ln-ease-glow) both;
+}
+
+@keyframes ln-cele-row {
+  0% { background-color: color-mix(in srgb, var(--color-success) 30%, transparent); box-shadow: inset 3px 0 0 var(--color-success); }
+  35% { background-color: color-mix(in srgb, var(--color-success) 22%, transparent); box-shadow: inset 3px 0 0 var(--color-success); }
+  100% { background-color: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+
+.ln-flash {
+  animation: ln-flash var(--ln-flash-time) var(--ln-ease-glow) both;
+}
+
+@keyframes ln-flash {
+  0%, 38% { background-color: color-mix(in srgb, var(--color-accent) 22%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+  62% { background-color: color-mix(in srgb, var(--color-accent) 12%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 transparent; }
+}
+
+.ln-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ln-lift:hover,
+  .ln-lift:active { transform: none; }
+  .ln-rise,
+  .ln-swap,
+  .ln-pulse,
+  .ln-live-dot,
+  .ln-check-pop,
+  .ln-cele-dot,
+  .ln-cele-halo,
+  .ln-cele-row,
+  .ln-flash { animation: none; }
+  .ln-confetti { display: none; }
+}

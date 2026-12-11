@@ -19,6 +19,12 @@ const ENTITY_KINDS = [
   "remoteDevice",
   "remoteVapid",
   "remoteKey",
+  "learningQuestion",
+  "learningImport",
+  "learningPath",
+  "learningMaterial",
+  "learningPersona",
+  "learningSettings",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 

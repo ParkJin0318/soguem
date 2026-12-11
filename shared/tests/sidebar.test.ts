@@ -6,7 +6,7 @@ import {
 } from "../sidebar.ts";
 
 const grouped = (): SidebarGroup[] => [
-  { id: "tools", title: "도구", sections: ["calendar", "meetings", "wiki"] },
+  { id: "tools", title: "도구", sections: ["calendar", "meetings", "wiki", "learning"] },
   { id: "dev", title: "개발", sections: ["session", "git"] },
   { id: "misc", title: "기타", sections: ["plugins", "usage"] },
 ];
@@ -26,7 +26,7 @@ describe("사이드바 구조", () => {
       { id: "tools", title: "도구", sections: ["wiki", "github", "없는-탭", "build", "wiki"] },
       { id: "mine", title: "내 것", sections: ["session"] },
     ]);
-    expect(groups[0]).toEqual({ id: "tools", title: "도구", sections: ["wiki", "meetings", "calendar"] });
+    expect(groups[0]).toEqual({ id: "tools", title: "도구", sections: ["wiki", "meetings", "calendar", "learning"] });
     expect(groups[1]).toEqual({ id: "mine", title: "내 것", sections: ["session", "plugins", "git", "usage"] });
     expect(groups.flatMap((group) => group.sections).sort()).toEqual(defaultSidebar().flatMap((group) => group.sections).sort());
   });
@@ -47,7 +47,7 @@ describe("사이드바 구조", () => {
 
   test("탭을 다른 묶음의 탭 앞이나 끝으로 옮긴다", () => {
     const moved = moveSection(grouped(), "session", "tools", "wiki");
-    expect(ids(moved).slice(0, 2)).toEqual(["tools:calendar,meetings,session,wiki", "dev:git"]);
+    expect(ids(moved).slice(0, 2)).toEqual(["tools:calendar,meetings,session,wiki,learning", "dev:git"]);
     expect(ids(moveSection(moved, "session", "misc", null))[2]).toBe("misc:plugins,usage,session");
     expect(moveSection(grouped(), "session", "없는-묶음", null)).toEqual(grouped());
   });
@@ -55,8 +55,8 @@ describe("사이드바 구조", () => {
   test("묶음을 옮기고, 지우면 탭이 이웃 묶음으로 간다", () => {
     expect(moveGroup(grouped(), "misc", "tools").map((group) => group.id)).toEqual(["misc", "tools", "dev"]);
     expect(moveGroup(grouped(), "tools", null).map((group) => group.id)).toEqual(["dev", "misc", "tools"]);
-    expect(ids(removeGroup(grouped(), "dev"))).toEqual(["tools:calendar,meetings,wiki,session,git", "misc:plugins,usage"]);
-    expect(ids(removeGroup(grouped(), "tools"))[0]).toBe("dev:session,git,calendar,meetings,wiki");
+    expect(ids(removeGroup(grouped(), "dev"))).toEqual(["tools:calendar,meetings,wiki,learning,session,git", "misc:plugins,usage"]);
+    expect(ids(removeGroup(grouped(), "tools"))[0]).toBe("dev:session,git,calendar,meetings,wiki,learning");
     const one = removeGroup(removeGroup(grouped(), "dev"), "misc");
     expect(removeGroup(one, "tools")).toEqual(one);
   });
@@ -82,7 +82,7 @@ describe("기능 나무", () => {
 
   test("온보딩의 갈래 구조는 갈래마다 기본 구조의 차례로 모든 탭을 담는다", () => {
     expect(ids(categorySidebar())).toEqual([
-      "dev:session,git,plugins,usage", "tools:calendar,meetings,wiki",
+      "dev:session,git,plugins,usage", "tools:calendar,meetings,wiki,learning",
     ]);
     expect(normalizeSidebar(categorySidebar())).toEqual(categorySidebar());
   });

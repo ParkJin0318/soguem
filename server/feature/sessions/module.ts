@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { BaseServices } from "../../core/host/services.ts";
 import type { AppHost } from "../../core/host/host.ts";
-import type { KnowledgeSeam, SessionsSeam } from "../../core/host/seams.ts";
+import type { KnowledgeSeam, SessionPlaceInput, SessionsSeam } from "../../core/host/seams.ts";
 import { SESSIONS_LIST_TOPIC, SESSIONS_REGISTRY_TOPIC } from "../../../shared/protocol/sessions.ts";
 import { AGENT_KINDS, LEGACY_AGENT_KIND } from "../../../shared/session/agent-protocol.ts";
 import { SESSION_GROUPINGS, SESSION_SORTS, SESSION_STATUS_FILTERS } from "../../../shared/session/session-list.ts";
@@ -145,6 +145,20 @@ export class SessionsModule implements SessionsSeam {
 
   worktreeOpenIn(path: string): string | undefined {
     return this.worktrees.openIn(path);
+  }
+
+  async openPlace(input: SessionPlaceInput): Promise<{ id: string }> {
+    return { id: (await this.tabs.openPlace(input)).id };
+  }
+
+  closePlace(directory: string): Promise<void> {
+    return this.tabs.closePlace(directory);
+  }
+
+  reservePlaces(root: string): void {
+    this.list.reserve(root);
+    this.tabs.reserve(root);
+    this.publishLive();
   }
 
   private archiveGroup(groupKey: string): number {

@@ -68,7 +68,8 @@
 .combo-group { padding: var(--spacing-1) var(--spacing-2); }
 .kit-menu-point { display: contents; }
 .kit-menu-anchor { position: fixed; pointer-events: none; }
-.dialog:where([data-bare][open]) { display: flex; flex-direction: column; gap: var(--spacing-3); }
+.dialog:where([data-bare]) { flex-direction: column; gap: var(--spacing-3); }
+.dialog:where([data-bare][open]) { display: flex; }
 .dialog-body { min-width: 0; }
 
 .form-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: var(--spacing-2) var(--spacing-4); word-break: keep-all; }

@@ -2246,6 +2246,23 @@ describe("세션 확장", () => {
       .toEqual({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: "probe 가 막는다" } });
   });
 
+  test("확장이 턴 상자를 끈 세션에는 turn 도구와 그 안내가 실리지 않고, 다른 세션은 그대로다", async () => {
+    const world = await makeWorld();
+    const quiet = join(world.workspace, "alpha");
+    world.engine.extend({ name: "probe", contribute: (context) => (context.cwd === quiet ? { systemPrompt: "튜터 지시", turnBox: false } : {}) });
+    await openTab(world);
+    const spec = world.specs.at(-1)!;
+    expect(spec.cwd).toBe(quiet);
+    expect(spec.mcpServers.map((server) => server.name)).not.toContain("turn");
+    expect(spec.systemPromptAppend).toContain("튜터 지시");
+    expect(spec.systemPromptAppend).not.toContain("mcp__turn__");
+    expect(spec.mcpServers.map((server) => server.name)).toContain("preview");
+
+    await openTab(world, "soguem");
+    expect(world.specs.at(-1)!.mcpServers.map((server) => server.name)).toContain("turn");
+    expect(world.specs.at(-1)!.systemPromptAppend).toContain("mcp__turn__wrap_up");
+  });
+
   test("범위 밖 작업 칩을 누르면 그 지시를 첫 턴으로 보낸 새 세션이 뜬다 — 레포가 아니면 그 폴더에서", async () => {
     const world = await makeWorld();
     await openTab(world);

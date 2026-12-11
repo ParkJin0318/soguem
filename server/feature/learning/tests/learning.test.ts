@@ -690,4 +690,18 @@ describe("세션 확장 — 학습 작업 폴더에서만 도구와 튜터 지�
     await server.run(LEARNING_INTENTS.masteryDelete, { id });
     expect(tools(opened[0]!.directory)).toEqual({});
   });
+
+  test("튜터 세션은 턴 상자(계획 목록·마무리 상자)를 끄고, 다른 폴더의 세션은 건드리지 않는다", async () => {
+    const { server, opened, tools } = await start();
+    expect(tools("/tmp/elsewhere").turnBox).toBeUndefined();
+    const { id } = await server.run<{ id: string }>(LEARNING_INTENTS.masteryCreate, { title: "경로", goal: "목표", sources: [] });
+    await server.run(LEARNING_INTENTS.masterySession, { id });
+    const mastery = tools(opened[0]!.directory);
+    expect(mastery.turnBox).toBe(false);
+    expect(Object.keys(mastery.mcpServers!)).not.toContain("turn");
+    expect(mastery.systemPrompt).not.toContain("mcp__turn__");
+    const material = await server.run<{ id: string }>(LEARNING_INTENTS.readingImport, { source: { kind: "text", ref: "읽을 글이다.", title: "글" } });
+    await server.run(LEARNING_INTENTS.readingSession, { id: material.id });
+    expect(tools(opened[1]!.directory).turnBox).toBe(false);
+  });
 });

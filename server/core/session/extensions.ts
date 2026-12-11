@@ -23,6 +23,7 @@ export interface SessionContribution {
   autoAllowWhen?: (toolName: string, input: unknown) => boolean;
   systemPrompt?: string;
   environment?: Record<string, string>;
+  turnBox?: false;
 }
 
 export interface SessionExtension {

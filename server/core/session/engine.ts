@@ -746,11 +746,13 @@ export class SessionEngine implements AppModule {
       ...(target.worktreeOf !== undefined ? { worktreeOf: target.worktreeOf } : {}),
       ...(launch.workerOf !== undefined ? { workerOf: launch.workerOf } : {}),
     };
+    const contributed = [...this.extensions.values()].map((extension) => extension.contribute(context));
+    const turnBox = contributed.every((contribution) => contribution.turnBox !== false);
     const merged = mergeContributions([
       ...(this.enginePacks.length > 0 ? [{ pluginDirs: this.enginePacks }] : []),
-      ...[...this.extensions.values()].map((extension) => extension.contribute(context)),
+      ...contributed,
       { gates: [sendGate()] },
-      { mcpServers: { [TURN_MCP_SERVER]: turnMcpServer([]) }, autoAllow: [UPDATE_PLAN_FULL_NAME, WRAP_UP_FULL_NAME], systemPrompt: TURN_SYSTEM_PROMPT },
+      ...(turnBox ? [{ mcpServers: { [TURN_MCP_SERVER]: turnMcpServer([]) }, autoAllow: [UPDATE_PLAN_FULL_NAME, WRAP_UP_FULL_NAME], systemPrompt: TURN_SYSTEM_PROMPT }] : []),
       { mcpServers: { preview: previewMcpServer(id, this.previews) }, autoAllow: PREVIEW_ALLOWED_TOOLS, systemPrompt: PREVIEW_SYSTEM_PROMPT },
     ]);
     const packs = merged.pluginDirs.filter((path) => !isPackOff(path, this.packsRoot, settings.packsOff));

@@ -67,6 +67,7 @@ class LearningExtension implements SessionExtension {
       mcpServers: { [LEARNING_MCP_SERVER]: learningMcpServer(binding, this.tools) },
       autoAllow: learningAllowedTools(binding),
       systemPrompt: persona === undefined ? prompt.text : `${prompt.text}\n\n${persona}`,
+      turnBox: false,
     };
   }
 

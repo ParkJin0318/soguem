@@ -52,7 +52,11 @@ public struct SystemCallSignals: CallSignaling {
     }
 
     public func conferencingAppOnMicrophone() async -> String? {
-        for process in Self.audioProcesses() {
+        microphoneApp(among: Self.audioProcesses())
+    }
+
+    func microphoneApp(among processes: [AudioObjectID]) -> String? {
+        for process in processes {
             guard Self.isRunningInput(process),
                   let bundleID = Self.bundleID(of: process), !isSelf(bundleID),
                   let key = CallDetector.conferencingKey(forBundleID: bundleID)
@@ -90,11 +94,8 @@ public struct SystemCallSignals: CallSignaling {
         return bundleID == selfBundleID || bundleID.hasPrefix(selfBundleID + ".")
     }
 
-    private static func audioProcesses() -> [AudioObjectID] {
-        var address = AudioObjectPropertyAddress(
-            mSelector: kAudioHardwarePropertyProcessObjectList,
-            mScope: kAudioObjectPropertyScopeGlobal,
-            mElement: kAudioObjectPropertyElementMain)
+    static func audioProcesses() -> [AudioObjectID] {
+        var address = processListAddress
         var size: UInt32 = 0
         guard AudioObjectGetPropertyDataSize(
             AudioObjectID(kAudioObjectSystemObject), &address, 0, nil, &size) == noErr,
@@ -107,11 +108,18 @@ public struct SystemCallSignals: CallSignaling {
         return ids
     }
 
+    static let processListAddress = AudioObjectPropertyAddress(
+        mSelector: kAudioHardwarePropertyProcessObjectList,
+        mScope: kAudioObjectPropertyScopeGlobal,
+        mElement: kAudioObjectPropertyElementMain)
+
+    static let runningInputAddress = AudioObjectPropertyAddress(
+        mSelector: kAudioProcessPropertyIsRunningInput,
+        mScope: kAudioObjectPropertyScopeGlobal,
+        mElement: kAudioObjectPropertyElementMain)
+
     private static func isRunningInput(_ process: AudioObjectID) -> Bool {
-        var address = AudioObjectPropertyAddress(
-            mSelector: kAudioProcessPropertyIsRunningInput,
-            mScope: kAudioObjectPropertyScopeGlobal,
-            mElement: kAudioObjectPropertyElementMain)
+        var address = runningInputAddress
         var running: UInt32 = 0
         var size = UInt32(MemoryLayout<UInt32>.size)
         let status = AudioObjectGetPropertyData(process, &address, 0, nil, &size, &running)
@@ -141,4 +149,68 @@ public struct SystemCallSignals: CallSignaling {
     }
 
     private static let titleMarks: Set<Character> = [" ", "*", "\u{1F50A}", "\u{1F3E0}"]
+}
+
+public final class MicrophoneUseWatcher: @unchecked Sendable {
+    private let signals: SystemCallSignals
+    private let onChange: @Sendable (String?) -> Void
+    private let queue = DispatchQueue(label: "meeting.call-signals")
+    private var listener: AudioObjectPropertyListenerBlock?
+    private var watched: Set<AudioObjectID> = []
+    private var reported = false
+    private var last: String?
+
+    public init(signals: SystemCallSignals, onChange: @escaping @Sendable (String?) -> Void) {
+        self.signals = signals
+        self.onChange = onChange
+    }
+
+    public func start() {
+        queue.async { [self] in
+            guard listener == nil else { return }
+            let listener: AudioObjectPropertyListenerBlock = { [weak self] _, _ in self?.refresh() }
+            var address = SystemCallSignals.processListAddress
+            guard AudioObjectAddPropertyListenerBlock(
+                AudioObjectID(kAudioObjectSystemObject), &address, queue, listener) == noErr else {
+                FileHandle.standardError.write(Data("오디오 프로세스 목록을 지켜볼 수 없습니다\n".utf8))
+                exit(1)
+            }
+            self.listener = listener
+            refresh()
+        }
+    }
+
+    public func stop() {
+        queue.sync {
+            guard let listener else { return }
+            var address = SystemCallSignals.processListAddress
+            AudioObjectRemovePropertyListenerBlock(
+                AudioObjectID(kAudioObjectSystemObject), &address, queue, listener)
+            address = SystemCallSignals.runningInputAddress
+            for process in watched {
+                AudioObjectRemovePropertyListenerBlock(process, &address, queue, listener)
+            }
+            watched = []
+            self.listener = nil
+        }
+    }
+
+    private func refresh() {
+        guard let listener else { return }
+        let processes = SystemCallSignals.audioProcesses()
+        let current = Set(processes)
+        var address = SystemCallSignals.runningInputAddress
+        for process in watched.subtracting(current) {
+            AudioObjectRemovePropertyListenerBlock(process, &address, queue, listener)
+        }
+        for process in current.subtracting(watched) {
+            AudioObjectAddPropertyListenerBlock(process, &address, queue, listener)
+        }
+        watched = current
+        let key = signals.microphoneApp(among: processes)
+        guard !reported || key != last else { return }
+        reported = true
+        last = key
+        onChange(key)
+    }
 }

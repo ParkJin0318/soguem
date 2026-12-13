@@ -228,13 +228,30 @@ async function callVia(spawn: HelperSpawning, args: string[]): Promise<Record<st
   return result;
 }
 
+const watchRestartCapSeconds = 60;
+const watchHealthySeconds = 60;
+
 export class HelperCallSignals implements CallSignaling {
-  constructor(private readonly helperPath: string, private readonly selfBundleID = "", private readonly windows?: HelperSpawning) {}
+  private readonly observers = new Set<() => void>();
+  private readonly watchSpawn: HelperSpawning;
+  private watcher: HelperProcess | undefined;
+  private restart: ReturnType<typeof setTimeout> | undefined;
+  private failures = 0;
+  private micApp: string | undefined;
+
+  constructor(
+    private readonly helperPath: string,
+    private readonly selfBundleID = "",
+    private readonly windows?: HelperSpawning,
+    watchSpawn?: HelperSpawning,
+  ) {
+    this.watchSpawn = watchSpawn ?? localHelper(helperPath);
+  }
 
   async conferencingAppOnMicrophone(): Promise<string | undefined> {
+    if (this.observers.size > 0) return this.micApp;
     try {
-      const args = this.selfBundleID === "" ? ["signals"] : ["signals", "--self", this.selfBundleID];
-      const key = (await call(this.helperPath, args)).micApp;
+      const key = (await call(this.helperPath, this.signalArgs())).micApp;
       return typeof key === "string" ? key : undefined;
     } catch {
       return undefined;
@@ -249,5 +266,66 @@ export class HelperCallSignals implements CallSignaling {
     } catch {
       return undefined;
     }
+  }
+
+  observe(onChange: () => void): () => void {
+    this.observers.add(onChange);
+    if (this.observers.size === 1) this.startWatching();
+    return () => {
+      if (!this.observers.delete(onChange) || this.observers.size > 0) return;
+      this.stopWatching();
+    };
+  }
+
+  private signalArgs(extra: string[] = []): string[] {
+    return [...(this.selfBundleID === "" ? ["signals"] : ["signals", "--self", this.selfBundleID]), ...extra];
+  }
+
+  private startWatching(): void {
+    this.restart = undefined;
+    let child: HelperProcess;
+    try {
+      child = this.watchSpawn(this.signalArgs(["--watch"]));
+    } catch {
+      this.scheduleRestart(false);
+      return;
+    }
+    this.watcher = child;
+    const startedAt = Date.now();
+    void (async () => {
+      for await (const raw of jsonLines(child.stdout)) {
+        if (this.watcher !== child) break;
+        const key = typeof raw === "object" && raw !== null ? (raw as { micApp?: unknown }).micApp : undefined;
+        this.update(typeof key === "string" ? key : undefined);
+      }
+      await child.exited;
+      if (this.watcher !== child) return;
+      this.watcher = undefined;
+      this.update(undefined);
+      this.scheduleRestart((Date.now() - startedAt) / 1000 >= watchHealthySeconds);
+    })().catch(() => {});
+  }
+
+  private stopWatching(): void {
+    if (this.restart !== undefined) clearTimeout(this.restart);
+    this.restart = undefined;
+    const child = this.watcher;
+    this.watcher = undefined;
+    child?.close();
+    this.micApp = undefined;
+    this.failures = 0;
+  }
+
+  private scheduleRestart(healthy: boolean): void {
+    if (this.observers.size === 0) return;
+    this.failures = healthy ? 1 : this.failures + 1;
+    const delay = Math.min(watchRestartCapSeconds, 2 ** (this.failures - 1));
+    this.restart = setTimeout(() => this.startWatching(), delay * 1000);
+  }
+
+  private update(micApp: string | undefined): void {
+    if (micApp === this.micApp) return;
+    this.micApp = micApp;
+    for (const observer of [...this.observers]) observer();
   }
 }

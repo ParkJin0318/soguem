@@ -27,7 +27,7 @@ import type { LocalStore } from "../../../core/data/local-store.ts";
 import { fromISO, toISO } from "../../../../shared/time.ts";
 import {
   CountingTranscriber, FakeAnalyzer, FakeCallSignals, FakeDiarizer, FakeProbe, FakeRecorder,
-  FakeTranscriber, GapFillingTranscriber, HintRecordingTranscriber, MeddlingTranscriber, PassthroughMixer,
+  FakeTranscriber, GapFillingTranscriber, HintRecordingTranscriber, MeddlingTranscriber, ObservableCallSignals, PassthroughMixer,
   TrackAwareTranscriber, TwoLineTranscriber, absentFileProbe, makeStore, seg, tempDirectory,
 } from "./fakes.ts";
 import { localDayStamp } from "../../../../shared/time-text.ts";
@@ -1457,6 +1457,49 @@ describe("CallDetectorTests", () => {
     detector.stop();
     await collector;
     expect(received).toEqual([]);
+  });
+
+  test("observingDetectorWakesOnlyOnChangesAndDebounceDeadlines", async () => {
+    const signals = new ObservableCallSignals();
+    let clock = new Date();
+    const sleeps: number[] = [];
+    const detector = new CallDetector({
+      signals,
+      now: () => clock,
+      sleep: async (seconds, signal) => {
+        sleeps.push(seconds);
+        if (signal.aborted) return;
+        clock = after(clock, seconds);
+      },
+    });
+    const { received, collector } = watch(detector);
+    await Bun.sleep(5);
+    expect(signals.observers.size).toBe(1);
+    expect(signals.reads).toBe(1);
+    expect(sleeps).toEqual([]);
+
+    signals.set("com.google.Chrome", meetWindow);
+    await Bun.sleep(5);
+    expect(received).toEqual([meet]);
+    expect(sleeps).toEqual([1.5]);
+
+    signals.set(undefined, undefined);
+    await Bun.sleep(5);
+    expect(received).toEqual([meet, undefined]);
+    expect(sleeps).toEqual([1.5, 15]);
+    expect(signals.reads).toBe(5);
+
+    detector.setSuppressed(true);
+    signals.set("com.google.Chrome", meetWindow);
+    await Bun.sleep(5);
+    expect(received).toEqual([meet, undefined]);
+    detector.setSuppressed(false);
+    await Bun.sleep(5);
+    expect(received).toEqual([meet, undefined, meet]);
+
+    detector.stop();
+    await collector;
+    expect(signals.observers.size).toBe(0);
   });
 
   test("suggestedTitleFallsBackToAppName", () => {

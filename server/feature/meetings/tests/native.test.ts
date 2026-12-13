@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { HelperCallSignals, HelperMixer, HelperProbe, HelperRecorder, localHelper } from "../native/audio-helper.ts";
+import { HelperCallSignals, HelperMixer, HelperProbe, HelperRecorder, localHelper, type HelperSpawning } from "../native/audio-helper.ts";
+import type { HelperProcess } from "../../../core/host/clients.ts";
 import { WhisperTranscriber } from "../native/whisper.ts";
 import { SherpaDiarizer } from "../transcription.ts";
 import type { RecordingLevels } from "../ports.ts";
@@ -136,7 +137,59 @@ describe("한 번 부르는 명령", () => {
     expect(await empty.conferencingAppOnMicrophone()).toBeUndefined();
     expect(await empty.conferencingWindow("x")).toBeUndefined();
   });
+
+  test("지켜보는 동안에는 signals --watch 하나만 띄우고 바뀔 때만 알린다", async () => {
+    const helper = fakeHelper(`
+echo '{}'
+while read -r line; do
+  case "$line" in
+    zoom) echo '{"micApp":"us.zoom.xos"}' ;;
+    none) echo '{}' ;;
+    quit) exit 0 ;;
+  esac
+done
+echo closed >> "$(dirname "$0")/closed.log"`);
+    const spawned: HelperProcess[] = [];
+    const spawn: HelperSpawning = (args) => {
+      const child = localHelper(helper.path)(args);
+      spawned.push(child);
+      return child;
+    };
+    const signals = new HelperCallSignals(helper.path, "dev.host", undefined, spawn);
+    let changes = 0;
+    const unobserve = signals.observe(() => { changes += 1; });
+    expect(spawned.length).toBe(1);
+
+    spawned[0]!.write("zoom\n");
+    await until(() => changes === 1);
+    expect(await signals.conferencingAppOnMicrophone()).toBe("us.zoom.xos");
+    expect(await signals.conferencingAppOnMicrophone()).toBe("us.zoom.xos");
+    spawned[0]!.write("zoom\n");
+    spawned[0]!.write("none\n");
+    await until(() => changes === 2);
+    expect(await signals.conferencingAppOnMicrophone()).toBeUndefined();
+
+    spawned[0]!.write("zoom\n");
+    await until(() => changes === 3);
+    spawned[0]!.write("quit\n");
+    await until(() => changes === 4);
+    expect(await signals.conferencingAppOnMicrophone()).toBeUndefined();
+    await until(() => spawned.length === 2, 3000);
+
+    unobserve();
+    await until(() => existsSync(join(helper.dir, "closed.log")));
+    expect(readFileSync(join(helper.dir, "argv.log"), "utf8").trim().split("\n"))
+      .toEqual(["signals --self dev.host --watch", "signals --self dev.host --watch"]);
+  });
 });
+
+async function until(condition: () => boolean, timeout = 2000): Promise<void> {
+  const deadline = Date.now() + timeout;
+  while (!condition()) {
+    if (Date.now() > deadline) throw new Error("기다린 조건이 끝내 참이 되지 않았다");
+    await Bun.sleep(10);
+  }
+}
 
 class FakeRunner implements ProcessRunning {
   calls: { executable: string; args: string[] }[] = [];

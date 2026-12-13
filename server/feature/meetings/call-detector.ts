@@ -32,6 +32,14 @@ const conferencingAppNames: Readonly<Record<string, string>> = {
 const riseSeconds = 1.5;
 const fallSeconds = 15;
 const pollSeconds = 1.5;
+const minimumCheckSeconds = 0.05;
+
+function untilAborted(signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) resolve();
+    else signal.addEventListener("abort", () => resolve(), { once: true });
+  });
+}
 
 function cancellableSleep(seconds: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
@@ -56,6 +64,9 @@ export class CallDetector {
   private readonly sleep: (seconds: number, signal: AbortSignal) => Promise<void>;
   private continuation: AsyncStream<CallDetection | undefined> | undefined;
   private polling: AbortController | undefined;
+  private unobserve: (() => void) | undefined;
+  private interrupt: AbortController | undefined;
+  private woken = false;
   private suppressed = false;
   private current: CallDetection | undefined;
   private candidate: CallDetection | undefined;
@@ -86,25 +97,67 @@ export class CallDetector {
     if (this.suppressed === value) return;
     this.suppressed = value;
     if (value) this.reset();
+    else this.wake();
   }
 
   stop(): void {
     this.polling?.abort();
     this.polling = undefined;
+    this.unobserve?.();
+    this.unobserve = undefined;
     this.continuation?.finish();
     this.continuation = undefined;
   }
 
   private startPolling(): void {
     this.polling?.abort();
+    this.unobserve?.();
     const polling = new AbortController();
     this.polling = polling;
+    this.woken = false;
+    const observing = this.signals.observe !== undefined;
+    this.unobserve = this.signals.observe?.(() => this.wake());
     void (async () => {
       while (!polling.signal.aborted) {
         await this.tick(this.now());
-        await this.sleep(this.pollInterval, polling.signal);
+        if (polling.signal.aborted) break;
+        await this.pause(observing ? this.nextCheck(this.now()) : this.pollInterval, polling.signal);
       }
     })();
+  }
+
+  private wake(): void {
+    if (this.interrupt !== undefined) this.interrupt.abort();
+    else this.woken = true;
+  }
+
+  private async pause(seconds: number | undefined, stopping: AbortSignal): Promise<void> {
+    if (this.woken) {
+      this.woken = false;
+      return;
+    }
+    const waiting = new AbortController();
+    const stop = (): void => waiting.abort();
+    stopping.addEventListener("abort", stop);
+    this.interrupt = waiting;
+    try {
+      if (seconds === undefined) await untilAborted(waiting.signal);
+      else await this.sleep(seconds, waiting.signal);
+    } finally {
+      stopping.removeEventListener("abort", stop);
+      if (this.interrupt === waiting) this.interrupt = undefined;
+    }
+  }
+
+  private nextCheck(now: Date): number | undefined {
+    if (this.suppressed) return undefined;
+    if (this.candidate !== undefined && this.candidateSince !== undefined && !sameDetection(this.current, this.candidate)) {
+      return Math.max(minimumCheckSeconds, riseSeconds - secondsBetween(this.candidateSince, now));
+    }
+    if (this.current !== undefined && this.absentSince !== undefined) {
+      return Math.max(minimumCheckSeconds, fallSeconds - secondsBetween(this.absentSince, now));
+    }
+    return undefined;
   }
 
   async tick(now: Date): Promise<void> {

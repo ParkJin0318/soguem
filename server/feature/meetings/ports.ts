@@ -45,6 +45,7 @@ export interface ConferencingWindow {
 export interface CallSignaling {
   conferencingAppOnMicrophone(): Promise<string | undefined>;
   conferencingWindow(bundleID: string): Promise<ConferencingWindow | undefined>;
+  observe?(onChange: () => void): () => void;
 }
 
 export interface Transcribing {

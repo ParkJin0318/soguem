@@ -184,6 +184,26 @@ export class FakeCallSignals implements CallSignaling {
   }
 }
 
+export class ObservableCallSignals extends FakeCallSignals {
+  readonly observers = new Set<() => void>();
+  reads = 0;
+
+  override set(onMic: string | undefined, window: ConferencingWindow | undefined): void {
+    super.set(onMic, window);
+    for (const observer of [...this.observers]) observer();
+  }
+
+  override async conferencingAppOnMicrophone(): Promise<string | undefined> {
+    this.reads += 1;
+    return super.conferencingAppOnMicrophone();
+  }
+
+  observe(onChange: () => void): () => void {
+    this.observers.add(onChange);
+    return () => { this.observers.delete(onChange); };
+  }
+}
+
 export interface RecordedCall {
   executable: string;
   arguments: string[];

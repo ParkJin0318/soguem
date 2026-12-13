@@ -109,12 +109,25 @@ func probe(_ arguments: [String]) {
 
 func signals(_ arguments: [String]) {
     let source = SystemCallSignals(selfBundleID: option("--self", in: arguments) ?? "")
+    if arguments.contains("--watch") { watchSignals(source) }
     Task {
         let key = await source.conferencingAppOnMicrophone()
         emit(key.map { ["micApp": $0] } ?? [:])
         exit(0)
     }
     dispatchMain()
+}
+
+func watchSignals(_ source: SystemCallSignals) -> Never {
+    let watcher = MicrophoneUseWatcher(signals: source) { key in
+        emit(key.map { ["micApp": $0] } ?? [:])
+    }
+    watcher.start()
+    Thread.detachNewThread {
+        while readLine() != nil {}
+        exit(0)
+    }
+    withExtendedLifetime(watcher) { dispatchMain() }
 }
 
 func screenAccess(_ arguments: [String]) -> Never {
@@ -150,6 +163,6 @@ default:
     if let name = arguments.first, let run = addonCommand(name) {
         run(Array(arguments.dropFirst()))
     } else {
-        fail("usage: meeting-audio <record|mix|probe|signals|window|screen-access> …")
+        fail("usage: meeting-audio <record|mix|probe|signals [--watch]|window|screen-access> …")
     }
 }

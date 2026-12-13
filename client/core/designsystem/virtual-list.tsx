@@ -1,5 +1,6 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { RiseScope } from "./ui/motion.tsx";
 
 export interface VirtualListProps<T> {
   items: readonly T[];
@@ -55,6 +56,7 @@ export function VirtualList<T>(props: VirtualListProps<T>) {
   return (
     <div ref={scroller} className={`scroll ${props.className ?? ""}`} style={props.style}>
       <div style={{ height: total, position: "relative", width: "100%" }}>
+        <RiseScope off>
         {virtualizer.getVirtualItems().map((row) => (
           <div
             key={row.key}
@@ -65,6 +67,7 @@ export function VirtualList<T>(props: VirtualListProps<T>) {
             {render(items[row.index]!, row.index)}
           </div>
         ))}
+        </RiseScope>
       </div>
     </div>
   );

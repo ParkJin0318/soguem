@@ -23,6 +23,7 @@
 .us-meter-head > :last-child { color: var(--color-ink-secondary); }
 .us-meter-detail { font-size: var(--text-meta); line-height: var(--text-meta--line-height); color: var(--color-ink-tertiary); }
 
+.us-tokens { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
 .us-tiles { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: var(--spacing-3); margin: 0; }
 .us-tile { display: flex; flex-direction: column; gap: var(--spacing-0-5); min-width: 0; padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-xl); background: var(--color-panel); }
 .us-tile > dt { font-size: var(--text-meta); line-height: var(--text-meta--line-height); color: var(--color-ink-secondary); }

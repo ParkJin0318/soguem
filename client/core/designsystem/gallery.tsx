@@ -1,14 +1,17 @@
 import { useState, type ReactNode } from "react";
-import { Bell, FileText, Plus, RefreshCw, Settings, Trash2 } from "lucide-react";
+import { ArrowRight, Bell, CircleCheck, FileText, Plus, RefreshCw, Settings, Trash2 } from "lucide-react";
+import { Appear } from "./appear.tsx";
 import { FormRow, NoticeBar, ProblemRow, ToggleRow } from "./form.tsx";
 import {
   Badge, Banner, Bubble, Button, Card, Chip, Collapsible, ComboField, ConfirmDialog, ContextMenu, CopyButton, Dialog, Empty, Field, IconButton, InlineError,
-  ListGroupHeader, ListRow, MarkedText, Menu, PageHeader, ProgressBar, SearchField, SectionTitle, Select, Shortcut, Slider, Spinner, StatusDot, Tabs, TextArea,
-  TextField, TimePicker, Toggle, Tooltip, type ContextMenuAt, type MenuItem,
+  ListGroupHeader, ListRow, MarkedText, Menu, PageHeader, ProgressBar, ProgressRing, Rise, RiseScope, SearchField, SectionTitle, Select, Shortcut, Slider, Spinner,
+  StatusDot, Swap, Tabs, TextArea, TextField, TimePicker, Toggle, Tooltip, useFresh, usePop, type ContextMenuAt, type MenuItem,
 } from "./kit.tsx";
 import { DetailColumn, ListColumn, ListDetail } from "./list-detail.tsx";
 import { Markdown } from "./markdown.tsx";
-import { Text, TreeList } from "./ui/index.ts";
+import {
+  ClickableCard, Collapsible as UICollapsible, CollapsibleGroup, Drawer, HoverCard, Popover, SegmentedControl, SegmentedControlItem, SelectableCard, Text, TreeList,
+} from "./ui/index.ts";
 import { CollapsibleCard, ReadingHeader } from "./reading.tsx";
 
 const SAMPLE = `# 제목 하나
@@ -63,6 +66,60 @@ function Line(props: { children: ReactNode }) {
   return <div className="hstack" style={{ flexWrap: "wrap", gap: 8 }}>{props.children}</div>;
 }
 
+function MotionParts() {
+  const [deal, setDeal] = useState(0);
+  const [view, setView] = useState("a");
+  const [done, setDone] = useState(false);
+  const [amount, setAmount] = useState(0.3);
+  const [rows, setRows] = useState(["첫 줄", "둘째 줄"]);
+  const fresh = useFresh(rows, "gallery");
+  const pop = usePop(done);
+  return (
+    <>
+      <Line>
+        <Button size="sm" data-gallery="rise" onClick={() => setDeal((value) => value + 1)}>차례로 다시 올리기</Button>
+        <Button size="sm" data-gallery="fresh" onClick={() => setRows((value) => [`새 줄 ${value.length + 1}`, ...value])}>새 줄 넣기</Button>
+        <Button size="sm" data-gallery="done" onClick={() => setDone((value) => !value)}>{done ? "되돌리기" : "끝내기"}</Button>
+        <Button size="sm" data-gallery="amount" onClick={() => setAmount((value) => (value >= 1 ? 0.1 : Math.min(1, value + 0.3)))}>진행 올리기</Button>
+      </Line>
+      <div key={deal} data-gallery="rise-cards" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+        {["올림과 화살표 밀림", "차례로 올라옵니다", "40ms 간격"].map((label, index) => (
+          <Rise key={label} index={index}>
+            <button type="button" className="card ui-lift" style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", textAlign: "start" }}>
+              <span className="truncate" style={{ flex: 1 }}>{label}</span>
+              <ArrowRight size={14} aria-hidden className="ui-nudge" />
+            </button>
+          </Rise>
+        ))}
+      </div>
+      <RiseScope on={deal}>
+        <div data-gallery="rise-rows" className="outlined-box" style={{ padding: "4px 0" }}>
+          {rows.map((label) => (
+            <ListRow key={`${deal}:${label}`} fresh={fresh.has(label)}><span className="truncate">{label}</span></ListRow>
+          ))}
+        </div>
+      </RiseScope>
+      <Line>
+        <SegmentedControl label="바뀌는 내용" size="sm" value={view} onChange={setView}>
+          <SegmentedControlItem value="a" label="가" />
+          <SegmentedControlItem value="b" label="나" />
+          <SegmentedControlItem value="c" label="다" />
+        </SegmentedControl>
+        <Swap on={view} data-gallery="swap" className="muted">고른 갈래 「{view}」 의 내용이 짧게 바뀌어 들어옵니다.</Swap>
+      </Line>
+      <Line>
+        <ProgressRing value={amount} size={40} label="진행 고리">{Math.round(amount * 100)}</ProgressRing>
+        <ProgressRing value={amount} size={18} stroke={2.5} label="작은 진행 고리" />
+        <div style={{ width: 200 }}><ProgressBar value={amount} role="accent" /></div>
+        <StatusDot role={done ? "green" : "accent"} label={done ? "끝남" : "하는 중"} />
+        <span className="hstack" data-gallery="check-pop" style={{ gap: 4, color: done ? "var(--color-success)" : "var(--color-ink-tertiary)" }}>
+          <CircleCheck size={16} aria-hidden className={pop} />{done ? "끝났습니다" : "아직입니다"}
+        </span>
+      </Line>
+    </>
+  );
+}
+
 export function KitGallery() {
   const [tab, setTab] = useState<"one" | "two" | "three">("one");
   const [view, setView] = useState<"split" | "unified">("split");
@@ -84,6 +141,10 @@ export function KitGallery() {
   const [context, setContext] = useState<ContextMenuAt | null>(null);
   const [folded, setFolded] = useState(true);
   const [detail, setDetail] = useState(true);
+  const [segment, setSegment] = useState("day");
+  const [deal, setDeal] = useState(0);
+  const [picked, setPicked] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   const menu: MenuItem[] = [
     { label: "체크 항목", onSelect: () => setMenuChecked((value) => !value), checked: menuChecked },
     { label: "이름 바꾸기", onSelect: () => {} },
@@ -226,11 +287,61 @@ export function KitGallery() {
 
             <Group title="탭">
               <Line>
-                <Tabs id="gallery" value={tab} onChange={setTab} options={[{ value: "one", label: "하나" }, { value: "two", label: <>둘<Chip>3</Chip></> }, { value: "three", label: "셋" }]} />
+                <Tabs id="gallery" panel="gallery-tab-panel" value={tab} onChange={setTab} options={[{ value: "one", label: "하나" }, { value: "two", label: <>둘<Chip>3</Chip></> }, { value: "three", label: "셋" }]} />
               </Line>
+              <div id="gallery-tab-panel" role="tabpanel" className="muted">탭 「{tab}」 의 내용 — 고른 탭이 가리키는 판이 짧게 바뀌어 들어옵니다.</div>
               <Line>
                 <Tabs id="gallery-view" variant="segmented" value={view} onChange={setView} options={[{ value: "split", label: "나란히" }, { value: "unified", label: "한 열" }]} />
               </Line>
+            </Group>
+
+            <Group title="움직임">
+              <Line>
+                <Popover content={<div className="vstack" style={{ width: 220 }}><Text type="label">팝오버</Text><Text color="secondary">닻 쪽 모서리에서 들고, 닫히면 짧게 물러납니다.</Text></div>}>
+                  <Button data-gallery="popover">팝오버</Button>
+                </Popover>
+                <HoverCard content={<Text color="secondary">가리키면 뜨는 카드입니다.</Text>}>
+                  <span className="muted" data-gallery="hover-card" tabIndex={0}>가리키면 뜨는 카드</span>
+                </HoverCard>
+                <Button data-gallery="drawer" onClick={() => setDrawer(true)}>옆 서랍</Button>
+                <button type="button" className="ui-pill" data-gallery="pill">누르는 pill</button>
+                <span className="ui-breathe muted" data-gallery="breathe">생각하는 중…</span>
+              </Line>
+              <Line>
+                <SegmentedControl label="기간" value={segment} onChange={setSegment}>
+                  <SegmentedControlItem value="day" label="일" />
+                  <SegmentedControlItem value="week" label="주" />
+                  <SegmentedControlItem value="month" label="이번 달" />
+                  <SegmentedControlItem value="off" label="꺼진 갈래" isDisabled />
+                </SegmentedControl>
+                <div style={{ width: 240 }}>
+                  <SegmentedControl label="채운 기간" layout="fill" size="sm" value={segment} onChange={setSegment}>
+                    <SegmentedControlItem value="day" label="일" />
+                    <SegmentedControlItem value="week" label="주" />
+                    <SegmentedControlItem value="month" label="달" />
+                  </SegmentedControl>
+                </div>
+              </Line>
+              <div className="outlined-box" style={{ padding: "0 12px" }}>
+                <CollapsibleGroup type="single" hasDividers>
+                  <UICollapsible value="one" trigger="하나만 펼치는 묶음"><span className="muted">높이가 접히고 펼쳐집니다. 꺾쇠가 같은 박자로 돕니다.</span></UICollapsible>
+                  <UICollapsible value="two" trigger="둘째 묶음"><Button size="sm">접힌 동안에는 탭이 닿지 않는 버튼</Button></UICollapsible>
+                </CollapsibleGroup>
+              </div>
+              <Line>
+                <Button size="sm" data-gallery="deal" onClick={() => setDeal((value) => value + 1)}>카드 다시 들이기</Button>
+              </Line>
+              <div key={deal} data-gallery="cards" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+                {["누르는 카드", "올리면 한 단계 뜹니다", "누르면 살짝 들어갑니다", "넷째", "다섯째"].map((label, index) => (
+                  <Appear key={label} index={index}>
+                    <ClickableCard label={label} padding={3} onClick={() => {}}><Text>{label}</Text></ClickableCard>
+                  </Appear>
+                ))}
+                <Appear index={5}>
+                  <SelectableCard label="고르는 카드" padding={3} isSelected={picked} onChange={setPicked}><Text>고르는 카드</Text></SelectableCard>
+                </Appear>
+              </div>
+              <MotionParts />
             </Group>
 
             <Group title="입력">
@@ -321,6 +432,13 @@ export function KitGallery() {
     </ListDetail>
 
       <ContextMenu at={context} items={menu} onClose={() => setContext(null)} />
+      <Drawer isOpen={drawer} onOpenChange={setDrawer} label="옆 서랍" width={320}>
+        <div className="vstack">
+          <Text type="label">옆 서랍</Text>
+          <Text color="secondary">옆에서 들고, 닫히면 짧게 물러납니다.</Text>
+          <div><Button onClick={() => setDrawer(false)}>닫기</Button></div>
+        </div>
+      </Drawer>
       <Dialog
         open={dialog} onClose={() => setDialog(false)} title="편집 창"
         actions={<><Button onClick={() => setDialog(false)}>취소</Button><Button variant="primary" onClick={() => setDialog(false)}>저장</Button></>}

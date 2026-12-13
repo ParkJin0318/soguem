@@ -11,5 +11,6 @@ export * from "./palette.tsx";
 export * from "./calendar.tsx";
 export * from "./code-block.tsx";
 export * from "./hooks.ts";
+export * from "./motion.tsx";
 export * from "./chat.tsx";
 export * from "./shell.tsx";

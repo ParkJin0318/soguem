@@ -102,7 +102,7 @@ const GROUPS: readonly GroupSpec[] = [
   },
   {
     title: "움직임", kind: "shape",
-    note: "옮겨 가는 것은 감속 곡선(`ease-move`), 누름은 `ease-press`. 올림·누름 120ms, 메뉴·팝오버 200ms, 패널 240ms. 300ms 를 넘는 것은 첫 실행과 흘러드는 답의 페이드(600ms)뿐이다. 끝없이 도는 것은 `--loop-play-state` 로 멈춘다(안 보는 화면)",
+    note: "옮겨 가는 것은 감속 곡선(`ease-move`), 들어와 자리 잡는 것은 `ease-settle`, 접기·옆 패널은 `ease-fold`, 물러나는 것은 `ease-exit`, 누름은 `ease-press`. 남 100ms, 올림 120ms, 떠 있는 층 듦 140ms, 누름 풀림 160ms, 창·고른 표시 200ms, 접기 220ms, 패널 240ms, 옆 패널 300ms. 등장은 차례 40ms, 카드 뜸·내용 바뀜 180ms, 끝남 체크 220ms, 올라옴 240ms. 300ms 를 넘는 것은 첫 실행, 진행 값(500ms), 흘러드는 답의 페이드(600ms), 새 것 비춤(1.5s)뿐이다. 끝없이 도는 것은 `--loop-play-state` 로 멈춘다(안 보는 화면)",
     match: prefixed("--ease-", "--animate-", "--duration-"),
   },
   {
@@ -441,7 +441,7 @@ function motionCSS(): string[] {
   const reduced = /@media \(prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(baseCSS)?.[1] ?? "";
   if (keyframes.length === 0 || reduced === "") throw new Error("base.css 에서 키프레임이나 줄인 모션의 시간을 찾지 못했습니다");
   return [
-    "/* MARK: 움직임 — `--animate-*` 의 키프레임. 아무것도 0 에서 커지지 않는다(96% 에서 자라며 나타난다). 줄인 모션이면 시간이 0 이다 */",
+    "/* MARK: 움직임 — `--animate-*` 의 키프레임. 아무것도 0 에서 커지지 않는다(96~97% 에서 자라며 나타난다). 줄인 모션이면 시간이 0 이다 */",
     ...keyframes,
     "@media (prefers-reduced-motion: reduce) {",
     "  :root {",

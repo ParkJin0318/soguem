@@ -7,6 +7,7 @@ import {
 } from "../../shared/session/agent-protocol.ts";
 import { jarr, jget, jint, jnum, jobj, jstr, type JSONObject, type JSONValue } from "../../shared/session/json-value.ts";
 import { lastPathComponent } from "../../shared/strings.ts";
+import { unwrappedMcpCall } from "./tool-result.ts";
 import { t } from "../../shared/i18n.ts";
 
 const AGY_MODE_IDS: Record<string, string> = { "accept-edits": SESSION_MODE.acceptEdits };
@@ -164,11 +165,14 @@ export function agyInputFacts(rawInput: JSONValue | undefined): ToolInputFacts |
 export function decodeToolCall(json: JSONValue | undefined): ToolCallUpdate | undefined {
   const toolCallId = jstr(jget(json, "toolCallId"));
   if (toolCallId === undefined) return undefined;
-  const name = jstr(jget(json, "name"));
+  const givenName = jstr(jget(json, "name"));
+  const givenInput = jget(json, "rawInput");
+  const wrapped = unwrappedMcpCall(givenName, givenInput);
+  const name = wrapped === undefined ? givenName : wrapped.name;
   const title = jstr(jget(json, "title"));
-  const kind = jstr(jget(json, "kind"));
+  const kind = wrapped?.name === undefined ? jstr(jget(json, "kind")) : "other";
   const status = jstr(jget(json, "status"));
-  const rawInput = jget(json, "rawInput");
+  const rawInput = wrapped?.name === undefined ? givenInput : wrapped.input ?? {};
   const rawOutput = jget(json, "rawOutput");
   const content = jarr(jget(json, "content"));
   const texts: string[] = [];

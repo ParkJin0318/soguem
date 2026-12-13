@@ -5,13 +5,14 @@ import { InfoTip } from "../../core/designsystem/ui/index.ts";
 import { Section } from "../../core/designsystem/ui/index.ts";
 import { Text } from "../../core/designsystem/ui/index.ts";
 import { cn } from "../../core/designsystem/cn.ts";
-import { FieldScope } from "../../core/designsystem/index.ts";
+import { FieldScope, useRise } from "../../core/designsystem/index.ts";
 import { t } from "../../../shared/i18n.ts";
 
 export function SettingsGroup(props: { title: string; description?: ReactNode; summary?: ReactNode; trailing?: ReactNode; children?: ReactNode }) {
   const entry = useEntryAnimation("fadeIn");
+  const rise = useRise();
   return (
-    <Section variant="transparent" padding={0} className={cn("settings-group", entry)} aria-label={props.title}>
+    <Section variant="transparent" padding={0} className={cn("settings-group", rise.className ?? entry)} style={rise.style} aria-label={props.title}>
       <div className="settings-group-head">
         <div className="settings-group-titles">
           <Heading level={4} accessibilityLevel={3}>{props.title}</Heading>

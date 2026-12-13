@@ -91,6 +91,15 @@ export function useAnchorName(): string {
 
 const BLOCK = { above: "block-start", below: "block-end" } as const;
 const INLINE = { start: "inline-start", end: "inline-end" } as const;
+const ORIGIN_SIDE = { above: "bottom", below: "top", start: "right", end: "left" } as const;
+const SHIFT = { above: ["0px", "2px"], below: ["0px", "-2px"], start: ["2px", "0px"], end: ["-2px", "0px"] } as const;
+
+function entryStyle(placement: Placement, alignment: Alignment): CSSProperties {
+  const vertical = placement === "above" || placement === "below";
+  const along = alignment === "center" ? "center" : vertical ? (alignment === "start" ? "left" : "right") : (alignment === "start" ? "top" : "bottom");
+  const [x, y] = SHIFT[placement];
+  return { transformOrigin: vertical ? `${along} ${ORIGIN_SIDE[placement]}` : `${ORIGIN_SIDE[placement]} ${along}`, "--layer-shift-x": x, "--layer-shift-y": y } as CSSProperties;
+}
 
 export function floatingStyle(anchorName: string, placement: Placement = "below", alignment: Alignment = "start", offset = 4, matchWidth = false): CSSProperties {
   const vertical = placement === "above" || placement === "below";
@@ -110,6 +119,7 @@ export function floatingStyle(anchorName: string, placement: Placement = "below"
     inset: "auto",
     margin: 0,
     ...margin,
+    ...entryStyle(placement, alignment),
     positionAnchor: anchorName,
     positionArea: area,
     positionTryFallbacks: vertical ? "flip-block, flip-inline, flip-block flip-inline" : "flip-inline, flip-block, flip-inline flip-block",
@@ -120,17 +130,18 @@ export function floatingStyle(anchorName: string, placement: Placement = "below"
 }
 
 export function pointStyle(x: number, y: number): CSSProperties {
-  return { position: "fixed", inset: "auto", margin: 0, left: x, top: y, maxHeight: "calc(100dvh - 16px)", overflow: "auto" };
+  return { position: "fixed", inset: "auto", margin: 0, left: x, top: y, transformOrigin: "left top", maxHeight: "calc(100dvh - 16px)", overflow: "auto" };
 }
 
 export function useKeepInViewport(element: RefObject<HTMLElement | null>, open: boolean, at: { x: number; y: number } | null): void {
   useLayoutEffect(() => {
     const node = element.current;
     if (!open || node === null || at === null) return;
-    const box = node.getBoundingClientRect();
+    const width = node.offsetWidth;
+    const height = node.offsetHeight;
     const margin = 8;
-    if (box.right > innerWidth - margin) node.style.left = `${Math.max(margin, innerWidth - margin - box.width)}px`;
-    if (box.bottom > innerHeight - margin) node.style.top = `${Math.max(margin, at.y - box.height)}px`;
+    if (at.x + width > innerWidth - margin) node.style.left = `${Math.max(margin, innerWidth - margin - width)}px`;
+    if (at.y + height > innerHeight - margin) node.style.top = `${Math.max(margin, at.y - height)}px`;
   }, [element, open, at]);
 }
 

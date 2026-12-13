@@ -10,7 +10,7 @@ import { Toolbar } from "../../core/designsystem/ui/index.ts";
 import { cn } from "../../core/designsystem/cn.ts";
 import type { AppStateValue, ModuleID, SettingsFormStateValue } from "../../../shared/protocol/app.ts";
 import { featureTree, type FeatureNode } from "../../../shared/sidebar.ts";
-import { Button, InlineError, PageHeader, Spinner } from "../../core/designsystem/index.ts";
+import { Button, InlineError, PageHeader, RiseScope, Spinner } from "../../core/designsystem/index.ts";
 import { useCore, useIntent, useTopic } from "../../core/data/hooks.ts";
 import { useNavFocus } from "../../core/ui/nav.ts";
 import { adoptSaved, deepEqual, edit, isDirty, type Draft } from "../../core/ui/draft.ts";
@@ -176,7 +176,7 @@ export function SettingsView(_props: { active: boolean }) {
           <div ref={detail} className="scroll settings-scroll">
             <div className="settings-column">
               {app?.error && <InlineError message={app.error} />}
-              {shown !== undefined && <PageEntry key={shown}>{renderPage(shown)}</PageEntry>}
+              {shown !== undefined && <RiseScope on={shown}><PageEntry key={shown}>{renderPage(shown)}</PageEntry></RiseScope>}
             </div>
           </div>
         </DetailColumn>

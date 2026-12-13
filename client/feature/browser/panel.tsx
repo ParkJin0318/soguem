@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, Crosshair, ExternalLink, Globe, Play, Plus, RotateCw, ShieldCheck, Smartphone, Square, X } from "lucide-react";
 import { Banner, EmptyState, StatusDot, Toolbar } from "../../core/designsystem/ui/index.ts";
-import { Button, IconButton, Menu, TextField, type MenuItem } from "../../core/designsystem/index.ts";
+import { Button, cn, IconButton, Menu, TextField, useFresh, type MenuItem } from "../../core/designsystem/index.ts";
 import { useCore, useCoreEvent, useTopic } from "../../core/data/hooks.ts";
 import { closeSessionPanel, perSession, type SessionPanelSpec } from "../../core/session/panels.tsx";
 import { composerState } from "../../core/session/composer-state.ts";
@@ -61,6 +61,7 @@ function BrowserPanel(props: { sessionID: string; active: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const activeTab = session.tabs.find((tab) => tab.active) ?? session.tabs.at(-1);
+  const freshTabs = useFresh(session.tabs.map((tab) => tab.id), session === EMPTY_BROWSER_SESSION ? "" : sessionID);
   const [address, setAddress] = useState(activeTab?.url ?? "");
   const [editing, setEditing] = useState(false);
   const fail = (failure: unknown) => setError(errorMessage(failure));
@@ -193,7 +194,7 @@ function BrowserPanel(props: { sessionID: string; active: boolean }) {
       </span>
       <div className="bw-tab-list" role="tablist" aria-label={t("Tabs")}>
       {session.tabs.map((tab) => (
-        <div key={tab.id} className="bw-tab" data-active={tab === activeTab ? "" : undefined}>
+        <div key={tab.id} className={cn("bw-tab", freshTabs.has(tab.id) && "ui-flash")} data-active={tab === activeTab ? "" : undefined}>
           <button
             type="button" role="tab" aria-selected={tab === activeTab} className="bw-tab-button" title={tab.url}
             onClick={() => { if (tab !== activeTab) void intent("browser.tab.select", { id: sessionID, tab: tab.id }).catch(fail); }}

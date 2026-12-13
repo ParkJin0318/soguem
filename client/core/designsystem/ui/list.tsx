@@ -5,6 +5,7 @@ import {
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "../cn.ts";
 import type { AnimatedLayout } from "./hooks.ts";
+import { riseStyle, useRise, useRiseTogether } from "./motion.tsx";
 import { t } from "../../../../shared/i18n.ts";
 
 export type ItemDensity = "compact" | "balanced" | "spacious";
@@ -53,8 +54,9 @@ export type ItemProps = ItemOwnProps & Omit<HTMLAttributes<HTMLElement>, keyof I
 export function Item(props: ItemProps) {
   const {
     as: Tag = "div", label, description, startContent, endContent, density = "balanced", align = "center", layout = "stacked",
-    labelLines, descriptionLines, isDisabled = false, isHighlighted = false, isSelected = false, onClick, role, className, ref, ...rest
+    labelLines, descriptionLines, isDisabled = false, isHighlighted = false, isSelected = false, onClick, role, className, style, ref, ...rest
   } = props;
+  const rise = useRise();
   const hasRole = role !== undefined;
   const interactive = onClick !== undefined;
   const ownButton = interactive && !hasRole;
@@ -103,8 +105,9 @@ export function Item(props: ItemProps) {
       data-highlighted={isHighlighted || undefined}
       data-selected={isSelected || undefined}
       onClick={interactive ? onRootClick : undefined}
+      style={rise.style === undefined ? style : { ...rise.style, ...style }}
       className={cn(
-        "relative flex min-w-0 gap-2 rounded-xl text-start",
+        "relative flex min-w-0 gap-2 rounded-xl text-start", rise.className,
         ITEM_ALIGN[align], ITEM_DENSITY[density],
         interactive && !isDisabled && "hover:bg-hover",
         isHighlighted && !isDisabled && "bg-hover",
@@ -227,6 +230,8 @@ export function TreeList(props: Omit<HTMLAttributes<HTMLDivElement>, "children">
   const [activeID, setActiveID] = useState<string | undefined>(undefined);
   const typed = useRef({ text: "", at: 0 });
   const baseID = useId();
+  const rising = useRiseTogether();
+  let order = 0;
 
   const byID = useMemo(() => {
     const map = new Map<string, TreeListItemData>();
@@ -329,6 +334,7 @@ export function TreeList(props: Omit<HTMLAttributes<HTMLDivElement>, "children">
     const labelID = `${baseID}-${path}${index}`;
     const parent = branches(item);
     const open = isOpen(item);
+    const at = order++;
     const onRow = (event: MouseEvent<HTMLElement>) => {
       if (pressedControl(event)) return;
       if (item.onClick !== undefined) item.onClick(event);
@@ -345,11 +351,11 @@ export function TreeList(props: Omit<HTMLAttributes<HTMLDivElement>, "children">
         <div
           data-tree-row="" onClick={onRow}
           className={cn(
-            "flex min-w-0 items-center gap-1.5 rounded-xl pe-2", TREE_ROW[density],
+            "flex min-w-0 items-center gap-1.5 rounded-xl pe-2", TREE_ROW[density], rising && "ui-rise",
             (item.onClick !== undefined || parent) && "hover:bg-hover",
             item.isSelected === true && "bg-raised", item.isSelected === true && (item.onClick !== undefined || parent) && "hover:bg-raised-hover",
           )}
-          style={{ paddingInlineStart: `calc(var(--spacing-1) + ${level} * var(--spacing-4))` }}
+          style={{ paddingInlineStart: `calc(var(--spacing-1) + ${level} * var(--spacing-4))`, ...(rising ? riseStyle(at) : undefined) }}
         >
           {expandable && (
             <span
@@ -500,7 +506,7 @@ export function Collapsible(props: {
     <Chevron
       size={12} aria-hidden="true"
       className={cn(
-        "flex-none text-ink-tertiary transition-transform duration-(--duration-hover) ease-move motion-reduce:transition-none",
+        "flex-none text-ink-tertiary transition-transform duration-(--duration-fold) ease-fold motion-reduce:transition-none",
         open && (position === "start" ? "rotate-90" : "rotate-180"),
       )}
     />
@@ -516,8 +522,12 @@ export function Collapsible(props: {
         <span className="min-w-0 flex-1">{trigger}</span>
         {position === "end" && chevron}
       </button>
-      <div id={contentID} hidden={!open} className={cn("min-w-0 text-body text-ink", density !== undefined ? CONTENT_DENSITY[density] : "pt-1")}>
-        <CollapsibleGroupContext value={null}>{children}</CollapsibleGroupContext>
+      <div id={contentID} inert={!open} data-open={open || undefined} className="ui-fold min-w-0">
+        <div>
+          <div className={cn("min-w-0 text-body text-ink", density !== undefined ? CONTENT_DENSITY[density] : "pt-1")}>
+            <CollapsibleGroupContext value={null}>{children}</CollapsibleGroupContext>
+          </div>
+        </div>
       </div>
     </div>
   );

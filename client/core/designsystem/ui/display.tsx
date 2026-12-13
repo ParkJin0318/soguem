@@ -13,6 +13,7 @@ import { IconButton } from "./button.tsx";
 import { t } from "../../../../shared/i18n.ts";
 import type { TextWeight } from "./text.tsx";
 import { SPACE, type SpacingStep } from "./layout.tsx";
+import { useRise } from "./motion.tsx";
 
 type TextLook = "body" | "label" | "supporting" | "large" | "code" | "display-1" | "display-2" | "display-3" | "inherit";
 const DISPLAY = "text-title font-semibold tracking-[-0.01em]";
@@ -219,9 +220,17 @@ const CARD_WASH: Partial<Record<CardVariant, string>> = {
   teal: "[background-image:linear-gradient(var(--tint-teal),var(--tint-teal))]", yellow: "[background-image:linear-gradient(var(--tint-yellow),var(--tint-yellow))]",
 };
 
+function cardLift(elevation: SurfaceElevation): string {
+  return cn("ui-lift", elevation !== "none" && elevation !== "low" && "[--ui-lift-shadow:var(--shadow-modal)]");
+}
+
 function cardFace(variant: CardVariant, elevation: SurfaceElevation): string {
   if (elevation === "none" || elevation === "low") return cn("ui-card rounded-xl", CARD_FACE[variant]);
   return cn("ui-card popover-surface", elevation === "high" && "shadow-modal", CARD_WASH[variant]);
+}
+
+function riseOver(rise: CSSProperties | undefined, style: CSSProperties | undefined): CSSProperties | undefined {
+  return rise === undefined ? style : { ...rise, ...style };
 }
 
 type CardBase = {
@@ -234,8 +243,9 @@ type CardBase = {
 export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & CardBase;
 
 export function Card(props: CardProps) {
-  const { variant = "default", padding = 4, elevation = "none", className, children, ...rest } = props;
-  return <div {...rest} className={cn(cardFace(variant, elevation), SPACE.p[padding], className)}>{children}</div>;
+  const { variant = "default", padding = 4, elevation = "none", className, style, children, ...rest } = props;
+  const rise = useRise();
+  return <div {...rest} className={cn(cardFace(variant, elevation), SPACE.p[padding], rise.className, className)} style={riseOver(rise.style, style)}>{children}</div>;
 }
 
 export type ClickableCardProps = Omit<HTMLAttributes<HTMLDivElement>, "children" | "onClick"> & CardBase & {
@@ -245,18 +255,20 @@ export type ClickableCardProps = Omit<HTMLAttributes<HTMLDivElement>, "children"
 };
 
 export function ClickableCard(props: ClickableCardProps) {
-  const { label, onClick, isDisabled = false, variant = "default", padding = 4, elevation = "none", className, children, ...rest } = props;
+  const { label, onClick, isDisabled = false, variant = "default", padding = 4, elevation = "none", className, style, children, ...rest } = props;
+  const rise = useRise();
   return (
     <div
       {...rest}
+      style={riseOver(rise.style, style)}
       onClick={(event) => {
         if (isDisabled || fromControl(event) || selecting(event.currentTarget)) return;
         onClick?.(event);
       }}
       className={cn(
-        "relative", cardFace(variant, elevation), SPACE.p[padding], !isDisabled && WASH, isDisabled && "opacity-50",
+        "relative", cardFace(variant, elevation), SPACE.p[padding], !isDisabled && WASH, !isDisabled && cardLift(elevation), isDisabled && "opacity-50",
         "has-[[data-card-target]:focus-visible]:outline-2 has-[[data-card-target]:focus-visible]:outline-offset-2 has-[[data-card-target]:focus-visible]:outline-focus",
-        className,
+        rise.className, className,
       )}
     >
       <button
@@ -276,12 +288,14 @@ export type SelectableCardProps = Omit<HTMLAttributes<HTMLDivElement>, "children
 };
 
 export function SelectableCard(props: SelectableCardProps) {
-  const { label, isSelected, onChange, isDisabled = false, variant = "default", padding = 4, elevation = "none", className, children, ...rest } = props;
+  const { label, isSelected, onChange, isDisabled = false, variant = "default", padding = 4, elevation = "none", className, style, children, ...rest } = props;
   const input = useRef<HTMLInputElement>(null);
+  const rise = useRise();
   const toggle = () => { if (!isDisabled) onChange(!isSelected); };
   return (
     <div
       {...rest}
+      style={riseOver(rise.style, style)}
       data-selected={isSelected || undefined}
       onClick={(event) => {
         if (fromControl(event) || selecting(event.currentTarget)) return;
@@ -290,9 +304,9 @@ export function SelectableCard(props: SelectableCardProps) {
       }}
       className={cn(
         "relative", cardFace(variant, elevation), SPACE.p[padding], isSelected && "inset-ring-[1.5px] inset-ring-accent",
-        !isDisabled && WASH, isDisabled && "opacity-50",
+        !isDisabled && WASH, !isDisabled && cardLift(elevation), isDisabled && "opacity-50",
         "has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-focus",
-        className,
+        rise.className, className,
       )}
     >
       <input
@@ -415,7 +429,7 @@ export function ProgressBar(props: ProgressBarProps) {
       className={cn("ui-progress h-[var(--progress-height,4px)]", extra?.className)}
       style={extra?.style}
     >
-      <span style={{ width: `${ratio * 100}%` }} />
+      <span style={{ "--ui-progress": ratio } as CSSProperties} />
     </div>
   );
   if (isLabelHidden) return bar(false, { ...rest, className, style });

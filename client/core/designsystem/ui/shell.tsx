@@ -254,7 +254,7 @@ export function SideNavItem(props: SideNavItemProps) {
   const { ref, label, icon, isSelected = false, endContent, className, type = "button", ...rest } = props;
   const collapsed = useContext(SideNavCollapsedContext);
   const hasIcon = icon !== undefined && icon !== null && icon !== false;
-  const press = "[transition:background-color_var(--duration-hover)_ease,scale_50ms_var(--ease-press)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-50";
+  const press = "[transition:background-color_var(--duration-hover)_ease,scale_var(--duration-press)_var(--ease-settle)] active:scale-[0.98] active:[transition-duration:var(--duration-hover),50ms] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-50";
   const tone = isSelected ? "bg-raised text-ink" : "text-ink enabled:hover:bg-hover";
 
   if (collapsed) {

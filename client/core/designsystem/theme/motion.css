@@ -1,0 +1,66 @@
+@layer components {
+  .ui-lift {
+    transition:
+      translate var(--duration-lift) var(--ease-move),
+      box-shadow var(--duration-lift) var(--ease-move),
+      scale var(--duration-press) var(--ease-settle),
+      background-color var(--duration-hover) var(--ease-settle),
+      border-color var(--duration-hover) var(--ease-settle);
+  }
+  .ui-nudge { transition: translate var(--duration-pop) var(--ease-move); }
+
+  @media (hover: hover) {
+    .ui-lift:hover {
+      --tw-shadow: var(--ui-lift-shadow, var(--shadow-float));
+      translate: 0 -2px;
+      box-shadow: var(--tw-inset-shadow, 0 0 transparent), var(--tw-inset-ring-shadow, 0 0 transparent), var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), var(--tw-shadow);
+    }
+    .ui-lift:hover .ui-nudge,
+    .ui-nudge-host:hover .ui-nudge { translate: 2px 0; }
+  }
+
+  .ui-lift:active { translate: 0 0; scale: 0.985; transition-duration: var(--duration-hover); }
+  .ui-lift:is(:disabled, [aria-disabled="true"], [data-disabled]) { --tw-shadow: 0 0 transparent; translate: none; scale: none; box-shadow: none; }
+
+  .ui-rise {
+    animation: rise-in var(--duration-rise) var(--ease-move) backwards;
+    animation-delay: calc(var(--ui-i, 0) * var(--duration-stagger));
+  }
+
+  .ui-swap { animation: swap-in var(--duration-swap) var(--ease-move) backwards; }
+  .ui-swap-again { animation-name: swap-in-again; }
+
+  .ui-empty { animation: swap-in var(--duration-swap) var(--ease-move) backwards; }
+
+  .ui-check-pop { animation: check-pop var(--duration-check) var(--ease-overshoot) backwards; }
+
+  .ui-flash { animation: flash var(--duration-flash) var(--ease-glow) backwards; }
+
+  .ui-ring { position: relative; display: inline-grid; flex: none; place-items: center; }
+  .ui-ring > svg { display: block; rotate: -90deg; }
+  .ui-ring-track { fill: none; stroke: var(--color-line); }
+  .ui-ring-value {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--duration-ring) var(--ease-move), stroke var(--duration-pop) var(--ease-settle);
+  }
+  .ui-ring[data-done] .ui-ring-value { stroke: var(--color-success); }
+  .ui-ring-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-ink-secondary);
+    font-size: var(--text-key);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail > .section { animation: rise-in var(--duration-rise) var(--ease-move) backwards; }
+
+  .list-detail > .detail-column[data-shown="true"] > :not(.detail-bar, dialog, [popover]) { animation: rise-in var(--duration-rise) var(--ease-move) backwards; }
+  .list-detail > .detail-column[data-shown="true"][data-swap] > :not(.detail-bar, dialog, [popover]) { animation: swap-in var(--duration-swap) var(--ease-move) backwards; }
+  .list-detail > .detail-column[data-shown="true"][data-swap="again"] > :not(.detail-bar, dialog, [popover]) { animation-name: swap-in-again; }
+  .list-detail > .list-column[data-shown="true"][data-back] > :not(.page-header, dialog, [popover]) { animation: swap-in var(--duration-swap) var(--ease-move) backwards; }
+}

@@ -235,16 +235,21 @@ skin 과 무관한 그림자. 입력란은 `composer`
 
 ### 움직임
 
-옮겨 가는 것은 감속 곡선(`ease-move`), 누름은 `ease-press`. 올림·누름 120ms, 메뉴·팝오버 200ms, 패널 240ms. 300ms 를 넘는 것은 첫 실행과 흘러드는 답의 페이드(600ms)뿐이다. 끝없이 도는 것은 `--loop-play-state` 로 멈춘다(안 보는 화면)
+옮겨 가는 것은 감속 곡선(`ease-move`), 들어와 자리 잡는 것은 `ease-settle`, 접기·옆 패널은 `ease-fold`, 물러나는 것은 `ease-exit`, 누름은 `ease-press`. 남 100ms, 올림 120ms, 떠 있는 층 듦 140ms, 누름 풀림 160ms, 창·고른 표시 200ms, 접기 220ms, 패널 240ms, 옆 패널 300ms. 등장은 차례 40ms, 카드 뜸·내용 바뀜 180ms, 끝남 체크 220ms, 올라옴 240ms. 300ms 를 넘는 것은 첫 실행, 진행 값(500ms), 흘러드는 답의 페이드(600ms), 새 것 비춤(1.5s)뿐이다. 끝없이 도는 것은 `--loop-play-state` 로 멈춘다(안 보는 화면)
 
 | 토큰 | 유틸리티 | 값 |
 |---|---|---|
 | `--ease-move` | `ease-move` | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--ease-press` | `ease-press` | `cubic-bezier(0.165, 0.84, 0.44, 1)` |
+| `--ease-settle` | `ease-settle` | `cubic-bezier(0.2, 0, 0, 1)` |
+| `--ease-fold` | `ease-fold` | `cubic-bezier(0.32, 0.72, 0, 1)` |
+| `--ease-exit` | `ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` |
+| `--ease-overshoot` | `ease-overshoot` | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `--ease-glow` | `ease-glow` | `cubic-bezier(0.33, 0, 0.2, 1)` |
 | `--animate-pop-in` | `animate-pop-in` | `pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--animate-pop-out` | `animate-pop-out` | `pop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards` |
 | `--animate-panel-in` | `animate-panel-in` | `panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1)` |
-| `--animate-panel-beside-in` | `animate-panel-beside-in` | `panel-beside-in 0.24s cubic-bezier(0.22, 1, 0.36, 1)` |
+| `--animate-panel-beside-in` | `animate-panel-beside-in` | `panel-beside-in 0.3s cubic-bezier(0.32, 0.72, 0, 1)` |
 | `--animate-sheet-in` | `animate-sheet-in` | `sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--animate-msg-in` | `animate-msg-in` | `msg-in 0.18s cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--animate-fade-in` | `animate-fade-in` | `fade-in 0.2s ease-out both` |
@@ -252,10 +257,23 @@ skin 과 무관한 그림자. 입력란은 `composer`
 | `--animate-status-pulse` | `animate-status-pulse` | `status-pulse 1.6s steps(2, jump-none) infinite var(--loop-play-state, running)` |
 | `--animate-spin` | `animate-spin` | `spin 0.8s linear infinite var(--loop-play-state, running)` |
 | `--animate-shimmer` | `animate-shimmer` | `shimmer 1.6s ease-in-out infinite var(--loop-play-state, running)` |
+| `--animate-breathe` | `animate-breathe` | `breathe 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite var(--loop-play-state, running)` |
+| `--duration-exit` | — | `100ms` |
 | `--duration-hover` | — | `120ms` |
+| `--duration-enter` | — | `140ms` |
+| `--duration-press` | — | `160ms` |
 | `--duration-pop` | — | `200ms` |
+| `--duration-fold` | — | `220ms` |
 | `--duration-panel` | — | `240ms` |
+| `--duration-slide` | — | `300ms` |
 | `--duration-long` | — | `600ms` |
+| `--duration-stagger` | — | `40ms` |
+| `--duration-lift` | — | `180ms` |
+| `--duration-swap` | — | `180ms` |
+| `--duration-check` | — | `220ms` |
+| `--duration-rise` | — | `240ms` |
+| `--duration-ring` | — | `500ms` |
+| `--duration-flash` | — | `1500ms` |
 
 ### 간격
 

@@ -105,6 +105,7 @@ export interface SessionRowViewProps {
   nested?: boolean;
   selected: boolean;
   pending?: boolean;
+  fresh?: boolean;
   menu: MenuItem[];
   onSelect: () => void;
   renaming?: { onCommit: (title: string) => void; onCancel: () => void };
@@ -118,7 +119,7 @@ export function SessionRowView(props: SessionRowViewProps) {
     <>
       <Item
         as="div" role="option" tabIndex={-1} density="compact"
-        className={cn("ss-session-row rounded-xl", props.dim && "ss-row-dim", props.nested === true && "ss-row-nested")} isSelected={props.selected}
+        className={cn("ss-session-row rounded-xl", props.dim && "ss-row-dim", props.nested === true && "ss-row-nested", props.fresh === true && "ui-flash")} isSelected={props.selected}
         title={hasMeta ? `${props.title} · ${meta}` : props.title}
         {...(props.renaming === undefined ? { onClick: props.onSelect } : {})} onContextMenu={menu.onContextMenu}
         label={props.renaming !== undefined

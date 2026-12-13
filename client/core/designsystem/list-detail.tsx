@@ -1,9 +1,9 @@
 import {
-  Children, createContext, useContext, useEffect, useRef, type FocusEvent, type HTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject,
+  Children, createContext, useContext, useEffect, useRef, useState, type FocusEvent, type HTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject,
 } from "react";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "./cn.ts";
-import { Button } from "./kit.tsx";
+import { Button, RiseScope } from "./kit.tsx";
 import { t } from "../../../shared/i18n.ts";
 
 interface Stack {
@@ -61,10 +61,23 @@ export function ListDetail(props: {
   );
 }
 
+function useTurns(open: boolean, on: unknown): number {
+  const [held, setHeld] = useState({ open, on, turn: 0 });
+  if (held.open !== open || !Object.is(held.on, on)) setHeld({ open, on, turn: held.open && open ? held.turn + 1 : 0 });
+  return held.turn;
+}
+
+function useReturned(shown: boolean): boolean {
+  const [held, setHeld] = useState({ shown, back: false });
+  if (held.shown !== shown) setHeld({ shown, back: shown });
+  return held.back;
+}
+
 export function ListColumn(props: HTMLAttributes<HTMLDivElement> & { label?: string }) {
   const { label, className, children, onFocus, ...rest } = props;
   const stack = useContext(StackContext);
-  if (stack === null) return <div {...rest} onFocus={onFocus} className={cn("list-column", className)}>{children}</div>;
+  const back = useReturned(stack === null || !stack.open);
+  if (stack === null) return <div {...rest} onFocus={onFocus} className={cn("list-column", className)}><RiseScope>{children}</RiseScope></div>;
   const remember = (event: FocusEvent<HTMLDivElement>) => {
     stack.left.current = event.target;
     onFocus?.(event);
@@ -72,23 +85,30 @@ export function ListColumn(props: HTMLAttributes<HTMLDivElement> & { label?: str
   return (
     <div
       {...rest} role="region" aria-label={label ?? t("List")} className={cn("list-column", className)}
-      data-shown={!stack.open} inert={stack.open} onFocus={remember}
+      data-shown={!stack.open} data-back={back ? "" : undefined} inert={stack.open} onFocus={remember}
     >
-      {children}
+      <RiseScope>{children}</RiseScope>
     </div>
   );
 }
 
 export function DetailColumn(props: HTMLAttributes<HTMLDivElement> & {
   bar?: ReactNode;
+  swap?: unknown;
 }) {
-  const { bar, className, children, ...rest } = props;
+  const { bar, swap, className, children, ...rest } = props;
   const stack = useContext(StackContext);
-  if (stack === null) return <div {...rest} className={cn("detail-column", className)}>{children}</div>;
+  const open = stack?.open ?? true;
+  const turn = useTurns(open, swap);
+  const scope = <RiseScope on={`${open}:${turn}`}>{children}</RiseScope>;
+  if (stack === null) return <div {...rest} className={cn("detail-column", className)}>{scope}</div>;
   return (
-    <div {...rest} ref={stack.detail} tabIndex={-1} className={cn("detail-column", className)} data-shown={stack.open} inert={!stack.open}>
+    <div
+      {...rest} ref={stack.detail} tabIndex={-1} className={cn("detail-column", className)} data-shown={stack.open}
+      data-swap={turn === 0 ? undefined : turn % 2 === 1 ? "once" : "again"} inert={!stack.open}
+    >
       {bar === undefined ? <DetailBar /> : bar}
-      {children}
+      {scope}
     </div>
   );
 }

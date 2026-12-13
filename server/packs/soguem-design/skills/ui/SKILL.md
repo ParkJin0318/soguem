@@ -50,9 +50,9 @@ soguem 의 화면은 디자인 시스템 하나를 같이 쓴다. 정본은 sogu
 3. 이름이 역할 — 색·크기는 값이 아니라 토큰 이름으로 칠한다. skin 이 같은 이름을 다시 적어 모양을 바꾼다. 날 hex·`rgb()`·Tailwind 기본 팔레트(`text-gray-500`·`bg-white`)는 skin 이 바꾸지 못한다
 4. 잉크 위계 — 위계는 잉크 세 단계(`ink`·`ink-secondary`·`ink-tertiary`)와 글자 단계로 만든다. 회색 hex 나 투명도로 넷째 단계를 만들지 않는다
 5. 강조는 드물다 — 강조색(`accent`)은 링크·포커스·켠 것·고른 것에만. 주 동작은 강조색이 아니라 잉크 pill 이고 한 묶음에 하나다
-6. 평평한 페이지 — 페이지의 카드는 옅은 면(`card`) 하나거나 1px 선 하나다. 그림자는 떠 있는 것(메뉴·팝오버·창·입력란)에만. 흐림(`backdrop-blur`)은 없다. 카드 안에 카드를 두지 않는다
+6. 평평한 페이지 — 페이지의 카드는 옅은 면(`card`) 하나거나 1px 선 하나다. 그림자는 떠 있는 것(메뉴·팝오버·창·입력란)에만, 누르는 카드만 올린 동안 한 단계 뜬다. 흐림(`backdrop-blur`)은 없다. 카드 안에 카드를 두지 않는다
 7. 선보다 간격 — 묶음은 간격과 묶음 이름으로 가른다. 선은 간격으로 못 가를 때만, 제목 밑에는 긋지 않는다
-8. 움직임은 변화를 설명할 때만 — 처음 그린 화면은 움직이지 않고 나중에 들어온 것만 짧게 선다. 토큰 시간(올림 120·메뉴 200·패널 240·시트 260ms)이고 300ms 를 넘는 것은 첫 실행(`rise` 320ms)과 흘러드는 답의 페이드(600ms)뿐, 0 에서 커지지 않는다(96% 에서), 레이아웃은 미끄러지지 않는다, 줄인 모션을 따른다
+8. 움직임은 변화를 설명할 때만 — 보이게 될 때(구역을 바꿀 때, 목록·상세가 처음 설 때), 고른 것이 바뀔 때, 새로 들어온 것에만 걸고, 다시 그릴 때(폴링·구독)는 되풀이하지 않는다. 구역 본문과 상세는 8px 올라오며 서고(240ms), 목록 행·카드는 처음 설 때만 40ms 씩 차례로 올라오고(늦춤은 앞 12개까지, 가상 목록과 흐르는 대화에는 걸지 않는다), 상세·탭 내용은 4px 올라오며 바뀌고(180ms), 누르는 카드는 2px 뜨며 화살표가 2px 밀리고(그림자는 올린 동안만), 끝난 표시는 한 번 튀고(220ms), 새로 온 것은 강조색이 한 번 스친다(1.5s). 움직이는 것은 `transform`·`opacity`·색뿐이다. 토큰 시간(올림 120·떠 있는 층 듦 140, 남 100·뜸·바뀜 180·창 200·접기 220·패널·올라옴 240·시트 260·옆 패널 300ms)이고 300ms 를 넘는 것은 첫 실행(`rise` 320ms), 진행 값(500ms), 흘러드는 답의 페이드(600ms), 새 것 비춤(1.5s)뿐, 0 에서 커지지 않는다(97% 에서, 끝남 체크만 40% 에서 튄다), 레이아웃은 미끄러지지 않는다 — 높이가 움직이는 것은 접기(`Collapsible`) 하나다, 줄인 모션을 따른다
 9. 모든 상태를 그린다 — 기본·올림·포커스·누름·꺼짐, 빈·로딩·오류, 긴 글·이상한 글, 좁은 폭, 두 skin
 10. 같은 말, 다른 장치 — 토큰과 부품의 이름은 플랫폼이 같고, 포인터·글자 크기·안전 영역·창 틀 같은 장치는 다르다. 한 플랫폼의 장치를 다른 쪽에 입히지 않는다(`references/platforms.md`)
 
@@ -81,7 +81,7 @@ soguem 의 화면은 디자인 시스템 하나를 같이 쓴다. 정본은 sogu
 | 간격 | 4px 눈금(2·4·6·8·12·16·20·24·32·40·48) |
 | 컨트롤 높이 | 24·28·32·36(버튼 기본 32). 손가락은 32·36·40·44(soguem PWA), 누르는 자리 44 |
 | 아이콘 | lucide, 행·메뉴 16px · 12~13px 글 옆 14px · 꺾쇠 12px, 선 1.9(폰 1.75) |
-| 움직임 | 올림·누름 120ms · 메뉴 200ms · 패널 240ms · 감속 곡선 `cubic-bezier(0.22, 1, 0.36, 1)` |
+| 움직임 | 올림 120ms · 누름 풀림 160ms · 떠 있는 층 듦 140, 남 100ms · 창 200ms · 접기 220ms · 패널 240ms · 옆 패널 300ms. 등장은 차례 `duration-stagger` 40ms · 카드 뜸 `duration-lift` 180ms · 내용 바뀜 `duration-swap` 180ms · 끝남 체크 `duration-check` 220ms · 올라옴 `duration-rise` 240ms · 진행 값 `duration-ring` 500ms · 새 것 비춤 `duration-flash` 1.5s. 곡선은 자리 잡기 `ease-settle`(0.2, 0, 0, 1) · 접기·옆 패널 `ease-fold`(0.32, 0.72, 0, 1) · 물러남 `ease-exit`(0.4, 0, 1, 1) · 옮김 `ease-move`(0.22, 1, 0.36, 1) · 튐 `ease-overshoot`(0.34, 1.56, 0.64, 1) · 비춤 `ease-glow`(0.33, 0, 0.2, 1) |
 
 ## 부품 고르기 — 있는 것부터
 
@@ -96,7 +96,7 @@ soguem 레포에서는 부품을 쓴다. 다른 레포에서는 같은 클래스
 | 한 줄·여러 줄 입력, 찾기 칸 | kit `TextField`·`TextArea`·`SearchField` | `.ui-input` > `.ui-input-control` |
 | 여럿 가운데 하나 | kit `Select`(네이티브 `<select>` 금지) | 단추 + `role="listbox"` 판 |
 | 켜고 끄기 / 체크·라디오 | kit `Toggle` / ui `CheckboxInput`·`RadioList` | `.ui-switch[aria-checked]` / `.ui-check` |
-| 갈래 단추 / 밑줄 탭 | ui `SegmentedControl` / kit `Tabs` | `aria-pressed` 줄(고른 것 `raised`) / `role="tablist"` |
+| 갈래 단추 / 밑줄 탭 | ui `SegmentedControl` / kit `Tabs` | `aria-pressed` 줄(고른 것 `raised`) / `role="tablist"`. 고른 표시(`.ui-indicator`)가 미끄러져 옮겨 간다 |
 | 메뉴(단추·우클릭·⋯) | kit `Menu`·`ContextMenu`, ui `MoreMenu` | `.menu-surface` + `.ui-menu-row` |
 | 창 / 확인 | kit `Dialog` / `ConfirmDialog`(되돌릴 수 없으면 `danger` — 위험 채움에 [취소]가 포커스) | `.ui-modal` + `.ui-scrim` |
 | 툴팁 | `title` 속성(앱 뿌리의 `TooltipHost` 가 띄운다) | `.ui-tooltip`(뒤집은 면) |
@@ -104,7 +104,10 @@ soguem 레포에서는 부품을 쓴다. 다른 레포에서는 같은 클래스
 | 목록 행 / 묶음 머리 | kit `ListRow` · ui `Item` / kit `ListGroupHeader` | 반경 12, compact 30px 안팎, 올림 `hover` 고름 `raised` |
 | 탭의 머리 / 목록-상세 | kit `PageHeader` / `ListDetail`·`ListColumn`(880px)·`DetailColumn` | — |
 | 설정 행 | `FormRow`·`ToggleRow`(`form.tsx`) | 라벨 왼쪽 칸, 컨트롤 오른쪽 |
-| 상태 점·도는 표시·진행·뼈대 | kit `StatusDot`·`Spinner`·`ProgressBar`, ui `Skeleton` | `.ui-status-dot`·`.ui-spinner`·`.ui-progress`·`.ui-skeleton` |
+| 상태 점·도는 표시·진행·뼈대 | kit `StatusDot`·`Spinner`·`ProgressBar`·`ProgressRing`, ui `Skeleton` | `.ui-status-dot`·`.ui-spinner`·`.ui-progress`·`.ui-ring`·`.ui-skeleton` |
+| 하는 중인 글 / 나중에 든 카드 묶음 | `.ui-breathe` / `Appear`(`index` 로 차례를 준다) | 숨 쉬는 글(투명도 0.45 ↔ 1, 1.8s) / 카드마다 40ms 씩 늦게, 다 합쳐 300ms 안 |
+| 처음 설 때 차례로 올라오기 / 내용 바뀜 | ui `RiseScope`·`Rise`(목록·상세 열과 `Item`·카드는 이미 건다) / `Swap`·`DetailColumn` 의 `swap`·탭의 `panel` | `.ui-rise` + `--ui-i`(40ms 씩, 앞 12개) / `.ui-swap`(4px, 180ms) |
+| 누르는 카드의 뜸 / 새로 온 것 / 끝난 표시 | ui `ClickableCard` / `useFresh` + `ListRow` 의 `fresh` / `usePop`·`StatusDot` | `.ui-lift` + `.ui-nudge`(2px) / `.ui-flash`(1.5s 한 번) / `.ui-check-pop`(220ms) |
 | 대화(말풍선·입력란) | ui `ChatLayout`·`ChatMessage`·`ChatComposer` | 말풍선 18, 입력란 12 + 링 + `shadow-composer` |
 | 코드·마크다운 | ui `CodeBlock`·`Code` · `Markdown` | `.ui-code-chip`, `tok-*` |
 

@@ -5,6 +5,17 @@ export function isSessionMcpTool(name: string): boolean {
   return name.startsWith("mcp_");
 }
 
+const WRAPPED_MCP_TOOL = "call_mcp_tool";
+
+export function unwrappedMcpCall(name: string | undefined, rawInput: JSONValue | undefined): { name?: string; input?: JSONValue } | undefined {
+  if (name !== WRAPPED_MCP_TOOL) return undefined;
+  const server = jstr(jget(rawInput, "ServerName")) ?? jstr(jget(rawInput, "serverName"));
+  const tool = jstr(jget(rawInput, "ToolName")) ?? jstr(jget(rawInput, "toolName"));
+  if (server === undefined || server === "" || tool === undefined || tool === "") return {};
+  const input = jget(rawInput, "Arguments") ?? jget(rawInput, "arguments");
+  return { name: `mcp__${server}__${tool}`, ...(input !== undefined && input !== null ? { input } : {}) };
+}
+
 const STAMPS = /^(?:Created At: [^\n]*\nCompleted At: [^\n]*(?:\n|$))+/;
 const OFFLOADED = /^\[Resource offloaded to file:\/\/[^\]\n]*\]$/;
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type KeyboardEvent, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type KeyboardEvent, type RefObject } from "react";
 
 let firstPaintDone = false;
 if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { firstPaintDone = true; });
@@ -15,6 +15,94 @@ const ENTRY: Record<EntryAnimationPreset, string> = {
 export function useEntryAnimation(preset: EntryAnimationPreset = "slideDown"): string | undefined {
   const [animate] = useState(() => firstPaintDone);
   return animate ? ENTRY[preset] : undefined;
+}
+
+const EXIT_MS = 150;
+
+export function usePresence(open: boolean): boolean {
+  const [was, setWas] = useState(open);
+  const [leaving, setLeaving] = useState(false);
+  if (was !== open) {
+    setWas(open);
+    setLeaving(!open);
+  }
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = setTimeout(() => setLeaving(false), EXIT_MS);
+    return () => clearTimeout(timer);
+  }, [leaving]);
+  return open || leaving;
+}
+
+export function useHeld<T>(value: T, open: boolean): T {
+  const held = useRef(value);
+  if (open) held.current = value;
+  return held.current;
+}
+
+function offsetWithin(item: HTMLElement, container: HTMLElement): { x: number; y: number } | null {
+  let x = 0;
+  let y = 0;
+  let node: Element | null = item;
+  while (node instanceof HTMLElement && node !== container) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+    node = node.offsetParent;
+  }
+  return node === container ? { x, y } : null;
+}
+
+export function useSelectionIndicator<T extends HTMLElement>(selected: string): { containerRef: RefObject<T | null>; indicatorRef: RefObject<HTMLSpanElement | null> } {
+  const containerRef = useRef<T | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const placed = useRef("");
+  const observer = useRef<ResizeObserver | null>(null);
+  const observed = useRef<Element[]>([]);
+
+  const place = useCallback((slide: boolean) => {
+    const container = containerRef.current;
+    const indicator = indicatorRef.current;
+    if (container === null || indicator === null) return;
+    const item = container.querySelector<HTMLElement>(selected);
+    const at = item === null ? null : offsetWithin(item, container);
+    if (item === null || at === null || item.offsetWidth === 0) {
+      indicator.hidden = true;
+      placed.current = "";
+      return;
+    }
+    const next = `${at.x}:${at.y}:${item.offsetWidth}:${item.offsetHeight}`;
+    if (next === placed.current) return;
+    const jump = !slide || placed.current === "";
+    placed.current = next;
+    if (jump) indicator.style.transition = "none";
+    indicator.hidden = false;
+    indicator.style.setProperty("--indicator-x", `${at.x}px`);
+    indicator.style.setProperty("--indicator-y", `${at.y}px`);
+    indicator.style.setProperty("--indicator-w", `${item.offsetWidth}px`);
+    indicator.style.setProperty("--indicator-h", `${item.offsetHeight}px`);
+    if (jump) {
+      void indicator.offsetWidth;
+      indicator.style.removeProperty("transition");
+    }
+  }, [selected]);
+
+  useLayoutEffect(() => {
+    place(true);
+    const container = containerRef.current;
+    if (container === null || typeof ResizeObserver !== "function") return;
+    const watched = [container, ...container.children].filter((element) => element !== indicatorRef.current);
+    if (watched.length === observed.current.length && watched.every((element, at) => element === observed.current[at])) return;
+    observer.current ??= new ResizeObserver(() => place(false));
+    observer.current.disconnect();
+    for (const element of watched) observer.current.observe(element);
+    observed.current = watched;
+  });
+  useEffect(() => () => {
+    observer.current?.disconnect();
+    observed.current = [];
+  }, []);
+
+  return { containerRef, indicatorRef };
 }
 
 export interface AnimatedLayout {
@@ -91,7 +179,7 @@ export interface ListFocus {
 }
 
 function isSkipped(element: HTMLElement): boolean {
-  return element.getAttribute("aria-disabled") === "true" || element.hasAttribute("disabled") || element.closest("[hidden]") !== null;
+  return element.getAttribute("aria-disabled") === "true" || element.hasAttribute("disabled") || element.closest("[hidden], [inert]") !== null;
 }
 
 export function useListFocus(options: ListFocusOptions = {}): ListFocus {

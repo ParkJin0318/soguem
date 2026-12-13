@@ -1,7 +1,7 @@
 import { closeSync, fstatSync, openSync, readdirSync, readFileSync, readSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { SessionHistoryEntry, SessionSearchHit, SessionSearchResult } from "../../shared/session/history.ts";
-import { jarr, jbool, jget, jstr, parseJSON } from "../../shared/session/json-value.ts";
+import { jarr, jbool, jget, jstr, parseJSON, type JSONValue } from "../../shared/session/json-value.ts";
 import { lastPathComponent, prefixCharacters, splitOmittingEmpty, trimWhitespacesAndNewlines } from "../../shared/strings.ts";
 
 interface Candidate {
@@ -22,6 +22,20 @@ const MAX_PROBES = 40;
 
 export function projectDirectoryName(cwd: string): string {
   return [...cwd].map((scalar) => (/^[A-Za-z0-9]$/.test(scalar) ? scalar : "-")).join("");
+}
+
+function promptLine(content: JSONValue | undefined): string | undefined {
+  const texts = typeof content === "string"
+    ? [content]
+    : (jarr(content) ?? []).flatMap((block) => {
+      const text = jstr(jget(block, "type")) === "text" ? jstr(jget(block, "text")) : undefined;
+      return text === undefined ? [] : [text];
+    });
+  for (const text of texts) {
+    const trimmed = trimWhitespacesAndNewlines(text);
+    if (trimmed !== "" && !trimmed.startsWith("<")) return prefixCharacters(splitOmittingEmpty(trimmed, "\n")[0] ?? "", 80);
+  }
+  return undefined;
 }
 
 export function titleOfFile(path: string): string | undefined {
@@ -52,15 +66,12 @@ export function titleOfFile(path: string): string | undefined {
       const type = jstr(jget(json, "type"));
       const value = jstr(jget(json, "aiTitle"));
       const custom = jstr(jget(json, "customTitle"));
-      const text = jstr(jget(json, "message", "content"));
+      const text = promptLine(jget(json, "message", "content"));
       if (type === "custom-title" && custom !== undefined && custom !== "") customTitle = custom;
       else if (type === "ai-title" && value !== undefined && value !== "") aiTitle = value;
       else if (firstPrompt === undefined && type === "user" && jbool(jget(json, "isMeta")) !== true
         && jbool(jget(json, "isSidechain")) !== true && text !== undefined) {
-        const trimmed = trimWhitespacesAndNewlines(text);
-        if (trimmed !== "" && !trimmed.startsWith("<")) {
-          firstPrompt = prefixCharacters(splitOmittingEmpty(trimmed, "\n")[0] ?? "", 80);
-        }
+        firstPrompt = text;
       }
     }
     return customTitle ?? aiTitle ?? firstPrompt;

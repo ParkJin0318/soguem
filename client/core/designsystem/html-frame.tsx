@@ -262,7 +262,7 @@ export function HtmlFrame(props: {
   };
 
   return (
-    <div className="html-frame-stage" ref={stage}>
+    <div className="html-frame-stage ui-swap" ref={stage}>
       <iframe
         ref={frame} className="html-frame" title={props.title} src={frameURL()}
         sandbox="allow-scripts" allow="" referrerPolicy="no-referrer"

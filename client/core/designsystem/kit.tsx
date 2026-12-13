@@ -10,7 +10,7 @@ import {
   EmptyState, Field as UIField, Heading, HStack, IconButton as UIIconButton, Item, Kbd, Layout, LayoutContent, LayoutFooter, Link,
   ProgressBar as UIProgressBar, SegmentedControl, SegmentedControlItem, Selector, Slider as UISlider, Spinner as UISpinner,
   StatusDot as UIStatusDot, Switch, Tab, TabList, Text, TextArea as UITextArea, TextInput, TimeInput, ToggleButton,
-  Tooltip as UITooltip, usePopover, useTooltip, VStack,
+  Tooltip as UITooltip, useHeld, usePop, usePopover, useTooltip, VStack,
 } from "./ui/index.ts";
 import { filterComboOptions, steppedIndex, type ComboOption } from "./combo.ts";
 import { t } from "../../../shared/i18n.ts";
@@ -92,10 +92,10 @@ export function ListGroupHeader(props: { children: ReactNode }) {
   return <Text as="div" type="supporting" color="secondary" className="list-group-header">{props.children}</Text>;
 }
 
-export function ListRow(props: { selected?: boolean; onSelect?: () => void; children: ReactNode; className?: string }) {
+export function ListRow(props: { selected?: boolean; onSelect?: () => void; children: ReactNode; className?: string; fresh?: boolean }) {
   return (
     <Item
-      as="div" role="option" tabIndex={-1} aria-selected={props.selected ?? false} density="compact" className="kit-list-row"
+      as="div" role="option" tabIndex={-1} aria-selected={props.selected ?? false} density="compact" className={classes("kit-list-row", props.fresh === true && "ui-flash")}
       isSelected={props.selected ?? false} onClick={props.onSelect} label={<div className={classes("kit-list-row-body", props.className)}>{props.children}</div>}
     />
   );
@@ -144,7 +144,7 @@ export function CopyButton(props: { text: string | (() => string) }) {
         setTimeout(() => setCopied(false), 1200);
       }}
     >
-      {copied ? <Check size={14} color="var(--color-success)" /> : <Copy size={14} />}
+      {copied ? <Check size={14} color="var(--color-success)" className="ui-check-pop" /> : <Copy size={14} />}
     </IconButton>
   );
 }
@@ -277,9 +277,10 @@ export function SectionTitle(props: { children: ReactNode; trailing?: ReactNode 
 const DOT_VARIANT = { red: "error", yellow: "warning", blue: "accent", green: "success", purple: "accent", accent: "accent", brand: "warning" } as const;
 
 export function StatusDot(props: { role?: Role; pulse?: boolean; label?: string }) {
+  const pop = usePop(props.role === "green");
   return (
     <UIStatusDot
-      className="status-dot" variant={props.role === undefined ? "neutral" : DOT_VARIANT[props.role]} isPulsing={props.pulse === true}
+      className={classes("status-dot", pop)} variant={props.role === undefined ? "neutral" : DOT_VARIANT[props.role]} isPulsing={props.pulse === true}
       label={props.label ?? ""} {...(props.label === undefined ? { "aria-hidden": true } : {})}
     />
   );
@@ -337,12 +338,12 @@ export function Collapsible(props: { title: ReactNode; trailing?: ReactNode; def
 }
 
 export function Tabs<T extends string>(props: {
-  id: string; options: readonly { value: T; label: ReactNode }[]; value: T; onChange: (value: T) => void; variant?: "segmented";
+  id: string; options: readonly { value: T; label: ReactNode }[]; value: T; onChange: (value: T) => void; variant?: "segmented"; panel?: string;
 }) {
   const onChange = (value: string) => props.onChange(value as T);
   if (props.variant === "segmented") {
     return (
-      <SegmentedControl className="kit-tabs" data-tabs={props.id} label={props.id} size="sm" value={props.value} onChange={onChange}>
+      <SegmentedControl className="kit-tabs" data-tabs={props.id} label={props.id} size="sm" value={props.value} onChange={onChange} {...(props.panel === undefined ? {} : { panelId: props.panel })}>
         {props.options.map((option) => (plainText(option.label)
           ? <SegmentedControlItem key={option.value} value={option.value} label={String(option.label)} />
           : <SegmentedControlItem key={option.value} value={option.value} label={textOf(option.label) || option.value} isLabelHidden icon={inline(option.label)} />))}
@@ -352,8 +353,8 @@ export function Tabs<T extends string>(props: {
   return (
     <TabList className="kit-tabs" data-tabs={props.id} size="sm" value={props.value} onChange={onChange}>
       {props.options.map((option) => (plainText(option.label)
-        ? <Tab key={option.value} value={option.value} label={String(option.label)} />
-        : <Tab key={option.value} value={option.value} label={textOf(option.label) || option.value} isLabelHidden endContent={inline(option.label)} />))}
+        ? <Tab key={option.value} value={option.value} label={String(option.label)} {...(props.panel === undefined ? {} : { panelId: props.panel })} />
+        : <Tab key={option.value} value={option.value} label={textOf(option.label) || option.value} isLabelHidden endContent={inline(option.label)} {...(props.panel === undefined ? {} : { panelId: props.panel })} />))}
     </TabList>
   );
 }
@@ -575,6 +576,7 @@ export function ComboField(props: Omit<InputHTMLAttributes<HTMLInputElement>, "o
   const pressedOpen = useRef(false);
   const shown = !open ? [] : typed ? filterComboOptions(options, value) : options;
   const visible = open && shown.length > 0;
+  const rows = useHeld(shown, visible);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -641,9 +643,9 @@ export function ComboField(props: Omit<InputHTMLAttributes<HTMLInputElement>, "o
           ref={list} id={listID} role="listbox" className="combo-list"
           onMouseDown={(event) => event.preventDefault()}
         >
-          {shown.map((option, index) => (
+          {rows.map((option, index) => (
             <Fragment key={option.value}>
-              {option.group !== undefined && option.group !== shown[index - 1]?.group && <Text as="div" type="supporting" color="secondary" className="combo-group">{option.group}</Text>}
+              {option.group !== undefined && option.group !== rows[index - 1]?.group && <Text as="div" type="supporting" color="secondary" className="combo-group">{option.group}</Text>}
               <Item
                 as="div" id={`${listID}-${index}`} role="option" aria-selected={option.value === value} data-active={index === active} density="compact"
                 isHighlighted={index === active} isSelected={option.value === value} label={option.value} description={option.detail}
@@ -695,3 +697,5 @@ export function ConfirmDialog(props: { open: boolean; title: string; message?: R
     />
   );
 }
+
+export { ProgressRing, Rise, RiseScope, riseStyle, Swap, useFresh, usePop, useRise, useSwap } from "./ui/motion.tsx";

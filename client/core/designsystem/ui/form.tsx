@@ -5,6 +5,8 @@ import {
 } from "react";
 import { Check, ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { cn } from "../cn.ts";
+import { useSelectionIndicator } from "./hooks.ts";
+import { useSwapPanel } from "./motion.tsx";
 import { Popover, Tooltip } from "./overlay.tsx";
 import { t } from "../../../../shared/i18n.ts";
 
@@ -570,15 +572,18 @@ const SEGMENT_HEIGHT: Record<ControlSize, string> = { sm: "h-6", md: "h-7", lg: 
 const SEGMENT_SQUARE: Record<ControlSize, string> = { sm: "w-6", md: "w-7", lg: "w-8" };
 
 export function SegmentedControl(props: Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children"> & {
-  label: string; size?: ControlSize; layout?: "hug" | "fill"; value: string; onChange: (value: string) => void; isDisabled?: boolean; children: ReactNode;
+  label: string; size?: ControlSize; layout?: "hug" | "fill"; value: string; onChange: (value: string) => void; isDisabled?: boolean; panelId?: string; children: ReactNode;
 }) {
-  const { label, size = "md", layout = "hug", value, onChange, isDisabled, className, children, ...rest } = props;
+  const { label, size = "md", layout = "hug", value, onChange, isDisabled, panelId, className, children, ...rest } = props;
   const scope = useMemo<SegmentScope>(() => ({ value, onChange, size, fill: layout === "fill", isDisabled: isDisabled === true }), [value, onChange, size, layout, isDisabled]);
+  const { containerRef, indicatorRef } = useSelectionIndicator<HTMLDivElement>('[aria-pressed="true"]');
+  useSwapPanel(value, () => panelId);
   return (
     <div
-      {...rest} role="group" aria-label={label}
-      className={cn(layout === "fill" ? "flex w-full" : "inline-flex max-w-full", "min-w-0 items-center gap-0.5 rounded-full p-0.5 inset-ring-1 inset-ring-line", className)}
+      {...rest} ref={containerRef} role="group" aria-label={label} aria-controls={panelId}
+      className={cn(layout === "fill" ? "flex w-full" : "inline-flex max-w-full", "relative min-w-0 items-center gap-0.5 rounded-full p-0.5 inset-ring-1 inset-ring-line", className)}
     >
+      <span ref={indicatorRef} aria-hidden="true" className="ui-indicator" />
       <SegmentContext value={scope}>{children}</SegmentContext>
     </div>
   );
@@ -594,9 +599,9 @@ export function SegmentedControlItem(props: { value: string; label: string; isLa
       type="button" aria-pressed={selected} disabled={scope?.isDisabled === true || props.isDisabled === true}
       aria-label={iconOnly ? props.label : undefined} title={iconOnly ? props.label : undefined}
       className={cn(
-        "inline-flex min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full text-body font-medium transition-colors duration-120 motion-reduce:transition-none",
+        "relative inline-flex min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full text-body font-medium transition-colors duration-120 motion-reduce:transition-none",
         "disabled:opacity-50", SEGMENT_HEIGHT[size], iconOnly ? SEGMENT_SQUARE[size] : "px-2.5", scope?.fill === true && "flex-1 shrink",
-        selected ? "bg-raised text-ink" : "text-ink-secondary enabled:hover:bg-hover enabled:hover:text-ink",
+        selected ? "text-ink" : "text-ink-secondary enabled:hover:bg-hover enabled:hover:text-ink",
       )}
       onClick={() => { if (!selected) scope?.onChange(props.value); }}
     >
@@ -616,9 +621,11 @@ export function TabList(props: Omit<HTMLAttributes<HTMLDivElement>, "onChange" |
 }) {
   const { size = "md", layout = "hug", value, onChange, hasDivider, className, children, onKeyDown, ...rest } = props;
   const scope = useMemo<TabScope>(() => ({ value, onChange, size, fill: layout === "fill" }), [value, onChange, size, layout]);
+  const { containerRef, indicatorRef } = useSelectionIndicator<HTMLDivElement>('[role="tab"][aria-selected="true"]');
+  useSwapPanel(value, () => containerRef.current?.querySelector('[role="tab"][aria-selected="true"]')?.getAttribute("aria-controls"));
   return (
     <div
-      role="tablist" {...rest} className={cn("flex min-w-0 items-stretch gap-1", hasDivider === true && "border-b border-line", className)}
+      role="tablist" {...rest} ref={containerRef} className={cn("relative flex min-w-0 items-stretch gap-1", hasDivider === true && "border-b border-line", className)}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (event.defaultPrevented) return;
@@ -635,6 +642,7 @@ export function TabList(props: Omit<HTMLAttributes<HTMLDivElement>, "onChange" |
         if (chosen !== undefined && chosen !== value) onChange(chosen);
       }}
     >
+      <span ref={indicatorRef} aria-hidden="true" data-kind="tab" className="ui-indicator" />
       <TabContext value={scope}>{children}</TabContext>
     </div>
   );
@@ -650,9 +658,8 @@ export function Tab(props: { value: string; label: string; panelId?: string; isL
       aria-label={props.isLabelHidden === true ? props.label : undefined} disabled={props.isDisabled === true}
       className={cn(
         "relative inline-flex min-w-0 items-center justify-center gap-1.5 px-2 text-body font-medium transition-colors duration-120 motion-reduce:transition-none disabled:opacity-50",
-        "after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full",
         TAB_HEIGHT[size], scope?.fill === true && "flex-1",
-        selected ? "text-ink after:bg-ink" : "text-ink-secondary after:bg-transparent enabled:hover:text-ink",
+        selected ? "text-ink" : "text-ink-secondary enabled:hover:text-ink",
       )}
       onClick={() => { if (!selected) scope?.onChange(props.value); }}
     >

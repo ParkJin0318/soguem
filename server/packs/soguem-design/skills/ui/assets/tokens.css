@@ -55,10 +55,15 @@
   /* 움직임 */
   --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-press: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --ease-fold: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glow: cubic-bezier(0.33, 0, 0.2, 1);
   --animate-pop-in: pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-pop-out: pop-out 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   --animate-panel-in: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-panel-beside-in: panel-beside-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-panel-beside-in: panel-beside-in 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-in: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-msg-in: msg-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-in: fade-in 0.2s ease-out both;
@@ -66,10 +71,23 @@
   --animate-status-pulse: status-pulse 1.6s steps(2, jump-none) infinite var(--loop-play-state, running);
   --animate-spin: spin 0.8s linear infinite var(--loop-play-state, running);
   --animate-shimmer: shimmer 1.6s ease-in-out infinite var(--loop-play-state, running);
+  --animate-breathe: breathe 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite var(--loop-play-state, running);
+  --duration-exit: 100ms;
   --duration-hover: 120ms;
+  --duration-enter: 140ms;
+  --duration-press: 160ms;
   --duration-pop: 200ms;
+  --duration-fold: 220ms;
   --duration-panel: 240ms;
+  --duration-slide: 300ms;
   --duration-long: 600ms;
+  --duration-stagger: 40ms;
+  --duration-lift: 180ms;
+  --duration-swap: 180ms;
+  --duration-check: 220ms;
+  --duration-rise: 240ms;
+  --duration-ring: 500ms;
+  --duration-flash: 1500ms;
   /* 간격 */
   --spacing-0-5: 2px;
   --spacing-1: 4px;
@@ -389,7 +407,7 @@
   --shimmer-peak: color-mix(in srgb, var(--color-ink-secondary) 30%, var(--color-ink));
 }
 
-/* MARK: 움직임 — `--animate-*` 의 키프레임. 아무것도 0 에서 커지지 않는다(96% 에서 자라며 나타난다). 줄인 모션이면 시간이 0 이다 */
+/* MARK: 움직임 — `--animate-*` 의 키프레임. 아무것도 0 에서 커지지 않는다(96~97% 에서 자라며 나타난다). 줄인 모션이면 시간이 0 이다 */
 @keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 @keyframes pop-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.96); } }
 @keyframes panel-in { from { transform: translateX(28px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -398,15 +416,33 @@
 @keyframes msg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes swap-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes swap-in-again { from { opacity: 0; transform: translateY(4px); } }
+@keyframes check-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes flash { 0%, 38% { background-color: color-mix(in srgb, var(--color-accent) 22%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); } 62% { background-color: color-mix(in srgb, var(--color-accent) 12%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent); } }
 @keyframes status-pulse { 0% { opacity: 1; } 100% { opacity: 0.35; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --duration-exit: 0ms;
     --duration-hover: 0ms;
+    --duration-enter: 0ms;
+    --duration-press: 0ms;
     --duration-pop: 0ms;
+    --duration-fold: 0ms;
     --duration-panel: 0ms;
+    --duration-slide: 0ms;
     --duration-long: 0ms;
+    --duration-stagger: 0ms;
+    --duration-lift: 0ms;
+    --duration-swap: 0ms;
+    --duration-check: 0ms;
+    --duration-rise: 0ms;
+    --duration-ring: 0ms;
+    --duration-flash: 0ms;
   }
 }
 

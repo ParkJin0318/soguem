@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
-import type { AgentDefinition, AgentFile, AgentInspectTopic, AgentPluginAction } from "../../../drivers/index.ts";
+import type { AgentDefinition, AgentFile, AgentInspectTopic, AgentPluginAction } from "@parkjin/agent-drivers";
 import { agentLabel } from "../../../shared/session/agent-protocol.ts";
 import { backgroundStateLabel } from "../../../shared/session/background-task.ts";
 import { categoryLabel, listedCategories, tokensLabel } from "../../../shared/session/context-usage.ts";

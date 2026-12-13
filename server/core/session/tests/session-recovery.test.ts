@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { agyAgent, claudeAgent, liveAgySessions } from "../../../../drivers/index.ts";
+import { agyAgent, claudeAgent, liveAgySessions } from "@parkjin/agent-drivers";
 import { backgroundTaskList, runningBackgroundCount } from "../../../../shared/session/background-work.ts";
 import { backgroundTimeline } from "../../../../shared/session/background-timeline.ts";
 import { subagentView } from "../../../../shared/session/subagent-view.ts";

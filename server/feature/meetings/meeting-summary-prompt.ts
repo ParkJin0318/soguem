@@ -1,6 +1,6 @@
 import { hasLoss, missingSeconds, type TranscriptCoverage } from "./transcript-coverage.ts";
 import { rounded, swiftCompare, trimWhitespacesAndNewlines } from "../../../shared/strings.ts";
-import { promptAsset, renderPrompt } from "../../../drivers/index.ts";
+import { promptAsset, renderPrompt } from "@parkjin/agent-drivers";
 import summaryText from "./prompts/summary.md" with { type: "text" };
 import gapsText from "./prompts/summary-gaps.md" with { type: "text" };
 import dictionaryText from "./prompts/summary-dictionary.md" with { type: "text" };

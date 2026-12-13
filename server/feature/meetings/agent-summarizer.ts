@@ -1,6 +1,6 @@
 import type { MeetingSummarizing, MeetingSummary } from "./ports.ts";
 import type { SummaryRunRequest, SummaryRunResult, SummaryRunning } from "./summary-runner.ts";
-import { AgentRunError } from "../../../drivers/index.ts";
+import { AgentRunError } from "@parkjin/agent-drivers";
 import { ProcessError } from "../../core/data/process-runner.ts";
 import type { AgentKind } from "../../../shared/session/agent-protocol.ts";
 import { newID } from "../../../shared/time.ts";

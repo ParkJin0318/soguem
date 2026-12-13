@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { ExternalSendGuard } from "../../../core/engine/bridge/external-send-guard.ts";
-import { callTool, listTools } from "../../../../drivers/tests/tool-helpers.ts";
+import { callTool, listTools } from "@parkjin/agent-drivers/testing";
 import { mergeContributions } from "../../../core/session/extensions.ts";
 import { GenuiExtension } from "../module.ts";
 import { genuiMcpServer } from "../tools.ts";

@@ -97,11 +97,19 @@ describe("디자인 시스템", () => {
 });
 
 describe("에이전트를 띄우는 길", () => {
+  const appRoots = ["server", "client", "shared", "tools/src", "addons"].map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
+  const runtimeRoots = ["server/core", "server/feature", "server/app", "client", "shared", "tools/src", "addons"]
+    .map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
+  const offendingLines = (roots: readonly string[], pattern: RegExp, skip: readonly string[] = []): string[] => roots.flatMap((root) => codeSources(root))
+    .filter((path) => !skip.includes(path))
+    .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
+      !/^\s*(\/\/|\*|\/\*)/.test(line) && pattern.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
+    )));
+
   test("앱의 코드는 Agent SDK 를 가져오지 않고 claude -p 를 띄우지 않는다", () => {
     const sdk = /(?:\bfrom|\bimport|\brequire)\s*\(?\s*["']@anthropic-ai\/claude-agent-sdk["']/;
     const printMode = /["']-p["']|["']--print["']/;
-    const roots = ["server", "client", "shared", "tools/src", "addons", "drivers"].map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => sources(root).filter((path) => !path.includes("/node_modules/")))
+    const offenders = appRoots.flatMap((root) => sources(root).filter((path) => !path.includes("/node_modules/")))
       .filter((path) => {
         const lines = readFileSync(path, "utf8").split("\n").filter((line) => !/^\s*(\/\/|\*)/.test(line));
         return lines.some((line) => sdk.test(line) || (/claude/.test(line) && printMode.test(line)));
@@ -110,83 +118,30 @@ describe("에이전트를 띄우는 길", () => {
     expect(offenders).toEqual([]);
   });
 
-  test("에이전트의 통신은 그 에이전트의 드라이버 폴더 밖으로 나오지 않는다", () => {
-    const root = join(repoRoot, "drivers");
-    const drivers = ["claude", "agy"];
-    const offenders = sources(root).filter((path) => !path.includes("/node_modules/")).flatMap((path) => {
-      const relative = path.slice(root.length + 1);
-      const own = drivers.find((driver) => relative.startsWith(`${driver}/`));
-      const imports = [...readFileSync(path, "utf8").matchAll(/from "(\.{1,2}\/[^"]+)"/g)].map((match) => join(path, "..", match[1]!).slice(root.length + 1));
-      return imports.filter((target) => {
-        const driver = drivers.find((name) => target.startsWith(`${name}/`));
-        if (driver === undefined || driver === own) return false;
-        if (target === `${driver}/agent.ts` && own === undefined) return false;
-        return !relative.startsWith("tests/") && relative !== "index.ts";
-      }).map((target) => `${relative} → ${target}`);
-    });
-    expect(offenders).toEqual([]);
-  });
-
   test("드라이버 밖의 코드는 에이전트를 이름으로 가르지 않는다", () => {
     const literal = `["'\`](?:${AGENT_KINDS.join("|")})["'\`]`;
     const operand = "[\\w.?!]*(?:[aA]gent|[kK]ind)\\w*";
     const compared = new RegExp(`${operand}\\s*[!=]==?\\s*${literal}|${literal}\\s*[!=]==?\\s*${operand}|\\bcase\\s+${literal}\\s*:`);
-    const drivers = AGENT_KINDS.map((kind) => join(repoRoot, "drivers", kind) + "/");
-    const roots = ["server/core", "server/feature", "server/app", "client", "shared", "tools/src", "addons", "drivers"]
-      .map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => codeSources(root))
-      .filter((path) => !path.includes("/node_modules/") && !drivers.some((driver) => path.startsWith(driver)))
-      .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
-        !/^\s*(\/\/|\*|\/\*)/.test(line) && compared.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
-      )));
-    expect(offenders).toEqual([]);
+    expect(offendingLines(runtimeRoots, compared)).toEqual([]);
   });
-  test("이 묶음 밖의 코드는 연결의 능력으로 가르지 않는다", () => {
+
+  test("이 묶음과 세션 컨트롤러 밖의 코드는 연결의 능력으로 가르지 않는다", () => {
     const reads = /\.abilities\b|\bNO_SESSION_ABILITIES\b|\bSessionAbilities\b/;
-    const roots = ["server/core", "server/feature", "server/app", "client", "shared", "tools/src", "addons"]
-      .map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => codeSources(root))
-      .filter((path) => !path.includes("/node_modules/"))
-      .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
-        !/^\s*(\/\/|\*|\/\*)/.test(line) && reads.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
-      )));
-    expect(offenders).toEqual([]);
+    const owners = ["live-session-controller.ts", "features.ts"].map((name) => join(repoRoot, "server", "core", "session", name));
+    expect(offendingLines(runtimeRoots, reads, owners)).toEqual([]);
   });
-  test("에이전트의 연결은 세션의 코어만 짓는다 — 다른 코드는 정의의 connect 를 부르지 않는다", () => {
+
+  test("에이전트의 연결은 드라이버의 세션 코어만 짓는다 — 앱의 코드는 정의의 connect 를 부르지 않는다", () => {
     const connects = /\.connect\(\s*[\w.]*[sS]pec\b|\.connect\([^)]*\bkind:\s*["'](?:new|resume|fork)["']/;
-    const owner = join(repoRoot, "drivers", "session", "agent-session.ts");
-    const roots = ["server", "client", "shared", "tools/src", "addons", "drivers"].map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => codeSources(root))
-      .filter((path) => !path.includes("/node_modules/") && path !== owner)
-      .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
-        !/^\s*(\/\/|\*|\/\*)/.test(line) && connects.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
-      )));
-    expect(offenders).toEqual([]);
-    expect(connects.test(readFileSync(owner, "utf8"))).toBe(true);
+    expect(offendingLines(appRoots, connects)).toEqual([]);
   });
+
   test("드라이버 밖의 코드는 런의 결과 봉투를 짓지도 풀지도 않는다", () => {
-    const envelope = /\b(?:is_error|structured_output)\b/;
-    const drivers = AGENT_KINDS.map((kind) => join(repoRoot, "drivers", kind) + "/");
-    const roots = ["server", "client", "shared", "tools/src", "addons", "drivers"].map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => codeSources(root))
-      .filter((path) => !path.includes("/node_modules/") && !drivers.some((driver) => path.startsWith(driver)))
-      .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
-        !/^\s*(\/\/|\*|\/\*)/.test(line) && envelope.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
-      )));
-    expect(offenders).toEqual([]);
-    const result = /export interface AgentRunResult \{([\s\S]*?)\n\}/.exec(readFileSync(join(repoRoot, "drivers", "run", "agent-runner.ts"), "utf8"))?.[1] ?? "";
-    expect([...result.matchAll(/^ {2}readonly (\w+)\??:/gm)].map((match) => match[1])).toEqual(["text", "structured", "failure", "exitCode", "stderr"]);
+    expect(offendingLines(appRoots, /\b(?:is_error|structured_output)\b/)).toEqual([]);
   });
+
   test("드라이버 밖의 코드는 한 에이전트의 도구 이름과 입력의 칸 이름을 모른다", () => {
     const words = /\b(?:invoke_subagent|run_command|send_command_input|browser_subagent|subagent_type|CommandLine|AbsolutePath|TargetFile|SearchPath|toolSummary)\b/;
-    const drivers = AGENT_KINDS.map((kind) => join(repoRoot, "drivers", kind) + "/");
-    const roots = ["server/core", "server/feature", "server/app", "client", "shared", "tools/src", "addons", "drivers"]
-      .map((path) => join(repoRoot, path)).filter((path) => existsSync(path));
-    const offenders = roots.flatMap((root) => codeSources(root))
-      .filter((path) => !path.includes("/node_modules/") && !drivers.some((driver) => path.startsWith(driver)))
-      .flatMap((path) => readFileSync(path, "utf8").split("\n").flatMap((line, index) => (
-        !/^\s*(\/\/|\*|\/\*)/.test(line) && words.test(line) ? [`${path.slice(repoRoot.length + 1)}:${index + 1}`] : []
-      )));
-    expect(offenders).toEqual([]);
+    expect(offendingLines(runtimeRoots, words)).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AgentDefinition, AgentRoots } from "../../../drivers/index.ts";
+import type { AgentDefinition, AgentRoots } from "@parkjin/agent-drivers";
 import { addToSettingsList, setSettingsValue, settingsValue } from "./settings-files.ts";
 
 function mcpServersInFile(path: string): string[] {

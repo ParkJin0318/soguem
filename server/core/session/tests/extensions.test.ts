@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createToolServer } from "../../../../drivers/index.ts";
+import { createToolServer } from "@parkjin/agent-drivers";
 import { mergeContributions, runGates, type SessionGate } from "../extensions.ts";
 
 const server = (name: string) => createToolServer({ name, tools: [] });

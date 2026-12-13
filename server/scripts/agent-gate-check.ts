@@ -4,12 +4,14 @@ import { join, resolve } from "node:path";
 import { isAgentKind } from "../../shared/session/agent-protocol.ts";
 import { CLI_INTENT_PREFIX } from "../../shared/protocol/daemon.ts";
 import { APP_ENDPOINT_FILE, SESSION_GATE_ENV } from "../../tools/src/app/protocol.ts";
-import { createAgents, GateHooks, McpHttpEndpoints, MCP_PATH, LiveSessionController, SessionClaims, type AgentSessionSpec } from "../../drivers/index.ts";
+import { createAgents, GateHooks, McpHttpEndpoints, MCP_PATH, SessionClaims, type AgentSessionSpec } from "@parkjin/agent-drivers";
 import { mergeContributions, runGates } from "../core/session/extensions.ts";
 import { sendGate } from "../core/session/send-gate.ts";
 import { turnMcpServer } from "../core/session/turn-tools.ts";
 import { TURN_MCP_SERVER, TURN_SYSTEM_PROMPT, UPDATE_PLAN_FULL_NAME, WRAP_UP_FULL_NAME } from "../../shared/session/turn-box.ts";
 import { DaemonServer } from "../app/server.ts";
+import { LiveSessionController } from "../core/session/live-session-controller.ts";
+import { cliGateCommand } from "../core/engine/agents.ts";
 
 const [agentArg, cwdArg, modeArg] = process.argv.slice(2);
 if (!isAgentKind(agentArg) || cwdArg === undefined) {
@@ -55,7 +57,7 @@ const spec: AgentSessionSpec = {
   executable: agent === "claude" ? (Bun.which("claude") ?? "claude") : (Bun.which("agy") ?? "agy"),
   mcpServers: McpHttpEndpoints.shared.register(key, merged.mcpServers),
   systemPromptAppend: merged.systemPrompt.join("\n\n"),
-  gateCommand: `'${process.execPath}' '${join(repo, "tools/src/cli.ts")}'`,
+  gateCommand: cliGateCommand(`'${process.execPath}' '${join(repo, "tools/src/cli.ts")}'`),
   gate: (call) => GateHooks.shared.judge(key, call),
 };
 let controller: LiveSessionController | undefined;

@@ -1,7 +1,7 @@
 import { textChunks } from "../../core/data/retrieval/chunk.ts";
 import type { IndexDocument } from "../../core/data/retrieval/knowledge-index.ts";
 import type { KnowledgeSource } from "../../core/host/seams.ts";
-import type { SessionRecord, SessionRecordTranscript, SessionRecords } from "../../../drivers/index.ts";
+import type { SessionRecord, SessionRecordTranscript, SessionRecords } from "@parkjin/agent-drivers";
 import type { AgentKind } from "../../../shared/session/agent-protocol.ts";
 import { lastPathComponent } from "../../../shared/strings.ts";
 import { fromISO, toISO } from "../../../shared/time.ts";

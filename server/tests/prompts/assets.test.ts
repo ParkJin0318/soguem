@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import { promptAsset } from "../../../drivers/index.ts";
+import { promptAsset } from "@parkjin/agent-drivers";
 
 const ROOT = join(import.meta.dir, "..", "..", "..");
 
@@ -15,7 +15,7 @@ function walk(directory: string, out: string[] = []): string[] {
   return out;
 }
 
-const files = [...walk(join(ROOT, "server")), ...walk(join(ROOT, "drivers"))];
+const files = walk(join(ROOT, "server"));
 const assets = files.filter((path) => path.endsWith(".md") && ["prompts", "prompt"].includes(basename(dirname(path))));
 const sources = files.filter((path) => /\.tsx?$/.test(path)).map((path) => ({ path, text: readFileSync(path, "utf8") }));
 

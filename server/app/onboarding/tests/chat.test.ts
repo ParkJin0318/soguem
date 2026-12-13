@@ -1,8 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { GateHooks, McpHttpEndpoints, type AgentSessionSpec, type SessionListener } from "../../../../drivers/index.ts";
+import { GateHooks, McpHttpEndpoints, type AgentSessionSpec, type SessionListener } from "@parkjin/agent-drivers";
 import type { AgentKind } from "../../../../shared/session/agent-protocol.ts";
-import { FakeAgent, until, type FakeAgentInit } from "../../../../drivers/tests/fake-agent.ts";
-import { TEST_MCP_BASE, callHttpTool } from "../../../../drivers/tests/mcp-call.ts";
+import { FakeAgent, until, TEST_MCP_BASE, callHttpTool, type FakeAgentInit } from "@parkjin/agent-drivers/testing";
 import { newIntegrationSettings } from "../../../../shared/models/integration-settings.ts";
 import { ONBOARDING_CATALOG_ID } from "../../../../shared/onboarding/catalog.ts";
 import type { OnboardingChatStreamEvent, OnboardingChatValue } from "../../../../shared/protocol/onboarding.ts";

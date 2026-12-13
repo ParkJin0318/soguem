@@ -1,4 +1,4 @@
-import { createToolServer, tool, toolText, type AppToolServer } from "../../../drivers/index.ts";
+import { createToolServer, tool, toolText, type AppToolServer } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import { GENERATED_UI_TOOL, GENUI_MCP_SERVER, TABLE_LIMITS, TABLE_TOOL, TRIP_IMAGES_TOOL, generatedTable } from "../../../shared/session/generated-ui.ts";
 import type { JSONValue } from "../../../shared/session/json-value.ts";

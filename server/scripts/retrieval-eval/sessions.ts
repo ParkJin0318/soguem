@@ -11,8 +11,8 @@ import { LlamaModels } from "../../core/knowledge/models.ts";
 import { knowledgeMcpServer, KNOWLEDGE_SEARCH_TOOL } from "../../core/knowledge/tools.ts";
 import { knowledgeDenial, knowledgeGate } from "../../core/knowledge/gate.ts";
 import { documentReply, knowledgeInstructions, searchText } from "../../../tools/src/app/knowledge-text.ts";
-import { AgentSession, GateHooks, McpHttpEndpoints, MCP_PATH, SessionClaims, wireSession, type AgentSessionSpec } from "../../../drivers/index.ts";
-import { headlessRunner, serverAgents } from "../../core/engine/agents.ts";
+import { AgentSession, GateHooks, McpHttpEndpoints, MCP_PATH, SessionClaims, wireSession, type AgentSessionSpec } from "@parkjin/agent-drivers";
+import { cliGateCommand, headlessRunner, serverAgents } from "../../core/engine/agents.ts";
 import { optionOf, SESSION_MODE } from "../../../shared/session/agent-protocol.ts";
 import { jget, jnum, jstr, type JSONValue } from "../../../shared/session/json-value.ts";
 import { newIntegrationSettings } from "../../../shared/models/integration-settings.ts";
@@ -114,7 +114,7 @@ async function runOne(scenario: Scenario, cell: Cell, run: number): Promise<Run>
     SOGUEM_SESSION_GATE: key,
   };
   const wiring = wireSession({
-    key, env, servers: mcp ? [knowledgeMcpServer(knowledge)] : [],
+    key, servers: mcp ? [knowledgeMcpServer(knowledge)] : [],
     gate: {
       judge: (call) => {
         if (!gate) return undefined;
@@ -129,7 +129,7 @@ async function runOne(scenario: Scenario, cell: Cell, run: number): Promise<Run>
     additionalDirectories: [wikiRoot],
     systemPromptAppend: mcp ? VAULT_NOTE : `${VAULT_NOTE}\n\n${CLI_NOTE}`,
     ...wiring.spec,
-    gateCommand: join(shimDirectory, "soguem"),
+    gateCommand: cliGateCommand(join(shimDirectory, "soguem")),
     isolated: true,
   };
   const calls: ToolCall[] = [];

@@ -1,4 +1,4 @@
-import { createToolServer, tool, type AppToolServer } from "../../../drivers/index.ts";
+import { createToolServer, tool, type AppToolServer } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import { DEVICE_BUTTONS } from "../../../shared/protocol/devices.ts";
 import { errorMessage } from "../../../shared/strings.ts";

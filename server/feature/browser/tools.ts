@@ -1,4 +1,4 @@
-import { createToolServer, tool, toolText, type AppToolServer, type ToolResult } from "../../../drivers/index.ts";
+import { createToolServer, tool, toolText, type AppToolServer, type ToolResult } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import { browserAddress } from "../../../shared/protocol/browser.ts";
 import { errorMessage } from "../../../shared/strings.ts";

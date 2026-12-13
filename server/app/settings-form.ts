@@ -8,7 +8,7 @@ import {
 } from "../../shared/models/integration-settings.ts";
 import { modelKey } from "../../shared/session/agent-models.ts";
 import type { AgentKind } from "../../shared/session/agent-protocol.ts";
-import type { Agents, CatalogEntry } from "../../drivers/index.ts";
+import type { Agents, CatalogEntry } from "@parkjin/agent-drivers";
 import { serverAgents } from "../core/engine/agents.ts";
 import { PermissionModeMemory } from "../core/session/permission-memory.ts";
 import type { AppHost, AppModule } from "../core/host/host.ts";

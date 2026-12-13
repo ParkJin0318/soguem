@@ -1,5 +1,6 @@
-import { createAgents, LiveSessionController, SessionClaims } from "../../drivers/index.ts";
+import { createAgents, SessionClaims } from "@parkjin/agent-drivers";
 import { type AgentKind, isAgentKind } from "../../shared/session/agent-protocol.ts";
+import { LiveSessionController } from "../core/session/live-session-controller.ts";
 
 const [agentArg, cwd, ...rest] = process.argv.slice(2);
 if (!isAgentKind(agentArg) || cwd === undefined) {

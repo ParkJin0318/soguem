@@ -1,4 +1,4 @@
-import { tool, toolText, type AppTool } from "../../../drivers/index.ts";
+import { tool, toolText, type AppTool } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import { validateRender, type A2UICatalog, type RenderCheck } from "../../../shared/genui/a2ui/catalog.ts";
 import type { A2UISurfaces } from "../../../shared/genui/a2ui/surface.ts";

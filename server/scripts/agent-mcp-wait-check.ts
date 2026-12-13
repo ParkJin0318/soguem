@@ -3,10 +3,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { z } from "zod";
 import { isAgentKind } from "../../shared/session/agent-protocol.ts";
-import {
-  createAgents, createToolServer, LiveSessionController, McpHttpEndpoints, MCP_PATH, SessionClaims, tool, toolText, type AgentSessionSpec,
-} from "../../drivers/index.ts";
+import { createAgents, createToolServer, McpHttpEndpoints, MCP_PATH, SessionClaims, tool, toolText, type AgentSessionSpec } from "@parkjin/agent-drivers";
 import { DaemonServer } from "../app/server.ts";
+import { LiveSessionController } from "../core/session/live-session-controller.ts";
 
 const [agentArg, cwdArg, secondsArg] = process.argv.slice(2);
 const seconds = Number(secondsArg);

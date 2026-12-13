@@ -1,6 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
-import type { BranchCarry, CarriedConversation, SessionOpen } from "../../../drivers/index.ts";
+import type { SessionOpen } from "@parkjin/agent-drivers";
 import type { ComposerInjection, SessionCloseReply } from "../../../shared/protocol/sessions.ts";
 import type { ModelRef } from "../../../shared/session/agent-models.ts";
 import { errorMessage } from "../../../shared/strings.ts";
@@ -19,6 +19,8 @@ import type { OpenWorkerInput } from "./workers.ts";
 import type { TabRecords } from "./tab-records.ts";
 import type { TabWorktrees, WorktreeUser } from "./tab-worktrees.ts";
 import { t } from "../../../shared/i18n.ts";
+import type { CarriedConversation } from "../../core/session/live-session-controller.ts";
+import type { BranchCarry } from "../../core/session/features.ts";
 
 export interface OpenTabInput {
   agent?: AgentKind;

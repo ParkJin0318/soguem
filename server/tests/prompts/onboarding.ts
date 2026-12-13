@@ -1,7 +1,7 @@
 import { newIntegrationSettings } from "../../../shared/models/integration-settings.ts";
 import { ONBOARDING_CATALOG_ID } from "../../../shared/onboarding/catalog.ts";
-import { McpHttpEndpoints, type AgentSessionSpec } from "../../../drivers/index.ts";
-import { FakeAgent, until } from "../../../drivers/tests/fake-agent.ts";
+import { McpHttpEndpoints, type AgentSessionSpec } from "@parkjin/agent-drivers";
+import { FakeAgent, until } from "@parkjin/agent-drivers/testing";
 import { OnboardingChat } from "../../app/onboarding/chat.ts";
 import { OnboardingDraft } from "../../app/onboarding/draft.ts";
 import type { OnboardingScan } from "../../app/onboarding/scan.ts";

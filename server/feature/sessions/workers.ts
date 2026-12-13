@@ -1,4 +1,4 @@
-import type { AgentRunResult } from "../../../drivers/index.ts";
+import type { AgentRunResult } from "@parkjin/agent-drivers";
 import type { SessionHead } from "../../../shared/protocol/sessions.ts";
 import { agentLabel, canonicalModeID, SESSION_MODE, type AgentKind } from "../../../shared/session/agent-protocol.ts";
 import type { ConversationItem } from "../../../shared/session/conversation-model.ts";

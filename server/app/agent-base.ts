@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { GateHooks, ModelCatalog, probeAgentOptions, type AgentOptions, type Agents } from "../../drivers/index.ts";
+import { GateHooks, ModelCatalog, probeAgentOptions, type AgentOptions, type Agents } from "@parkjin/agent-drivers";
 import type { AgentKind } from "../../shared/session/agent-protocol.ts";
 import { APP_OPERATIONS, SESSION_GATE_AGENTS, type AppSessionGate } from "../../tools/src/app/protocol.ts";
 import { supportDirectory } from "../core/data/paths.ts";

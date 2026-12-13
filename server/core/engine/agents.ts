@@ -1,13 +1,30 @@
 import { existsSync } from "node:fs";
 import { dirname } from "node:path";
 import {
-  HeadlessRunner, agyIsolatedHome, agyWorkspace, createAgents, type AgentUserScope, type Agents, type HeadlessRunnerInit,
-} from "../../../drivers/index.ts";
+  HeadlessRunner, agyIsolatedHome, agyWorkspace, createAgents, setAppName,
+  type AgentUserScope, type Agents, type GateCommand, type HeadlessRunnerInit,
+} from "@parkjin/agent-drivers";
 import type { IntegrationSettings } from "../../../shared/models/integration-settings.ts";
 import type { AgentKind } from "../../../shared/session/agent-protocol.ts";
 import { SESSION_GATE_ENV } from "../../../tools/src/app/protocol.ts";
 import { SOGUEM_PACKS, skillsDirOff } from "../data/pack-links.ts";
 import { serverCliPath, supportDirectory } from "../data/paths.ts";
+import { shellQuote } from "../../../shared/strings.ts";
+
+export const APP_NAME = "soguem";
+setAppName(APP_NAME);
+
+type ExecutableResolver = (name: string, path: string | undefined) => string | undefined;
+
+const whichExecutable: ExecutableResolver = (name) => (name.startsWith("/") ? name : Bun.which(name) ?? undefined);
+
+export function cliGateCommand(cli: string): GateCommand {
+  return (agent) => `${cli} session hook pre-tool-use --agent ${agent}`;
+}
+
+export function gateCommandFor(env: Readonly<Record<string, string>>, resolve: ExecutableResolver = whichExecutable): GateCommand {
+  return cliGateCommand(shellQuote(env.SOGUEM_CLI_BIN || resolve(APP_NAME, env.PATH) || APP_NAME));
+}
 
 export const DESKTOP_ONLY_SKILLS = ["anthropic-skills:built-in-browser", "anthropic-skills:chrome-browser", "anthropic-skills:computer-use"] as const;
 
@@ -46,11 +63,12 @@ export function agentExecutablesKey(settings: IntegrationSettings): string {
   return Object.values(EXECUTABLE_SETTING).map((key) => settings[key].trim()).join("\n");
 }
 
-export function headlessRunner(init: Omit<HeadlessRunnerInit, "agents" | "hostEnvironment" | "defaultCwd"> & { agents?: Agents } = {}): HeadlessRunner {
+export function headlessRunner(init: Omit<HeadlessRunnerInit, "agents" | "hostEnvironment" | "defaultCwd" | "gateCommand"> & { agents?: Agents } = {}): HeadlessRunner {
   return new HeadlessRunner({
     ...init,
     agents: init.agents ?? serverAgents(),
     defaultCwd: supportDirectory(),
+    gateCommand: (env) => gateCommandFor(env, init.resolveExecutable),
     hostEnvironment: (runID, base) => {
       const cli = serverCliPath();
       return {

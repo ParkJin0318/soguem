@@ -2,8 +2,8 @@ import { MeetingSummaryPrompt } from "../../feature/meetings/meeting-summary-pro
 import { AgentSummarizer } from "../../feature/meetings/agent-summarizer.ts";
 import { EngineSummaryRunner } from "../../feature/meetings/app/summary-runner.ts";
 import { headlessRunner } from "../../core/engine/agents.ts";
-import type { AgentSessionSpec } from "../../../drivers/index.ts";
-import { FakeAgent } from "../../../drivers/tests/fake-agent.ts";
+import type { AgentSessionSpec } from "@parkjin/agent-drivers";
+import { FakeAgent } from "@parkjin/agent-drivers/testing";
 import { QUIT_CONTINUATION, SLEEP_CONTINUATION } from "../../../shared/session/auto-continuation.ts";
 import { denialFeedbackPrompt } from "../../../shared/session/pending-interaction.ts";
 import { reviewMessage } from "../../../shared/session/conversation-presentation.ts";

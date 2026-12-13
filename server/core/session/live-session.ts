@@ -11,7 +11,7 @@ import {
 } from "../../../shared/session/conversation-model.ts";
 import { displayTitle, phase, type LiveSessionPhase } from "../../../shared/session/conversation-presentation.ts";
 import { editExternally } from "./external-editor.ts";
-import type { CarriedConversation, FileRewind, LiveSessionController, PromptOutcome, PromptSettle, SessionClose } from "../../../drivers/index.ts";
+import type { FileRewind, PromptOutcome, PromptSettle, SessionClose } from "@parkjin/agent-drivers";
 import {
   allow, choose, deny, elicitationAnswer, elicitationContent, isPermissionPending,
 } from "../../../shared/session/pending-interaction.ts";
@@ -37,6 +37,7 @@ import { compactLanguageContext, detectConversationLanguage } from "./compact-la
 import { acceptsPeerMessages } from "./desktop-parity.ts";
 import { recordMcpApproval } from "./mcp-approval.ts";
 import { t } from "../../../shared/i18n.ts";
+import type { CarriedConversation, LiveSessionController } from "./live-session-controller.ts";
 
 export type LiveSessionRequest =
   | { kind: "newSession" }

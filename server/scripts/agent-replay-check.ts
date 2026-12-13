@@ -1,7 +1,8 @@
 import { homedir } from "node:os";
-import { createAgents, LiveSessionController, SessionClaims, type AgentSessionSpec, type SessionOpen } from "../../drivers/index.ts";
+import { createAgents, SessionClaims, type AgentSessionSpec, type SessionOpen } from "@parkjin/agent-drivers";
 import { isAgentKind } from "../../shared/session/agent-protocol.ts";
 import type { ConversationItem } from "../../shared/session/conversation-model.ts";
+import { LiveSessionController } from "../core/session/live-session-controller.ts";
 
 const args = process.argv.slice(2);
 const [agentArg, cwd] = args;

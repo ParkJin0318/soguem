@@ -9,7 +9,7 @@ import { OnboardingChat, ONBOARDING_MODEL } from "../../app/onboarding/chat.ts";
 import { chmodSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { GateHooks, McpHttpEndpoints, type SessionListener } from "../../../drivers/index.ts";
+import { GateHooks, McpHttpEndpoints, type SessionListener } from "@parkjin/agent-drivers";
 import { isAgentKind, type AgentKind, type SessionUpdate } from "../../../shared/session/agent-protocol.ts";
 import { SESSION_GATE_ENV } from "../../../tools/src/app/protocol.ts";
 

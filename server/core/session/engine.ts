@@ -5,17 +5,17 @@ import { SESSION_MODE, agentLabel, canonicalModeID, configByCategory, type Agent
 import { runningBackgroundCount } from "../../../shared/session/background-work.ts";
 import { phaseDisplayName, type LiveSessionPhase } from "../../../shared/session/conversation-presentation.ts";
 import {
-  GateHooks, LiveSessionController, McpHttpEndpoints, ModelCatalog, probeAgentOptions, probePlanUsage, wireSession,
-  type AgentConnection, type AgentDefinition, type AgentOptions, type AgentRunResult, type AgentSessionSpec, type Agents, type CarriedConversation,
-  type SessionClaims, type SessionOpen, type SessionPreferences,
-} from "../../../drivers/index.ts";
+  GateHooks, McpHttpEndpoints, ModelCatalog, probeAgentOptions, probePlanUsage, wireSession,
+  type AgentConnection, type AgentDefinition, type AgentOptions, type AgentRunResult, type AgentSessionSpec, type Agents, type SessionClaims, type SessionOpen,
+  type SessionPreferences,
+} from "@parkjin/agent-drivers";
 import type { EarlierSession } from "../../../shared/session/handoff.ts";
 import { newConversationItem } from "../../../shared/session/conversation-model.ts";
 import type { PlanUsage } from "../../../shared/session/plan-usage.ts";
 import type { CardSection, SessionCardName } from "../../../shared/session/command-card.ts";
 import { parseModelKey, type ModelRef } from "../../../shared/session/agent-models.ts";
 import type { IntegrationSettings } from "../../../shared/models/integration-settings.ts";
-import { EXECUTABLE_SETTING, agentExecutablesKey, followLocalModelURL, headlessRunner, serverAgents } from "../engine/agents.ts";
+import { EXECUTABLE_SETTING, agentExecutablesKey, followLocalModelURL, gateCommandFor, headlessRunner, serverAgents } from "../engine/agents.ts";
 import { sessionModelMenu } from "./model-menu.ts";
 import { FileMention, FileMentionIndex } from "../engine/history/session-history.ts";
 import type { TerminalLaunchTarget } from "../../../shared/session/launch-target.ts";
@@ -65,6 +65,7 @@ import { SessionShellContext, resolveExecutable as realResolveExecutable } from 
 import { QUIT_RESUME, SleepWatch, pickInterrupted, type InterruptedTurn, type SleepWatchInit, type SleepWatchTarget } from "./auto-continue.ts";
 import { serverCliPath, supportDirectory } from "../data/paths.ts";
 import { t } from "../../../shared/i18n.ts";
+import { LiveSessionController, type CarriedConversation } from "./live-session-controller.ts";
 
 export const SESSION_ENGINE = "sessionEngine";
 
@@ -762,7 +763,7 @@ export class SessionEngine implements AppModule {
     };
     let controller: LiveSessionController | undefined;
     const wiring = wireSession({
-      key: id, env, servers: merged.mcpServers, endpoints: this.mcp, resolveExecutable: this.resolveExecutable,
+      key: id, servers: merged.mcpServers, endpoints: this.mcp, gateCommand: gateCommandFor(env, this.resolveExecutable),
       gate: {
         judge: (call) => runGates(merged.gates, call),
         asked: (call, reason) => controller?.noteGuard(call.toolName, typeof call.input.command === "string" ? call.input.command : undefined, reason),

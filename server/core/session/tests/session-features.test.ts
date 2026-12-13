@@ -2,16 +2,14 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { claudeAgent } from "../claude/agent.ts";
-import { AgentError, AgentUnsupported } from "../connection/errors.ts";
-import type { SessionAbilities } from "../connection/connection.ts";
-import type { AgentRunRequest, AgentRunResult, AgentRunner } from "../run/agent-runner.ts";
-import { FEATURE_EMULATIONS, SESSION_FEATURES, TASK_OUTPUT_TAIL, branchCarry, branchPlan, featureFidelity, humanTurnPoint } from "../session/features.ts";
-import { LiveSessionController, type LiveSessionControllerInit } from "../session/live-session-controller.ts";
-import { SessionClaims } from "../session/session-claims.ts";
-import { newConversationItem, newConversationModel } from "../../shared/session/conversation-model.ts";
-import { NO_SESSION_ABILITIES } from "../connection/connection.ts";
-import { FakeAgent, until } from "./fake-agent.ts";
+import {
+  AgentError, AgentUnsupported, NO_SESSION_ABILITIES, SessionClaims, claudeAgent,
+  type AgentRunRequest, type AgentRunResult, type AgentRunner, type SessionAbilities,
+} from "@parkjin/agent-drivers";
+import { FakeAgent, until } from "@parkjin/agent-drivers/testing";
+import { newConversationItem, newConversationModel } from "../../../../shared/session/conversation-model.ts";
+import { FEATURE_EMULATIONS, SESSION_FEATURES, TASK_OUTPUT_TAIL, branchCarry, branchPlan, featureFidelity, humanTurnPoint } from "../features.ts";
+import { LiveSessionController, type LiveSessionControllerInit } from "../live-session-controller.ts";
 
 function controller(agent: FakeAgent, extra: Partial<LiveSessionControllerInit> = {}): LiveSessionController {
   return new LiveSessionController({

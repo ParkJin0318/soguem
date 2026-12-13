@@ -1,5 +1,5 @@
 import type { SummaryRunRequest, SummaryRunResult, SummaryRunning } from "../summary-runner.ts";
-import type { AgentRunPlan, AgentRunner } from "../../../../drivers/index.ts";
+import type { AgentRunPlan, AgentRunner } from "@parkjin/agent-drivers";
 import { headlessRunner } from "../../../core/engine/agents.ts";
 
 export function summaryPlan(request: SummaryRunRequest): AgentRunPlan {

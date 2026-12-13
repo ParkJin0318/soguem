@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import type { TokenEvent, TokenLedgerFile, TokenLedgers } from "../../../drivers/index.ts";
+import type { TokenEvent, TokenLedgerFile, TokenLedgers } from "@parkjin/agent-drivers";
 import type { LocalStore } from "../../core/data/local-store.ts";
 import { errorMessage } from "../../../shared/strings.ts";
 import { localDayStamp } from "../../../shared/time-text.ts";

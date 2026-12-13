@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { probePlanUsage, type AgentDefinition, type Agents } from "../../../drivers/index.ts";
+import { probePlanUsage, type AgentDefinition, type Agents } from "@parkjin/agent-drivers";
 import { USAGE_INTENTS, USAGE_RANGES, USAGE_TOPIC, type UsageActivityValue, type UsagePlanValue, type UsageRange, type UsageStateValue, type UsageTokensValue } from "../../../shared/protocol/usage.ts";
 import { subscriptionLabel, type PlanUsage } from "../../../shared/session/plan-usage.ts";
 import { errorMessage } from "../../../shared/strings.ts";

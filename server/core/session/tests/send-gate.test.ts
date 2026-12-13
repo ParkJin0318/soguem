@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { GateHooks } from "../../../../drivers/index.ts";
+import { GateHooks } from "@parkjin/agent-drivers";
 import { runGates } from "../extensions.ts";
 import { sendGate } from "../send-gate.ts";
 

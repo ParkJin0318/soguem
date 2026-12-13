@@ -2,16 +2,19 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFile
 import { homedir } from "node:os";
 import { join } from "node:path";
 import {
-  createAgents, createToolServer, GateHooks, HeadlessRunner, LiveSessionController, McpHttpEndpoints, MCP_PATH, probeAgentOptions, probePlanUsage, SessionClaims,
-  SESSION_FEATURES, tool, toolText, wireSession,
+  createAgents, createToolServer, GateHooks, HeadlessRunner, McpHttpEndpoints, MCP_PATH, probeAgentOptions, probePlanUsage, SessionClaims, tool, toolText,
+  wireSession,
   type AgentDefinition, type AgentSessionSpec, type SessionListener, type SessionOpen,
-} from "../../drivers/index.ts";
+} from "@parkjin/agent-drivers";
 import { z } from "zod";
 import { AGENT_KINDS, optionOf, SESSION_MODE, isAgentKind, type AgentKind, type PermissionDecision, type PermissionRequest } from "../../shared/session/agent-protocol.ts";
 import type { ConversationItem } from "../../shared/session/conversation-model.ts";
 import { lastPathComponent } from "../../shared/strings.ts";
 import { ToolPresentation } from "../../shared/session/tool-presentation.ts";
 import { SESSION_GATE_ENV } from "../../tools/src/app/protocol.ts";
+import { LiveSessionController } from "../core/session/live-session-controller.ts";
+import { SESSION_FEATURES } from "../core/session/features.ts";
+import { gateCommandFor } from "../core/engine/agents.ts";
 
 const [folder, ...flags] = process.argv.slice(2);
 if (folder === undefined) {
@@ -199,7 +202,7 @@ async function advanced(kind: AgentKind, definition: AgentDefinition, base: Agen
   let gateCalls = 0;
   const echoed: string[] = [];
   const wiring = wireSession({
-    key, env,
+    key, gateCommand: gateCommandFor(env),
     servers: [createToolServer({
       name: "parity",
       tools: [tool("echo", "Echo the given text back. Use when asked to call the parity echo tool.", { text: z.string() }, async ({ text }) => {
@@ -537,7 +540,7 @@ async function run(kind: AgentKind): Promise<Trace> {
 
   if (PART !== "basic") await advanced(kind, definition, spec, same, noted);
 
-  const runner = new HeadlessRunner({ agents, hostEnvironment: (runID) => ({ [SESSION_GATE_ENV]: runID, SOGUEM_CLI_BIN: cliShim }) });
+  const runner = new HeadlessRunner({ agents, hostEnvironment: (runID) => ({ [SESSION_GATE_ENV]: runID, SOGUEM_CLI_BIN: cliShim }), gateCommand: (env) => gateCommandFor(env) });
   const plain = await runner.run({
     runID: `parity-run-${kind}-${Date.now()}`, executable, cwd, timeout: 180,
     plan: { agent: kind, prompt: "Reply with exactly: RUN-OK", model: MODELS[kind], pluginDirs: [], addDirs: [] },

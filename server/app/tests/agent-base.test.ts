@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import type { AgentOptions } from "../../../drivers/index.ts";
+import type { AgentOptions } from "@parkjin/agent-drivers";
 import { INTEGRATION_SETTINGS_ID, newIntegrationSettings, type IntegrationSettings } from "../../../shared/models/integration-settings.ts";
 import type { IntentHandler } from "../../../shared/protocol/daemon.ts";
 import type { AgentKind } from "../../../shared/session/agent-protocol.ts";

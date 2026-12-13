@@ -1,3 +1,5 @@
+import { setTranslator } from "@parkjin/agent-drivers/protocol/i18n";
+
 export const LOCALES = ["en", "ko"] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -143,3 +145,5 @@ export function format(text: string, params: Params): string {
   }
   return out + text.slice(at);
 }
+
+setTranslator({ t, intlLocale });

@@ -1,7 +1,7 @@
 import { MODULE_CATALOG } from "../../../shared/catalog.ts";
 import { catalogReference, type A2UICatalog } from "../../../shared/genui/a2ui/catalog.ts";
 import type { A2UIAction } from "../../../shared/genui/a2ui/messages.ts";
-import { promptAsset, renderPrompt } from "../../../drivers/index.ts";
+import { promptAsset, renderPrompt } from "@parkjin/agent-drivers";
 import actionText from "./prompts/onboarding-action.md" with { type: "text" };
 import contractText from "./prompts/onboarding-contract.md" with { type: "text" };
 import kickoffText from "./prompts/onboarding-kickoff.md" with { type: "text" };

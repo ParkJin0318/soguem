@@ -1,4 +1,4 @@
-import type { AgentDefinition, AgentRoots } from "../../../drivers/index.ts";
+import type { AgentDefinition, AgentRoots } from "@parkjin/agent-drivers";
 import { settingsValue } from "./settings-files.ts";
 
 export type ThinkingDisplay = "summarized" | "omitted";

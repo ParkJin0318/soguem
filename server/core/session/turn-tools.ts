@@ -1,4 +1,4 @@
-import { createToolServer, tool, toolText, type AppToolServer } from "../../../drivers/index.ts";
+import { createToolServer, tool, toolText, type AppToolServer } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import type { JSONValue } from "../../../shared/session/json-value.ts";
 import type { TaskEntry } from "../../../shared/session/task-entry.ts";

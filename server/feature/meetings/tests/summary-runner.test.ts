@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { EngineSummaryRunner, summaryPlan } from "../app/summary-runner.ts";
-import type { AgentRunRequest, AgentRunner } from "../../../../drivers/index.ts";
+import type { AgentRunRequest, AgentRunner } from "@parkjin/agent-drivers";
 import { AgentSummarizer, newSummarizerConfiguration } from "../agent-summarizer.ts";
 
 const configuration = newSummarizerConfiguration({ executable: "/usr/local/bin/claude", workingDirectory: "/tmp/support" });

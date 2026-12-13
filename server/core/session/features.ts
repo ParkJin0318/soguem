@@ -1,9 +1,8 @@
 import { closeSync, openSync, readSync, statSync } from "node:fs";
-import type { ConversationItem, ConversationModel } from "../../shared/session/conversation-model.ts";
-import { conversationHandoff, type ConversationHandoff } from "../../shared/session/handoff.ts";
-import type { ForkPoint, SessionAbilities, SessionOpen, TaskOutput } from "../connection/connection.ts";
-import { AgentError } from "../connection/errors.ts";
-import { t } from "../../shared/i18n.ts";
+import type { ConversationItem, ConversationModel } from "../../../shared/session/conversation-model.ts";
+import { conversationHandoff, type ConversationHandoff } from "../../../shared/session/handoff.ts";
+import { AgentError, type ForkPoint, type SessionAbilities, type SessionOpen, type TaskOutput } from "@parkjin/agent-drivers";
+import { t } from "../../../shared/i18n.ts";
 
 export type Fidelity = "native" | "emulated" | "unavailable";
 

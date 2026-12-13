@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { AgentSummarizer, SummarizerError, newSummarizerConfiguration } from "../agent-summarizer.ts";
 import type { SummaryRunRequest, SummaryRunResult, SummaryRunning } from "../summary-runner.ts";
-import { AgentRunError } from "../../../../drivers/index.ts";
+import { AgentRunError } from "@parkjin/agent-drivers";
 import { ProcessError } from "../../../core/data/process-runner.ts";
 
 const ok = (result: Partial<SummaryRunResult>): SummaryRunResult => ({ text: "", exitCode: 0, stderr: "", ...result });

@@ -1,7 +1,7 @@
-import type { GateCall, GateDecision, AppToolServer } from "../../../drivers/index.ts";
+import type { GateCall, GateDecision, AppToolServer } from "@parkjin/agent-drivers";
 import { t } from "../../../shared/i18n.ts";
 
-export type { GateCall, GateDecision } from "../../../drivers/index.ts";
+export type { GateCall, GateDecision } from "@parkjin/agent-drivers";
 
 export interface SessionExtensionContext {
   sessionID?: string;

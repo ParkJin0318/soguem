@@ -1,4 +1,4 @@
-import { liveAgySessions, type AgyExternalSession } from "../../../drivers/index.ts";
+import { liveAgySessions, type AgyExternalSession } from "@parkjin/agent-drivers";
 import type { ExternalSessionRow, RegistryState } from "../../../shared/protocol/sessions.ts";
 import type { ClaudeSessionRecord } from "../../../shared/session/claude-sessions.ts";
 import { errorMessage } from "../../../shared/strings.ts";

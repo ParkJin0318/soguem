@@ -1,39 +1,34 @@
-import { newID } from "../../shared/time.ts";
+import { newID } from "../../../shared/time.ts";
 import {
   configByCategory,
   type AgentKind, type ImageAttachment, type PeerOrigin, type PermissionDecision, type PromptOrigin, type SessionMode, type SessionUpdate,
-} from "../../shared/session/agent-protocol.ts";
-import { splitAttachments, composeAttachments } from "../../shared/session/attachments.ts";
-import { stopBackgroundDisplay, stopBackgroundPrompt } from "../../shared/session/background-task.ts";
-import type { CommandCard } from "../../shared/session/command-card.ts";
+} from "../../../shared/session/agent-protocol.ts";
+import { splitAttachments, composeAttachments } from "../../../shared/session/attachments.ts";
+import { stopBackgroundDisplay, stopBackgroundPrompt } from "../../../shared/session/background-task.ts";
+import type { CommandCard } from "../../../shared/session/command-card.ts";
 import {
   cloneModel, hasExited, hasOwnUserTurn, mergedQueued, newConversationModel, newQueuedMessage,
   type ConversationItem, type ConversationModel, type LiveSessionStatus, type Notice, type QueuedMessage, type StoredImage, type ToolCall,
-} from "../../shared/session/conversation-model.ts";
-import { ConversationReducer, type ConversationEvent } from "../../shared/session/conversation-reducer.ts";
-import type { JSONValue } from "../../shared/session/json-value.ts";
-import { denialFeedbackPrompt, type PendingInteraction } from "../../shared/session/pending-interaction.ts";
-import type { McpAction, McpServerState } from "../../shared/session/session-panel.ts";
-import { sideQuestionPrompt } from "../../shared/session/side-question.ts";
-import { trimWhitespacesAndNewlines } from "../../shared/strings.ts";
-import { t } from "../../shared/i18n.ts";
-import type { AgentDefinition, AgentSessionSpec } from "../agents/agent.ts";
-import { versionSection } from "../agents/versions.ts";
-import type {
-  AgentConnection, AgentInspectTopic, AgentMcpControl, FileRewind, ForkPoint, InspectSection, McpSignIn, PromptInput, ReloadOutcome, SessionAbilities, SessionClose,
-  SessionOpen, TaskOutput,
-} from "../connection/connection.ts";
-import { AgentError, AgentUnsupported, agentErrorCode, connectionErrorText } from "../connection/errors.ts";
-import type { AgentRunner } from "../run/agent-runner.ts";
-import { AgentSession, type PromptSettle, type SessionEvent, type SessionPreferences } from "./agent-session.ts";
+} from "../../../shared/session/conversation-model.ts";
+import { ConversationReducer, type ConversationEvent } from "../../../shared/session/conversation-reducer.ts";
+import type { JSONValue } from "../../../shared/session/json-value.ts";
+import { denialFeedbackPrompt, type PendingInteraction } from "../../../shared/session/pending-interaction.ts";
+import type { McpAction, McpServerState } from "../../../shared/session/session-panel.ts";
+import { sideQuestionPrompt } from "../../../shared/session/side-question.ts";
+import { trimWhitespacesAndNewlines } from "../../../shared/strings.ts";
+import { t } from "../../../shared/i18n.ts";
+import {
+  AgentError, AgentSession, AgentUnsupported, LiveSessionStartError, SessionClaims, agentErrorCode, connectionErrorText, versionSection,
+  type AgentConnection, type AgentDefinition, type AgentInspectTopic, type AgentMcpControl, type AgentRunner, type AgentSessionSpec, type FileRewind,
+  type ForkPoint, type InspectSection, type McpSignIn, type PromptInput, type PromptSettle, type ReloadOutcome, type SessionAbilities, type SessionClose,
+  type SessionEvent, type SessionOpen, type SessionPreferences, type SessionServerSwitch, type TaskOutput,
+} from "@parkjin/agent-drivers";
 import {
   branchCarry, branchPlan, featureFidelity, humanTurnPoint, isAppTrackedTask, outputFileTail, outputTail,
   type Branch, type BranchPlan, type Fidelity, type SessionFeature,
 } from "./features.ts";
-import { LiveSessionStartError, SessionClaims } from "./session-claims.ts";
-import type { SessionServerSwitch } from "./wiring.ts";
 
-export type { PromptOutcome, PromptSettle, SessionPreferences } from "./agent-session.ts";
+export type { PromptOutcome, PromptSettle, SessionPreferences } from "@parkjin/agent-drivers";
 
 const sleep = (seconds: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 

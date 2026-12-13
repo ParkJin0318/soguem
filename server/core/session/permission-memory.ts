@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { LocalStore } from "../data/local-store.ts";
 import { mainRepositoryRoot } from "../data/repository-root.ts";
-import type { CatalogEntry } from "../../../drivers/index.ts";
+import type { CatalogEntry } from "@parkjin/agent-drivers";
 import { AGENT_KINDS, LEGACY_AGENT_KIND, SESSION_MODE, canonicalModeID, type AgentKind } from "../../../shared/session/agent-protocol.ts";
 import type { TerminalLaunchTarget } from "../../../shared/session/launch-target.ts";
 import { now } from "../../../shared/time.ts";

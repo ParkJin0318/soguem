@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { AppHost, AppModule } from "../../core/host/host.ts";
 import { ShellProcessRunner } from "../../core/data/process-runner.ts";
-import { promptAsset, renderPrompt } from "../../../drivers/index.ts";
+import { promptAsset, renderPrompt } from "@parkjin/agent-drivers";
 import type { SessionEngine } from "../../core/session/engine.ts";
 import type { SessionContribution, SessionExtension, SessionExtensionContext } from "../../core/session/extensions.ts";
 import { BROWSER_SCREEN_STREAM, browserAddress } from "../../../shared/protocol/browser.ts";

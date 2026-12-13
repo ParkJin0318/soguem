@@ -7,8 +7,8 @@ export interface LayerViolation {
   to: string;
 }
 
-const SIDES = ["shared", "server", "client", "tools", "drivers"] as const;
-export const DRIVERS_ENTRY = "drivers/index.ts";
+const SIDES = ["shared", "server", "client", "tools"] as const;
+export const DRIVERS_PACKAGE = "@parkjin/agent-drivers";
 const ROOTS = [...SIDES, "addons"] as const;
 export const ADDON_JOINTS: readonly string[] = ["shared/catalog.ts", "server/app/modules.ts", "client/app/addons.ts", "tools/src/registry.ts"];
 const ADDON_PARTS: Readonly<Record<string, string>> = {
@@ -31,7 +31,7 @@ function walk(directory: string, out: string[] = []): string[] {
   return out;
 }
 
-type Runtime = "server" | "ui" | "shell" | "tools" | "pure" | "drivers";
+type Runtime = "server" | "ui" | "shell" | "tools" | "pure";
 
 interface Place {
   side: string;
@@ -52,7 +52,6 @@ function place(raw: string): Place {
   const [side = "", layer = "", part = ""] = path.split("/");
   if (side === "shared") return { side, layer: "shared", part: layer, runtime: "pure" };
   if (side === "tools") return { side, layer: "tools", part: layer, runtime: "tools" };
-  if (side === "drivers") return { side, layer: "drivers", part: layer, runtime: "drivers" };
   const runtime: Runtime = side === "server" ? "server" : layer === "shell" ? "shell" : "ui";
   return { side, layer, part: part.replace(/\.tsx?$/, ""), runtime };
 }
@@ -73,7 +72,16 @@ export function layerViolations(repoRoot: string): LayerViolation[] {
         const specifier = match[2] ?? match[4] ?? "";
         const fail = (rule: string, to = specifier) => out.push({ rule, from, to });
         if (!specifier.startsWith(".")) {
-          if (a.runtime === "pure" && specifier !== "zod") fail("shared 는 zod 밖의 패키지를 가져오지 않는다");
+          if (specifier === DRIVERS_PACKAGE || specifier.startsWith(`${DRIVERS_PACKAGE}/`)) {
+            const sub = specifier.slice(DRIVERS_PACKAGE.length);
+            if (a.side === "shared") {
+              if (!/^\/(protocol|locales)\//.test(sub)) fail("shared 는 drivers 의 계약(protocol)과 카탈로그만 본다");
+            } else if (a.side !== "server") fail("drivers 는 서버와 shared 만 부른다");
+            else if (sub !== "") fail("서버는 drivers 를 입구로만 가져온다 — 계약은 shared 를 거친다");
+            else if (a.layer === "core" && SERVER_CORE_FLOOR.includes(a.part)) fail(`server/core/${a.part} 는 drivers 를 보지 않는다`);
+            continue;
+          }
+          if (a.runtime === "pure" && specifier !== "zod") fail("shared 는 zod 와 drivers 의 계약 밖의 패키지를 가져오지 않는다");
           continue;
         }
         if (/\.(css|json)$/.test(specifier)) continue;
@@ -91,14 +99,6 @@ export function layerViolations(repoRoot: string): LayerViolation[] {
           continue;
         }
         if (a.side === "tools") { fail("tools 는 tools 와 shared 만 본다", to); continue; }
-        if (b.side === "drivers") {
-          if (a.side === "drivers") continue;
-          if (a.side !== "server") fail("drivers 는 서버만 부른다", to);
-          else if (to !== DRIVERS_ENTRY) fail("drivers 는 입구(index.ts)로만 가져온다", to);
-          else if (a.layer === "core" && SERVER_CORE_FLOOR.includes(a.part)) fail(`server/core/${a.part} 는 drivers 를 보지 않는다`, to);
-          continue;
-        }
-        if (a.side === "drivers") { fail("drivers 는 drivers 와 shared 만 본다", to); continue; }
         if (a.side !== b.side) { fail(`${a.side} 가 ${b.side as Side} 를 본다`, to); continue; }
         const ra = RANK[a.layer], rb = RANK[b.layer];
         if (ra === undefined || rb === undefined) { fail("층 폴더 밖을 본다", to); continue; }

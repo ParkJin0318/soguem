@@ -1,4 +1,4 @@
-import { createToolServer, tool, toolText, type AppTool, type AppToolServer } from "../../../drivers/index.ts";
+import { createToolServer, tool, toolText, type AppTool, type AppToolServer } from "@parkjin/agent-drivers";
 import { z } from "zod";
 import type { SessionExtension, SessionExtensionContext } from "../../core/session/extensions.ts";
 import {

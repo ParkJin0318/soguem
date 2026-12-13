@@ -24,14 +24,15 @@ import { newConversationItem, USER_SHELL_TOOL, type ConversationItem } from "../
 import { QUIT_CONTINUATION, SLEEP_CONTINUATION } from "../../../../shared/session/auto-continuation.ts";
 import { isPermissionPending } from "../../../../shared/session/pending-interaction.ts";
 import type { JSONObject, JSONValue } from "../../../../shared/session/json-value.ts";
-import { SessionClaims, type AgentSessionSpec } from "../../../../drivers/index.ts";
+import { SessionClaims, type AgentSessionSpec } from "@parkjin/agent-drivers";
 import { newIntegrationSettings } from "../../../../shared/models/integration-settings.ts";
 import { LocalStore } from "../../../core/data/local-store.ts";
 import { ShellProcessRunner, type ProcessRunning } from "../../../core/data/process-runner.ts";
 import { compactLanguageContext } from "../../../core/session/compact-language.ts";
-import { FakeAgent, until, type FakeAgentInit, type FakeUpdate, type PromptScript } from "../../../../drivers/tests/fake-agent.ts";
-import { planner, ranCommand, toolStep, userInput, writeAgyConversation } from "../../../../drivers/tests/fake-agy-conversation.ts";
-import { callHttpTool, mcpRequest } from "../../../../drivers/tests/mcp-call.ts";
+import {
+  FakeAgent, until, planner, ranCommand, toolStep, userInput, writeAgyConversation, callHttpTool, mcpRequest,
+  type FakeAgentInit, type FakeUpdate, type PromptScript,
+} from "@parkjin/agent-drivers/testing";
 import { SERVER_SESSION_ENV, SESSION_GATE_ENV } from "../../../../tools/src/app/protocol.ts";
 import { peerSessions } from "../peers.ts";
 import type { SpawnedTaskRecord } from "../spawn-tasks.ts";
@@ -2075,7 +2076,7 @@ describe("세션 탭 — 그 밖의 의도", () => {
       writeFileSync(serverCliPath(), "#!/bin/sh\n");
       await openTab(world);
       expect(world.specs.at(-1)!.env.SOGUEM_CLI_BIN).toBe(join(home, "server", "bin", "soguem"));
-      expect(world.specs.at(-1)!.gateCommand).toBe(`'${join(home, "server", "bin", "soguem")}'`);
+      expect(world.specs.at(-1)!.gateCommand?.("agy")).toBe(`'${join(home, "server", "bin", "soguem")}' session hook pre-tool-use --agent agy`);
     } finally {
       if (saved === undefined) delete process.env.SOGUEM_HOME;
       else process.env.SOGUEM_HOME = saved;

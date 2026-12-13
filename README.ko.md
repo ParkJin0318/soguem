@@ -57,7 +57,7 @@
 
 - **상태는 서버 하나가 갖는다.** `soguem-server` 는 launchd 에이전트로 뜨는 Bun 데몬이고, 모든 것을 번들 PostgreSQL(pgvector·pg_textsearch)에 둔다. 앱을 꺼도 남고, 내려가 있으면 CLI 가 깨운다.
 - **화면은 모두 클라이언트다.** 맥 창은 로컬 WebSocket 으로 gateway 의 토픽(state·event·intent)을 구독한다. PWA 는 같은 프로토콜을 47615 포트의 별도 리스너로 쓰고 이 리스너는 tailnet 안에만 열린다. CLI 는 로컬 HTTP 로 서버를 부른다.
-- **에이전트는 드라이버 뒤에 있다.** `drivers/claude` 는 `claude` CLI 를 stdio 위 stream-json 으로, `drivers/agy` 는 `agy acp` 를 띄운다. `drivers/` 밖의 코드는 상대가 어느 에이전트인지 모른다.
+- **에이전트는 드라이버 뒤에 있다.** 드라이버는 따로 떨어진 패키지 [`@parkjin/agent-drivers`](https://github.com/ParkJin0318/agent-drivers) 에 있다. 그 안의 `claude/` 는 `claude` CLI 를 stdio 위 stream-json 으로, `agy/` 는 `agy acp` 를 띄운다. 이 레포의 코드는 상대가 어느 에이전트인지 모른다.
 - **기능은 모듈이다.** 탭 하나가 모듈 하나이고 서버쪽(`server/feature/<id>`)과 화면쪽(`client/feature/<id>`)이 짝을 이룬다. 목록은 [`shared/catalog.ts`](shared/catalog.ts).
 - **모델은 맥에서 돈다.** 임베딩·재순위는 llama.cpp, 전사는 mlx-whisper, 화자 분리는 sherpa-onnx, 미팅 오디오 캡처는 Swift 헬퍼가 맡는다.
 
@@ -122,8 +122,8 @@ soguem remote pair                              # 여섯 자리 연결 코드, 1
 ## 보안과 개인정보
 
 - **에이전트 권한.** Claude Code 세션은 `--allow-dangerously-skip-permissions` 를 붙여 띄운다. 그래서 터미널에서 그 플래그를 줄 때처럼 모드 고르기에 권한 건너뛰기(Bypass Permissions)가 보인다. soguem 이 스스로 켜지는 않는다.
-- **문서에 없는 Claude Code 인터페이스.** 드라이버는 문서에 있는 stream-json 플래그 말고도 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`·`CLAUDE_CODE_ARTIFACT` 를 켜고, effort·fast mode·ultracode 를 `apply_flag_settings` 제어 요청으로 바꾼다([`drivers/claude/`](drivers/claude/)). 공개 API 가 아니라서 Claude Code 업데이트로 바뀌거나 깨질 수 있다.
-- **문서에 없는 Antigravity 인터페이스.** 드라이버는 stdio 로 붙는 `agy acp` 말고도 `127.0.0.1` 의 Antigravity 내부 서비스 `exa.language_server_pb.LanguageServerService` 를 직접 부른다. 단계 진행 받기, 피드백을 붙인 단계 거절, 갈라 열기(`/fork`), 되감기(`/rewind`), 곁가지 질문(`/btw`), 단계 취소, 이름 바꾸기, 요금제 한도, MCP 서버 제어가 이 길로 간다. `agy` 를 띄울 때 `ANTIGRAVITY_SERVER_CSRF_TOKEN` 에 드라이버가 만든 토큰을 넣고, 서버의 포트는 `~/.gemini/antigravity-cli/log` 의 agy 로그에서 찾는다([`drivers/agy/language-server.ts`](drivers/agy/language-server.ts)). 갈라 열기·되감기·곁가지 질문은 임시 대화를 만들어 쓰고 끝나면 지운다. 앱이 열었지만 프롬프트를 한 번도 보내지 않은 세션도 지운다. 세션을 다시 그릴 때는 `~/.gemini/antigravity-cli` 의 SQLite 데이터베이스를 읽기 전용으로 열고 그 안의 protobuf 기록을 필드 번호로 푼다([`drivers/agy/conversation-db.ts`](drivers/agy/conversation-db.ts)). 모두 공개 API 가 아니라서 Antigravity 업데이트로 바뀌거나 깨질 수 있다.
+- **문서에 없는 Claude Code 인터페이스.** 드라이버는 문서에 있는 stream-json 플래그 말고도 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`·`CLAUDE_CODE_ARTIFACT` 를 켜고, effort·fast mode·ultracode 를 `apply_flag_settings` 제어 요청으로 바꾼다([`agent-drivers/claude/`](https://github.com/ParkJin0318/agent-drivers/tree/main/claude)). 공개 API 가 아니라서 Claude Code 업데이트로 바뀌거나 깨질 수 있다.
+- **문서에 없는 Antigravity 인터페이스.** 드라이버는 stdio 로 붙는 `agy acp` 말고도 `127.0.0.1` 의 Antigravity 내부 서비스 `exa.language_server_pb.LanguageServerService` 를 직접 부른다. 단계 진행 받기, 피드백을 붙인 단계 거절, 갈라 열기(`/fork`), 되감기(`/rewind`), 곁가지 질문(`/btw`), 단계 취소, 이름 바꾸기, 요금제 한도, MCP 서버 제어가 이 길로 간다. `agy` 를 띄울 때 `ANTIGRAVITY_SERVER_CSRF_TOKEN` 에 드라이버가 만든 토큰을 넣고, 서버의 포트는 `~/.gemini/antigravity-cli/log` 의 agy 로그에서 찾는다([`agent-drivers/agy/language-server.ts`](https://github.com/ParkJin0318/agent-drivers/blob/main/agy/language-server.ts)). 갈라 열기·되감기·곁가지 질문은 임시 대화를 만들어 쓰고 끝나면 지운다. 앱이 열었지만 프롬프트를 한 번도 보내지 않은 세션도 지운다. 세션을 다시 그릴 때는 `~/.gemini/antigravity-cli` 의 SQLite 데이터베이스를 읽기 전용으로 열고 그 안의 protobuf 기록을 필드 번호로 푼다([`agent-drivers/agy/conversation-db.ts`](https://github.com/ParkJin0318/agent-drivers/blob/main/agy/conversation-db.ts)). 모두 공개 API 가 아니라서 Antigravity 업데이트로 바뀌거나 깨질 수 있다.
 - **앱 밖의 파일.** 세션 목록·이어 열기·사용량을 위해 `~/.claude/projects` 의 Claude Code transcript 와 `~/.gemini/antigravity-cli` 의 Antigravity 데이터를 읽는다. Claude Code 의 파일에 쓰는 곳도 있다. 세션 이름을 바꾸면 그 transcript 에 `custom-title` 줄을 덧붙이고, 앱에서 보낸 프롬프트는 터미널 기록에도 보이도록 `~/.claude/history.jsonl` 에 더하며(긴 붙여넣기는 `~/.claude/paste-cache`), `/vim`·`/keybindings` 는 CLI 와 같은 설정 파일을 고친다.
 - **폰 원격.** PWA 리스너는 `127.0.0.1:47615` 에만 붙고, 다른 기기는 `tailscale serve` 로만 닿는다. 허용한 tailnet 로그인과 페어링 쿠키가 있어야 들어오고, Tailscale Funnel 이 켜져 있으면 tailnet 으로 들어온 요청을 막는다.
 - **코드 서명.** `scripts/make-signing-identity.sh` 는 자체 서명 인증서 `soguem-dev` 를 만들어 login 키체인에 코드 서명 용도로만 신뢰 등록한다. 릴리스 빌드는 Apple Developer ID 가 아닌 자체 서명 인증서 `soguem-release` 로 서명하고 공증(notarization)을 받지 않아서, `scripts/install-release.sh` 가 quarantine 표식을 직접 지운다. 첫 설치는 레포가 게시한 빌드를 그대로 믿는다. 그 뒤로 업데이터는 체크섬이 릴리스 명세와 맞고 서명이 설치본과 같은 빌드만 받는다.
@@ -152,7 +152,6 @@ bun run build:pwa                        # 폰 PWA
 | 경로 | 담는 것 |
 |---|---|
 | `server/` | 데몬. `app/` 기동, `core/` 공용 기계, `feature/<id>/` 모듈 하나씩, `packs/` 스킬 팩 |
-| `drivers/` | 특정 에이전트를 아는 유일한 코드(`claude/`, `agy/`) |
 | `client/app/` | 맥 화면(React 19, Vite, Tailwind 4) |
 | `client/shell/` | Electron 메인 프로세스: 창·알림·미팅 위젯·서버 연결 |
 | `client/pwa/` | 아이폰·아이패드 PWA |

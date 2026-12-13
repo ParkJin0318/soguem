@@ -4,8 +4,8 @@ import { optionOf, type AgentKind, type SessionUpdate } from "../../../shared/se
 import {
   AgentAuthRequired, AgentSession, AgentUnsupported, SessionClaims, connectionErrorText, createToolServer, tool, toolText, wireSession,
   type AgentConnection, type AgentDefinition, type AgentSessionSpec, type AppToolServer, type SessionListener,
-} from "../../../drivers/index.ts";
-import { serverAgents } from "../../core/engine/agents.ts";
+} from "@parkjin/agent-drivers";
+import { gateCommandFor, serverAgents } from "../../core/engine/agents.ts";
 import { resolveExecutable } from "../../core/session/shell-environment.ts";
 import { serverCliPath, supportDirectory } from "../../core/data/paths.ts";
 import { SESSION_GATE_ENV } from "../../../tools/src/app/protocol.ts";
@@ -330,7 +330,7 @@ export class OnboardingChat {
       ...(launch.environment.SOGUEM_CLI_BIN || !existsSync(cli) ? {} : { SOGUEM_CLI_BIN: cli }),
     };
     const wiring = wireSession({
-      key, env, servers, resolveExecutable,
+      key, servers, gateCommand: gateCommandFor(env, resolveExecutable),
       gate: {
         judge: (call) => (ALLOWED_TOOLS.includes(call.toolName) ? undefined
           : { kind: "deny", reason: "온보딩 대화에는 이 도구가 없습니다. render 로 화면을 띄웁니다." }),

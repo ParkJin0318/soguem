@@ -8,7 +8,7 @@ import {
   INTEGRATION_SETTINGS_ID, integrationSettingsSchema, newIntegrationSettings, type IntegrationSettings,
 } from "../../../shared/models/integration-settings.ts";
 import type { LocalStore } from "../data/local-store.ts";
-import { McpHttpEndpoints, MCP_PATH } from "../../../drivers/index.ts";
+import { McpHttpEndpoints, MCP_PATH } from "@parkjin/agent-drivers";
 import type { AssembleInput, BaseServices } from "./services.ts";
 import { MODULE_CATALOG, resolveModules, type ModuleID } from "../../../shared/catalog.ts";
 import { visibleSidebar } from "../../../shared/sidebar.ts";

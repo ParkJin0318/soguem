@@ -1,10 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { claudeAgent } from "../claude/agent.ts";
-import { decodeTask } from "../claude/messages.ts";
-import { LiveSessionController, promptInput } from "../session/live-session-controller.ts";
-import { SessionClaims } from "../session/session-claims.ts";
-import type { ConversationModel } from "../../shared/session/conversation-model.ts";
-import { FakeAgent, until } from "./fake-agent.ts";
+import { SessionClaims, claudeAgent } from "@parkjin/agent-drivers";
+import { FakeAgent, until } from "@parkjin/agent-drivers/testing";
+import type { BackgroundTaskUpdate } from "../../../../shared/session/background-task.ts";
+import type { ConversationModel } from "../../../../shared/session/conversation-model.ts";
+import { LiveSessionController, promptInput } from "../live-session-controller.ts";
 
 function controller(agent: FakeAgent, extra: Partial<ConstructorParameters<typeof LiveSessionController>[0]["start"]> = {}): LiveSessionController {
   if (extra.open !== undefined) agent.opening = extra.open;
@@ -275,20 +274,16 @@ describe("LiveSessionController", () => {
     const live = controller(agent);
     live.start();
     await until(() => live.snapshot.status.sessionID !== undefined && live.snapshot.status.isStarting !== true);
-    const raw = (message: Record<string, unknown>) => {
-      const update = decodeTask({ type: "system", ...message } as never);
-      if (update !== undefined) agent.backgroundTask(update);
-    };
-    raw({ subtype: "task_started", task_id: "bg1", description: "dev 서버", task_type: "local_bash", is_backgrounded: true, tool_use_id: "t1" });
-    raw({ subtype: "task_started", task_id: "fg1", description: "테스트 실행", task_type: "local_bash", is_backgrounded: false });
-    raw({ subtype: "task_started", task_id: "sub1", description: "찾기", task_type: "local_agent", subagent_type: "Explore" });
+    const raw = (update: BackgroundTaskUpdate) => agent.backgroundTask(update);
+    raw({ id: "bg1", title: "dev 서버", state: "running", backgrounded: true, toolUseID: "t1" });
+    raw({ id: "fg1", title: "테스트 실행", state: "running", backgrounded: false });
     await until(() => live.snapshot.background.length === 2);
     expect(live.snapshot.background.map((task) => [task.id, task.title, task.state, task.backgrounded])).toEqual([
       ["bg1", "dev 서버", "running", true], ["fg1", "테스트 실행", "running", false],
     ]);
-    raw({ subtype: "task_updated", task_id: "fg1", patch: { is_backgrounded: true } });
-    raw({ subtype: "task_notification", task_id: "sub1", status: "completed", output_file: "/tmp/sub.output", summary: "끝" });
-    raw({ subtype: "task_notification", task_id: "bg1", status: "failed", output_file: "/tmp/bg1.output", summary: "exit 1" });
+    raw({ id: "fg1", backgrounded: true });
+    raw({ id: "sub1", state: "completed", outputFile: "/tmp/sub.output", summary: "끝" });
+    raw({ id: "bg1", state: "failed", outputFile: "/tmp/bg1.output", summary: "exit 1" });
     await until(() => live.snapshot.background.some((task) => task.state === "failed"));
     expect(live.snapshot.background.map((task) => [task.id, task.state, task.backgrounded, task.outputFile])).toEqual([
       ["bg1", "failed", true, "/tmp/bg1.output"], ["fg1", "running", true, undefined],

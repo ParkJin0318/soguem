@@ -1,6 +1,6 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AgentTerminal, Agents } from "../../drivers/index.ts";
+import type { AgentTerminal, Agents } from "@parkjin/agent-drivers";
 import { LEGACY_AGENT_KIND, type AgentKind } from "../../shared/session/agent-protocol.ts";
 import { expandTilde } from "../core/data/home-path.ts";
 import { liveSupportDirectory, serverCliPath, supportDirectory } from "../core/data/paths.ts";

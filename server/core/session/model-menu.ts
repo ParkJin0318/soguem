@@ -1,4 +1,4 @@
-import type { Agents, ModelCatalog } from "../../../drivers/index.ts";
+import type { Agents, ModelCatalog } from "@parkjin/agent-drivers";
 import { configByCategory, type SessionConfigChoice, type AgentKind } from "../../../shared/session/agent-protocol.ts";
 import { modelKey, type SessionExtraOption, type SessionModelGroup, type SessionModelItem, type SessionModelMenu } from "../../../shared/session/agent-models.ts";
 import type { LiveSessionStatus } from "../../../shared/session/conversation-model.ts";

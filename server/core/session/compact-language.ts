@@ -1,5 +1,5 @@
 import type { ConversationItem } from "../../../shared/session/conversation-model.ts";
-import { promptAsset, renderPrompt } from "../../../drivers/index.ts";
+import { promptAsset, renderPrompt } from "@parkjin/agent-drivers";
 import compactLanguageText from "./prompts/compact-language.md" with { type: "text" };
 
 const COMPACT_LANGUAGE = promptAsset("compact-language", compactLanguageText);

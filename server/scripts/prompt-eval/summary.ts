@@ -1,10 +1,10 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { HeadlessRunner } from "../../../drivers/index.ts";
+import { HeadlessRunner } from "@parkjin/agent-drivers";
 import type { AgentKind } from "../../../shared/session/agent-protocol.ts";
 import { SESSION_GATE_ENV } from "../../../tools/src/app/protocol.ts";
-import { serverAgents } from "../../core/engine/agents.ts";
+import { gateCommandFor, serverAgents } from "../../core/engine/agents.ts";
 import { AgentSummarizer, newSummarizerConfiguration } from "../../feature/meetings/agent-summarizer.ts";
 import { EngineSummaryRunner } from "../../feature/meetings/app/summary-runner.ts";
 import { MeetingSummaryPrompt } from "../../feature/meetings/meeting-summary-prompt.ts";
@@ -73,6 +73,7 @@ export async function summaryScenario(name: string, agent?: AgentKind, model?: s
     agents: serverAgents(join(mkdtempSync(join(tmpdir(), "summary-eval-")), "agy-workspace")),
     defaultCwd: tmpdir(),
     hostEnvironment: (runID) => ({ SOGUEM_CLI_BIN: shim, [SESSION_GATE_ENV]: runID }),
+    gateCommand: (env) => gateCommandFor(env),
   });
   const summarizer = new AgentSummarizer(
     newSummarizerConfiguration({ agent: pinned, executable, ...(model === undefined ? {} : { model }), workingDirectory: tmpdir() }),

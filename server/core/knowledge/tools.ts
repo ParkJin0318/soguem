@@ -1,4 +1,4 @@
-import { createToolServer, tool, advertisedShape, toolText, type AppToolServer } from "../../../drivers/index.ts";
+import { createToolServer, tool, advertisedShape, toolText, type AppToolServer } from "@parkjin/agent-drivers";
 import type { CliCall } from "../../../shared/protocol/daemon.ts";
 import type { KnowledgeIndexStatus } from "../../../shared/protocol/knowledge.ts";
 import { knowledgeInstructions } from "../../../tools/src/app/knowledge-text.ts";

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Agents, TerminalPackRow } from "../../drivers/index.ts";
+import type { Agents, TerminalPackRow } from "@parkjin/agent-drivers";
 import { APP_OPERATIONS, type AppAgentPackRow, type AppAgentPacks, type AppPackLinks } from "../../tools/src/app/protocol.ts";
 import { SOGUEM_PACKS, packLinkStatus, skillsDirectory, syncPackLinks, terminalPackFolders, type PackLinkInput } from "../core/data/pack-links.ts";
 import { serverAgents } from "../core/engine/agents.ts";

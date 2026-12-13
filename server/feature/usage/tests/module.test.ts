@@ -2,7 +2,7 @@ import { afterAll, afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AgentDefinition } from "../../../../drivers/index.ts";
+import type { AgentDefinition } from "@parkjin/agent-drivers";
 import { INTEGRATION_SETTINGS_ID, newIntegrationSettings, type IntegrationSettings } from "../../../../shared/models/integration-settings.ts";
 import type { IntentHandler } from "../../../../shared/protocol/daemon.ts";
 import { USAGE_INTENTS, USAGE_TOPIC, type UsageStateValue, type UsageTokensValue } from "../../../../shared/protocol/usage.ts";

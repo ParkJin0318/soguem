@@ -57,7 +57,7 @@ export const CLI_CALL_HEADERS = {
   cwd: "x-soguem-cwd",
 } as const;
 
-export const CLI_PROTOCOL = 19;
+export const CLI_PROTOCOL = 20;
 export const CLI_PROTOCOL_HEADER = "x-soguem-protocol";
 
 export const CLI_STREAM_TYPE = "application/x-ndjson";

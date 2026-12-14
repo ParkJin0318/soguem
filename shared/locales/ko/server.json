@@ -552,6 +552,7 @@
   "Left the settings file unchanged because it isn't valid JSON: {path}": "설정 파일이 JSON 으로 읽히지 않아 고치지 않았습니다: {path}",
   "Left the settings file unchanged because its top level isn't an object: {path}": "설정 파일의 맨 위가 객체가 아니라 고치지 않았습니다: {path}",
   "libpq couldn't create a connection": "libpq 가 연결을 만들지 못했습니다",
+  "Library": "라이브러리",
   "Light": "라이트",
   "Link": "링크",
   "Link target not found: {path}": "링크 대상을 찾을 수 없습니다: {path}",

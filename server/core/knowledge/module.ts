@@ -15,8 +15,10 @@ import type { KnowledgeGateContext } from "./gate.ts";
 import { KNOWLEDGE_EXTENSION, KnowledgeExtension } from "./extension.ts";
 import { LlamaModels, type KnowledgeModels } from "./models.ts";
 import { KnowledgeNeighbors } from "./neighbors.ts";
+import { LIBRARY_SOURCE, LibraryCollections, LibrarySource, checkCollectionName, libraryPrefix, type LibraryCollection } from "./library.ts";
 import {
   APP_OPERATIONS, type AppKnowledgeDocument, type AppKnowledgeHit, type AppKnowledgeLinks, type AppKnowledgePair, type AppKnowledgeSearch, type AppKnowledgeSync,
+  type AppLibraryCollection, type AppLibraryRemove,
   type KnowledgeLinksArgs, type KnowledgePairsArgs, type KnowledgeSyncArgs,
 } from "../../../tools/src/app/protocol.ts";
 import {
@@ -39,6 +41,7 @@ export const DOCUMENT_PAGE_CHARS = 20_000;
 const EXCERPT_CHARS = 320;
 const SYNC_WAIT_MS = 120_000;
 const SYNC_BATCH = 32;
+const WITHIN_DOCUMENTS = 20_000;
 
 export interface KnowledgeOptions {
   index?: KnowledgeIndex;
@@ -89,6 +92,7 @@ export class KnowledgeModule implements KnowledgeSeam {
   packDirectory: string | undefined;
   private closed = false;
   private readonly neighbors: KnowledgeNeighbors;
+  private readonly library: LibrarySource;
 
   constructor(private readonly host: AppHost, private readonly options: KnowledgeOptions) {
     this.models = options.models ?? new LlamaModels();
@@ -104,6 +108,8 @@ export class KnowledgeModule implements KnowledgeSeam {
       onError: (error) => console.error(`[knowledge] 임베딩 실패: ${describeError(error)}`),
     });
     this.neighbors = new KnowledgeNeighbors({ index: this.indexValue, embedder: () => this.models.embedder(), source: (name) => this.sources.get(name) });
+    this.library = new LibrarySource(new LibraryCollections(host.store));
+    if (this.library.collections.list().length > 0) this.sources.set(LIBRARY_SOURCE, this.library);
     const sources = z.array(z.enum(KNOWLEDGE_SOURCES)).optional();
     const searchArgs = z.object({
       query: z.string(), sources, k: z.number().int().positive().max(50).optional(), rerank: z.boolean().optional(), fresh: z.boolean().optional(),
@@ -133,6 +139,9 @@ export class KnowledgeModule implements KnowledgeSeam {
     });
     host.cli(APP_OPERATIONS.knowledgePairs, pairsArgs, (args) => this.pairs(args));
     host.cli(APP_OPERATIONS.knowledgeSync, z.object({ sources, wait: z.boolean().optional() }), (args) => this.syncNow(args));
+    host.cli(APP_OPERATIONS.knowledgeLibraryAdd, z.object({ name: z.string(), root: z.string(), label: z.string().optional() }), (args) => this.addCollection(args));
+    host.cli(APP_OPERATIONS.knowledgeLibraryRemove, z.object({ name: z.string() }), ({ name }) => this.removeCollection(name));
+    host.cli(APP_OPERATIONS.knowledgeLibraryList, z.object({}).passthrough(), () => this.collections());
   }
 
   private index(): KnowledgeIndex {
@@ -321,8 +330,24 @@ export class KnowledgeModule implements KnowledgeSeam {
   }
 
   private async resolveWithin(text: string): Promise<string[] | undefined> {
+    if (text.startsWith(`${LIBRARY_SOURCE}:`)) {
+      await this.flushPending([LIBRARY_SOURCE]);
+      const index = this.index();
+      if (index.document(text) !== undefined) return [text];
+      const docs = index.documentsUnder(text.endsWith("/") ? text : `${text}/`, WITHIN_DOCUMENTS);
+      return docs.length > 0 ? docs : undefined;
+    }
     const id = await this.resolveWithinDocument(text);
     return id === undefined ? undefined : [id];
+  }
+
+  private async flushPending(names: readonly KnowledgeSource["name"][]): Promise<void> {
+    for (const name of names) {
+      if (!this.timers.has(name)) continue;
+      clearTimeout(this.timers.get(name));
+      this.timers.delete(name);
+      await this.syncSource(name);
+    }
   }
 
   private async resolveWithinDocument(text: string): Promise<string | undefined> {
@@ -330,12 +355,7 @@ export class KnowledgeModule implements KnowledgeSeam {
     const named = colon < 0 ? undefined : text.slice(0, colon);
     const names = (named !== undefined && this.sources.has(named as KnowledgeSource["name"]) ? [named] : [...this.sources.keys()]) as KnowledgeSource["name"][];
     const key = named !== undefined && names.length === 1 ? text.slice(colon + 1) : text;
-    for (const name of names) {
-      if (!this.timers.has(name)) continue;
-      clearTimeout(this.timers.get(name));
-      this.timers.delete(name);
-      await this.syncSource(name);
-    }
+    await this.flushPending(names);
     const index = this.index();
     if (index.document(text) !== undefined) return text;
     for (const name of names) {
@@ -398,6 +418,33 @@ export class KnowledgeModule implements KnowledgeSeam {
     }
     const stats = this.index().stats();
     return { synced: names, pendingEmbeddings: Math.max(0, stats.denseChunks - stats.embeddedChunks) };
+  }
+
+  addCollection(args: { name: string; root: string; label?: string | undefined }): AppLibraryCollection {
+    const collection = this.library.collections.add(args.name, args.root, args.label);
+    if (!this.sources.has(LIBRARY_SOURCE)) this.register(this.library);
+    this.changed(LIBRARY_SOURCE);
+    return this.collectionValue(collection);
+  }
+
+  async removeCollection(name: string): Promise<AppLibraryRemove> {
+    const removed = this.library.collections.remove(checkCollectionName(name));
+    if (removed && this.sources.has(LIBRARY_SOURCE)) {
+      await this.syncSource(LIBRARY_SOURCE);
+      if (this.library.collections.list().length === 0) this.unregister(LIBRARY_SOURCE);
+    }
+    return { removed };
+  }
+
+  collections(): AppLibraryCollection[] {
+    return this.library.collections.list().map((collection) => this.collectionValue(collection));
+  }
+
+  private collectionValue(collection: LibraryCollection): AppLibraryCollection {
+    return {
+      name: collection.id, root: collection.root, ...(collection.label !== undefined ? { label: collection.label } : {}),
+      documents: this.index().documentsUnder(libraryPrefix(collection.id), WITHIN_DOCUMENTS).length,
+    };
   }
 
   links(args: KnowledgeLinksArgs): Promise<AppKnowledgeLinks> {

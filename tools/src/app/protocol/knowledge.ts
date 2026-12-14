@@ -110,3 +110,20 @@ export interface AppKnowledgeSync {
   synced: KnowledgeSourceName[];
   pendingEmbeddings: number;
 }
+
+export interface KnowledgeLibraryAddArgs {
+  name: string;
+  root: string;
+  label?: string;
+}
+
+export interface AppLibraryCollection {
+  name: string;
+  root: string;
+  label?: string;
+  documents: number;
+}
+
+export interface AppLibraryRemove {
+  removed: boolean;
+}

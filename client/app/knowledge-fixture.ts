@@ -17,9 +17,9 @@ interface Doc {
   description?: string;
 }
 
-const SECTION: Record<KnowledgeSourceName, string> = { wiki: "wiki", meeting: "meetings", session: "session" };
-const LABEL: Record<KnowledgeSourceName, string> = { wiki: "위키", meeting: "미팅", session: "세션" };
-const ARG: Record<KnowledgeSourceName, string> = { wiki: "pageID", meeting: "meetingID", session: "pastSessionID" };
+const SECTION: Record<KnowledgeSourceName, string> = { wiki: "wiki", meeting: "meetings", session: "session", library: "library" };
+const LABEL: Record<KnowledgeSourceName, string> = { wiki: "위키", meeting: "미팅", session: "세션", library: "라이브러리" };
+const ARG: Record<KnowledgeSourceName, string> = { wiki: "pageID", meeting: "meetingID", session: "pastSessionID", library: "documentID" };
 const DOCS: Doc[] = [
   { source: "wiki", id: "wiki/concepts/rag.html", title: "RAG 검색 파이프라인", heading: "재순위", meta: "wiki/concepts", description: "bigram BM25 와 벡터를 섞고 앞쪽을 재순위 모델로 다시 매기는 검색의 정리", text: "하이브리드 검색은 bigram BM25 와 EmbeddingGemma 2 벡터를 가중 RRF 로 섞는다. 재순위 모델은 앞 10문서의 조각 둘씩을 다시 읽어 순서를 바꾼다. 재순위 한 번이 GPU 를 0.33초 쓴다." },
   { source: "meeting", id: "M-1", title: "주간 제품 싱크", heading: "결정 사항", meta: "11월 3일 10:30", text: "알림 설정 화면은 다음 스프린트에 넣는다. 검색 개선은 재순위 모델을 붙인 뒤 다시 본다. 배포는 화요일." },

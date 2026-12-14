@@ -31,7 +31,7 @@ allowed-tools: >-
 
 | 찾기 | 읽기 | 상태 |
 |---|---|---|
-| `knowledge search <질의> [--source wiki,meeting,session] [--within meeting:<id>\|session:<id>] [-n 10] [--no-rerank] [--fresh]` | `knowledge get <id> [--offset <n>]` | `knowledge status` |
+| `knowledge search <질의> [--source wiki,meeting,session,library] [--within meeting:<id>\|session:<id>\|library:<컬렉션>] [-n 10] [--no-rerank] [--fresh]` | `knowledge get <id> [--offset <n>]` | `knowledge status` |
 
 위키를 쓰는 절차가 쓰는 것:
 
@@ -44,6 +44,7 @@ allowed-tools: >-
 - `search` 결과는 문서마다 가장 맞는 절 하나와 그 둘레 글이다. `--within` 이면 그 안의 조각이 순위대로 온다. 줄의 `id` 를 `get` 에 그대로 넘기면 절 머리(`## `)가 붙은 전문이 온다. 2만 자가 넘으면 끝에 이어 읽을 `--offset` 이 적힌다.
 - 위키 결과에는 파일 경로가 붙는다. 위키 문서를 고칠 때는 그 파일을 연다.
 - `--format json` 이면 결과가 `AppKnowledgeSearch`(hits·mode·reranked·note) 모양이다.
+- `library` 소스는 다른 앱(soguem-tutor 의 지식 베이스)이 등록한 Markdown 폴더다. 소스를 주지 않으면 찾지 않고, 컬렉션 하나만 찾을 때는 `--within library:<컬렉션>` 이다. 컬렉션 등록·해제는 그 앱이 `knowledge.library.add`·`knowledge.library.remove` 로 한다.
 
 ## vault 의 쓰기 도구 (`soguem wiki`)
 

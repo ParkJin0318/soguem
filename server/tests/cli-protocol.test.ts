@@ -27,6 +27,7 @@ const FINGERPRINTS: Record<number, string> = {
   17: "0bd14f7bdce681fe",
   18: "1f456de04fb07f1b",
   19: "6921c3c8362235c4",
+  20: "c748fdac2db19965",
 };
 
 const app = resolve(import.meta.dir, "..", "..", "tools", "src", "app");

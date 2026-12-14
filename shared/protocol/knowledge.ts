@@ -1,6 +1,6 @@
 export const KNOWLEDGE_TOPIC = "knowledge";
 
-export const KNOWLEDGE_SOURCES = ["wiki", "meeting", "session"] as const;
+export const KNOWLEDGE_SOURCES = ["wiki", "meeting", "session", "library"] as const;
 export type KnowledgeSourceName = (typeof KNOWLEDGE_SOURCES)[number];
 
 export interface KnowledgeSearchArgs {

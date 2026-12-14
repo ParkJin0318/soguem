@@ -331,6 +331,10 @@ export class KnowledgeIndex {
     return this.db.query<{ id: string }>(`SELECT id FROM ${this.s}.docs WHERE lower(id) LIKE $1 ORDER BY id LIMIT $2`, [pattern, limit]).map((row) => row.id);
   }
 
+  documentsUnder(prefix: string, limit: number): string[] {
+    return this.db.query<{ id: string }>(`SELECT id FROM ${this.s}.docs WHERE starts_with(id, $1) ORDER BY id LIMIT $2`, [prefix, limit]).map((row) => row.id);
+  }
+
   document(docID: string): { source: string; ref: string; title: string; info: DocumentInfo } | undefined {
     const row = this.db.get<{ source: string; ref: string; title: string; info: string }>(`SELECT source, ref, title, info FROM ${this.s}.docs WHERE id = $1`, [docID]);
     return row === null ? undefined : { source: row.source, ref: row.ref, title: row.title, info: parseInfo(row.info) };

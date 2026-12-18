@@ -29,6 +29,7 @@ class DevicesExtension implements SessionExtension {
       mcpServers: { [DEVICE_MCP_SERVER]: deviceMcpServer(sessionID, this.center) },
       autoAllowWhen: (name, input) => deviceAutoAllowed(sessionID, this.center, name, input),
       systemPrompt: renderPrompt(DEVICES_PROMPT),
+      environment: this.center.environment(),
     };
   }
 }

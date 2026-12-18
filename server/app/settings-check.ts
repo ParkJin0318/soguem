@@ -16,6 +16,7 @@ import type { SettingsCheckItem, SettingsSetupID, SettingsSetupJob } from "../..
 import { GENUI_PACK } from "../feature/genui/module.ts";
 import { ENGINE_PACKS, serverPacksRoot } from "../core/session/packs.ts";
 import { androidSdk } from "../feature/devices/android.ts";
+import { hasXcodeSimulator } from "../feature/devices/xcode.ts";
 import { desktopBinary } from "../feature/desktop/binary.ts";
 import { DESKTOP_SETUP_NOTES, desktopAccessAllowed, isDesktopSetup } from "../feature/desktop/setup.ts";
 import { permissionHolder } from "../feature/desktop/permissions.ts";
@@ -70,7 +71,7 @@ const REAL: SettingsCheckSeams = {
   screenCaptureAllowed: (helper) =>
     Bun.spawnSync([helper, "screen-access"], { stdout: "ignore", stderr: "ignore", timeout: 2000 }).exitCode === 0,
   androidSdk: () => androidSdk(),
-  xcodeSimulator: () => Bun.spawnSync(["xcrun", "--find", "simctl"], { stdout: "ignore", stderr: "ignore" }).exitCode === 0,
+  xcodeSimulator: () => hasXcodeSimulator(),
   knowledgeProblem: () => knowledgeProblem(),
   wikiToolsReady: () => wikiToolsPrepared(),
   packsRoot: () => serverPacksRoot(),

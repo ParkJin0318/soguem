@@ -85,6 +85,10 @@ export class DeviceCenter {
     return { devices: this.devices, unavailable: this.unavailable };
   }
 
+  environment(): Record<string, string> {
+    return Object.assign({}, ...this.init.backends.map((backend) => backend.environment?.() ?? {})) as Record<string, string>;
+  }
+
   session(sessionID: string): DeviceSessionValue {
     const attachment = this.attachments.get(sessionID);
     const saved = this.captures.notice(sessionID);

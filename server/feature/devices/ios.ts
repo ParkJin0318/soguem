@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { failureReason, userToolPath, type ProcessRunning } from "../../core/data/process-runner.ts";
+import { failureReason, userToolPath, type ProcessResult, type ProcessRunning } from "../../core/data/process-runner.ts";
 import type { DeviceButton, DeviceView } from "../../../shared/protocol/devices.ts";
 import type { ScreenInput } from "../../../shared/devices/screen.ts";
 import { ScreenTag } from "../../../shared/devices/screen.ts";
@@ -10,6 +10,7 @@ import {
   type SpawnedHelper, type ToolScreenshot,
 } from "./backend.ts";
 import { t } from "../../../shared/i18n.ts";
+import { findXcode, xcodeDeveloperDirs, type XcodeEnvironment } from "./xcode.ts";
 
 const BOOT_TIMEOUT_SECONDS = 240;
 const STREAM_FPS = 60;
@@ -33,6 +34,7 @@ export interface IosSeams {
   spawn: SpawnHelper;
   inputWarmup: number;
   baguette(): string | undefined;
+  xcodeDirs(): string[];
 }
 
 interface Geometry {
@@ -91,25 +93,31 @@ export class IosDevices implements DeviceBackend {
   private readonly inputs = new Map<string, InputSession>();
   private readonly edges = new Map<string, string | undefined>();
   private deviceTypes: Promise<Map<string, string>> | undefined;
+  private xcode: Promise<XcodeEnvironment | undefined> | undefined;
+  private xcodeFound: XcodeEnvironment = {};
 
   constructor(seams: Partial<IosSeams> & Pick<IosSeams, "runner">) {
     this.seams = {
       spawn: spawnHelper,
       inputWarmup: INPUT_WARMUP_MS,
       baguette: () => Bun.which("baguette", { PATH: userToolPath() }) ?? undefined,
+      xcodeDirs: () => xcodeDeveloperDirs(),
       ...seams,
     };
   }
 
   async unavailable(): Promise<string | undefined> {
-    const simctl = await this.seams.runner.run("xcrun", ["--find", "simctl"], { timeout: 15 }).catch(() => undefined);
-    if (simctl === undefined || simctl.exitCode !== 0) {
+    if ((await this.findXcode()) === undefined) {
       return t("Couldn't find Xcode's simctl. Install Xcode and select it with xcode-select.");
     }
     if (this.seams.baguette() === undefined) {
       return t("baguette is missing, so the iOS simulator screen can't be shown. Install it from the setup status in Settings.");
     }
     return undefined;
+  }
+
+  environment(): Record<string, string> {
+    return { ...this.xcodeFound };
   }
 
   async list(): Promise<DeviceView[]> {
@@ -131,9 +139,9 @@ export class IosDevices implements DeviceBackend {
   }
 
   async boot(udid: string): Promise<void> {
-    const booted = await this.seams.runner.run("xcrun", ["simctl", "boot", udid], { timeout: 60 });
+    const booted = await this.xcrun(["simctl", "boot", udid], 60);
     if (booted.exitCode !== 0 && !/current state: Booted/i.test(booted.stderr)) throw new Error(t("Couldn't boot the simulator: {booted}", { booted: failureReason(booted) }));
-    const status = await this.seams.runner.run("xcrun", ["simctl", "bootstatus", udid, "-b"], { timeout: BOOT_TIMEOUT_SECONDS });
+    const status = await this.xcrun(["simctl", "bootstatus", udid, "-b"], BOOT_TIMEOUT_SECONDS);
     if (status.exitCode !== 0) throw new Error(t("The simulator didn't finish booting: {status}", { status: failureReason(status) }));
   }
 
@@ -141,7 +149,7 @@ export class IosDevices implements DeviceBackend {
     this.inputs.get(udid)?.close();
     this.inputs.delete(udid);
     this.geometries.delete(udid);
-    const result = await this.seams.runner.run("xcrun", ["simctl", "shutdown", udid], { timeout: 60 });
+    const result = await this.xcrun(["simctl", "shutdown", udid], 60);
     if (result.exitCode !== 0 && !/current state: Shutdown/i.test(result.stderr)) throw new Error(t("Couldn't shut down the simulator: {result}", { result: failureReason(result) }));
   }
 
@@ -282,7 +290,7 @@ export class IosDevices implements DeviceBackend {
     const directory = mkdtempSync(join(tmpdir(), "soguem-device-"));
     const output = join(directory, "screen.png");
     try {
-      const result = await this.seams.runner.run("xcrun", ["simctl", "io", udid, "screenshot", "--type=png", output], { timeout: 30 });
+      const result = await this.xcrun(["simctl", "io", udid, "screenshot", "--type=png", output], 30);
       if (result.exitCode !== 0 || !existsSync(output)) throw new Error(t("Couldn't take a screenshot: {result}", { result: failureReason(result) }));
       return new Uint8Array(readFileSync(output));
     } finally {
@@ -293,7 +301,11 @@ export class IosDevices implements DeviceBackend {
   async record(udid: string): Promise<DeviceRecording> {
     const directory = mkdtempSync(join(tmpdir(), "soguem-record-"));
     const file = join(directory, "recording.mp4");
-    const helper = this.seams.spawn(["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", "--force", file]);
+    const xcode = await this.xcodeEnvironment();
+    const helper = this.seams.spawn(
+      ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", "--force", file],
+      Object.keys(xcode).length > 0 ? { env: { ...processEnvironment(), ...xcode } } : {},
+    );
     const lines: string[] = [];
     let started: (() => void) | undefined;
     const onLine = (line: string) => {
@@ -357,8 +369,25 @@ export class IosDevices implements DeviceBackend {
     return session;
   }
 
+  private findXcode(): Promise<XcodeEnvironment | undefined> {
+    const found = findXcode(this.seams.runner, () => this.seams.xcodeDirs());
+    this.xcode = found;
+    void found.then((environment) => {
+      if (this.xcode === found) this.xcodeFound = environment ?? {};
+    });
+    return found;
+  }
+
+  private async xcodeEnvironment(): Promise<XcodeEnvironment> {
+    return (await (this.xcode ?? this.findXcode())) ?? {};
+  }
+
+  private async xcrun(args: string[], timeout: number): Promise<ProcessResult> {
+    return this.seams.runner.run("xcrun", args, { timeout, environment: await this.xcodeEnvironment() });
+  }
+
   private async simctl(args: string[]): Promise<string> {
-    const result = await this.seams.runner.run("xcrun", ["simctl", ...args], { timeout: 60 });
+    const result = await this.xcrun(["simctl", ...args], 60);
     if (result.exitCode !== 0) throw new Error(`simctl ${args[0]}: ${failureReason(result)}`);
     return result.stdout;
   }
@@ -388,6 +417,10 @@ export class IosDevices implements DeviceBackend {
     const scale = Number(result.stdout.trim());
     return result.exitCode === 0 && Number.isFinite(scale) && scale > 0 ? scale : 3;
   }
+}
+
+function processEnvironment(): Record<string, string> {
+  return Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined));
 }
 
 function concat(left: Uint8Array, right: Uint8Array): Uint8Array {

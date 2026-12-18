@@ -26,6 +26,7 @@ export interface DeviceBackend {
   readonly platform: DevicePlatform;
   readonly scheme: string;
   unavailable(): Promise<string | undefined>;
+  environment?(): Record<string, string>;
   list(): Promise<DeviceView[]>;
   watch?(changed: () => void): () => void;
   boot(id: string): Promise<void>;

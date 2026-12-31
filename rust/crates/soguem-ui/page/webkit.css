@@ -1,0 +1,5 @@
+dialog.ui-modal.h-fit > .h-full { height: auto; }
+
+.ss-transcript { overflow-y: scroll; padding-inline-start: 8px; scrollbar-gutter: auto; }
+
+.ss-scroll-float > * { position: relative; top: calc(-1 * var(--spacing-3)); transform: none; }

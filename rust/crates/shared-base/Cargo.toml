@@ -1,0 +1,28 @@
+[package]
+name = "shared-base"
+description = "Catalog, translations, text and time helpers both sides use"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+ui-catalog = []
+server-catalog = []
+
+[dependencies]
+jskit.workspace = true
+agent-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+jiff.workspace = true
+uuid.workspace = true
+zodlite.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uuid = { workspace = true, features = ["js"] }
+
+[dev-dependencies]
+shared-base = { path = ".", features = ["ui-catalog", "server-catalog"] }

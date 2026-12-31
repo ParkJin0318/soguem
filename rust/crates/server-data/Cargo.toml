@@ -1,0 +1,36 @@
+[package]
+name = "server-data"
+description = "Stores, processes, PostgreSQL, local models and the vault index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+libc.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+base64.workspace = true
+lol_html.workspace = true
+uuid.workspace = true
+url.workspace = true
+webpki-root-certs.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true

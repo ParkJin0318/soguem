@@ -1,0 +1,1078 @@
+{
+ "server": {
+  "name": "device",
+  "version": "1.0.0",
+  "instructions": null
+ },
+ "listing": [
+  {
+   "name": "device_list",
+   "description": "List the Android emulators, iOS simulators and Android devices connected over USB or Wi-Fi adb, whether each is usable, and which one is attached to this session.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "device_attach",
+   "description": "Attach an emulator, simulator or connected Android device to this session and show it live in the panel next to the conversation, booting an emulator or simulator first if needed (this can take a minute). Call it before building or running a mobile app so the user can watch. Name a device from device_list (its name or id), or pass \"ios\" or \"android\"; leave it out to use the one booted device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "device": {
+      "description": "Device name or id from device_list, or \"ios\" / \"android\"",
+      "type": "string"
+     }
+    }
+   },
+   "_meta": {
+    "anthropic/alwaysLoad": true
+   }
+  },
+  {
+   "name": "device_detach",
+   "description": "Detach the device from this session and close its panel. The device keeps running.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "device_screenshot",
+   "description": "Take a screenshot of the attached device as the user sees it. Coordinates are pixels of the image device_screenshot returns for this device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save": {
+      "description": "Also save a full-resolution PNG to ~/Downloads and return its path",
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "name": "device_record",
+   "description": "Record the attached device's screen, for example to share a flow with others. start begins; stop saves an MP4 to ~/Downloads and returns its path. The panel shows the recording.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "start",
+       "stop"
+      ]
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  {
+   "name": "device_inspect",
+   "description": "List the on-screen elements of the attached device (accessibility tree on iOS, UI hierarchy on Android) with their text and center coordinates. Coordinates are pixels of the image device_screenshot returns for this device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "device_tap",
+   "description": "Tap a point on the attached device. Coordinates are pixels of the image device_screenshot returns for this device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "device_swipe",
+   "description": "Drag one finger from a point to another on the attached device — scroll, swipe between pages, pull to refresh. Coordinates are pixels of the image device_screenshot returns for this device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "fromX": {
+      "type": "number"
+     },
+     "fromY": {
+      "type": "number"
+     },
+     "toX": {
+      "type": "number"
+     },
+     "toY": {
+      "type": "number"
+     },
+     "durationMs": {
+      "description": "Default 300",
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 5000
+     }
+    },
+    "required": [
+     "fromX",
+     "fromY",
+     "toX",
+     "toY"
+    ]
+   }
+  },
+  {
+   "name": "device_type",
+   "description": "Type text into the focused field of the attached device. Tap the field first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+     }
+    },
+    "required": [
+     "text"
+    ]
+   }
+  },
+  {
+   "name": "device_button",
+   "description": "Press a hardware button on the attached device. back is Android only.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "button": {
+      "type": "string",
+      "enum": [
+       "home",
+       "back",
+       "app-switcher",
+       "lock",
+       "volume-up",
+       "volume-down"
+      ]
+     }
+    },
+    "required": [
+     "button"
+    ]
+   }
+  },
+  {
+   "name": "device_open_url",
+   "description": "Open a URL or deep link on the attached device.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "url"
+    ]
+   }
+  },
+  {
+   "name": "device_launch",
+   "description": "Launch an installed app on the attached device: its bundle id on iOS, its package name (or package/activity) on Android.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "app": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "app"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "name": "device_tap",
+   "args": {
+    "x": 1,
+    "y": 2
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No device is attached to this session. Call device_attach first."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_screenshot",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No device is attached to this session. Call device_attach first."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "start"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No device is attached to this session. Call device_attach first."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "stop"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No recording is running."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_detach",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Detached."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_attach",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Name the device to attach. Booted: iPhone 16 (iOS 18.6) [ios:U0, booted]; SM-S908N (실기기 · Android 15) [adb:R5CT, booted]"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_list",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "- iPhone 16 (iOS 18.6) [ios:U0] booted\n- SM-S908N (실기기 · Android 15) [adb:R5CT] booted\n- iPhone 17 Pro (iOS 26.5) [ios:U1] shutdown\n- Pixel 7 (실기기) [adb:0123] blocked (USB 디버깅을 허용하지 않았습니다.)\nandroid is unavailable: SDK 가 없습니다."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_attach",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Name the device to attach. Booted: iPhone 16 (iOS 18.6) [ios:U0, booted]; SM-S908N (실기기 · Android 15) [adb:R5CT, booted]"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_attach",
+   "args": {
+    "device": "Galaxy"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No device matches \"Galaxy\". Available: iPhone 16 (iOS 18.6) [ios:U0, booted]; SM-S908N (실기기 · Android 15) [adb:R5CT, booted]; iPhone 17 Pro (iOS 26.5) [ios:U1, shutdown]; Pixel 7 (실기기) [adb:0123, blocked: USB 디버깅을 허용하지 않았습니다.]"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_attach",
+   "args": {
+    "device": "Pixel 7"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Pixel 7: USB 디버깅을 허용하지 않았습니다."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_attach",
+   "args": {
+    "device": "ios"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Attached iPhone 16 (iOS 18.6). It is showing in the panel. device_screenshot images are 1×1; Coordinates are pixels of the image device_screenshot returns for this device."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "screenshot U0"
+   ]
+  },
+  {
+   "name": "device_list",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "- iPhone 16 (iOS 18.6) [ios:U0] booted — attached\n- SM-S908N (실기기 · Android 15) [adb:R5CT] booted\n- iPhone 17 Pro (iOS 26.5) [ios:U1] shutdown\n- Pixel 7 (실기기) [adb:0123] blocked (USB 디버깅을 허용하지 않았습니다.)\nandroid is unavailable: SDK 가 없습니다."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_screenshot",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "image",
+      "data": "",
+      "mimeType": "image/png"
+     },
+     {
+      "type": "text",
+      "text": "iPhone 16: 1×1"
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "screenshot U0"
+   ]
+  },
+  {
+   "name": "device_screenshot",
+   "args": {
+    "save": false
+   },
+   "result": {
+    "content": [
+     {
+      "type": "image",
+      "data": "",
+      "mimeType": "image/png"
+     },
+     {
+      "type": "text",
+      "text": "iPhone 16: 1×1"
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "screenshot U0"
+   ]
+  },
+  {
+   "name": "device_screenshot",
+   "args": {
+    "save": true
+   },
+   "result": {
+    "content": [
+     {
+      "type": "image",
+      "data": "",
+      "mimeType": "image/png"
+     },
+     {
+      "type": "text",
+      "text": "iPhone 16: 1×1. Saved to $D/iPhone 16-20261123-143905.png"
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "screenshot U0"
+   ]
+  },
+  {
+   "name": "device_tap",
+   "args": {
+    "x": 10.5,
+    "y": 0
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Tapped (10.5, 0)."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "tap U0 10.5 0"
+   ]
+  },
+  {
+   "name": "device_tap",
+   "args": {
+    "x": "1",
+    "y": 2
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — x: Invalid input: expected number, received string"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_tap",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — x: Invalid input: expected number, received undefined; y: Invalid input: expected number, received undefined"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_tap",
+   "args": {
+    "x": 1e+21,
+    "y": 0.1
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Tapped (1e+21, 0.1)."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "tap U0 1e+21 0.1"
+   ]
+  },
+  {
+   "name": "device_swipe",
+   "args": {
+    "fromX": 1,
+    "fromY": 2.25,
+    "toX": 3,
+    "toY": 4
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Swiped (1, 2.25) → (3, 4)."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "swipe U0 1 2.25 3 4 300"
+   ]
+  },
+  {
+   "name": "device_swipe",
+   "args": {
+    "fromX": 1,
+    "fromY": 2,
+    "toX": 3,
+    "toY": 4,
+    "durationMs": 50
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Swiped (1, 2) → (3, 4)."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "swipe U0 1 2 3 4 50"
+   ]
+  },
+  {
+   "name": "device_swipe",
+   "args": {
+    "fromX": 1,
+    "fromY": 2,
+    "toX": 3,
+    "toY": 4,
+    "durationMs": 49
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — durationMs: Too small: expected number to be >=50"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_swipe",
+   "args": {
+    "fromX": 1,
+    "fromY": 2,
+    "toX": 3,
+    "toY": 4,
+    "durationMs": 100.5
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — durationMs: Invalid input: expected int, received number"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_swipe",
+   "args": {
+    "fromX": 1,
+    "fromY": 2,
+    "toX": 3,
+    "toY": 4,
+    "durationMs": 5001
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — durationMs: Too big: expected number to be <=5000"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_type",
+   "args": {
+    "text": "안녕 \"세계\""
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Typed."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "type U0 안녕 \"세계\""
+   ]
+  },
+  {
+   "name": "device_type",
+   "args": {
+    "text": ""
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — text: Too small: expected string to have >=1 characters"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_type",
+   "args": {
+    "text": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — text: Too big: expected string to have <=5000 characters"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_button",
+   "args": {
+    "button": "home"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Pressed home."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "press U0 home"
+   ]
+  },
+  {
+   "name": "device_button",
+   "args": {
+    "button": "없는 단추"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — button: Invalid option: expected one of \"home\"|\"back\"|\"app-switcher\"|\"lock\"|\"volume-up\"|\"volume-down\""
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_inspect",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "inspect U0"
+   ]
+  },
+  {
+   "name": "device_open_url",
+   "args": {
+    "url": "app://a?b=c d"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Opened app://a?b=c d."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "open U0 app://a?b=c d"
+   ]
+  },
+  {
+   "name": "device_open_url",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — url: Invalid input: expected string, received undefined"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_launch",
+   "args": {
+    "app": "com.a/.Main"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Launched com.a/.Main."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "launch U0 com.a/.Main"
+   ]
+  },
+  {
+   "name": "device_launch",
+   "args": {
+    "app": ""
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — app: Too small: expected string to have >=1 characters"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "pause"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "입력이 스키마와 맞지 않습니다 — action: Invalid option: expected one of \"start\"|\"stop\""
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "start"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Recording. Call device_record with action stop to save it."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "start"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "이 기기는 이미 녹화 중입니다."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "stop"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Saved the recording to $D/iPhone 16-20261123-143905.mp4."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "stop"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No recording is running. The last one ended: 녹화를 저장했습니다 — 다운로드 폴더 · iPhone 16-20261123-143905.mp4 ($D/iPhone 16-20261123-143905.mp4)"
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": null,
+   "args": "끊겼습니다"
+  },
+  {
+   "name": "device_tap",
+   "args": {
+    "x": 1,
+    "y": 2
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "끊겼습니다"
+     }
+    ],
+    "isError": true
+   },
+   "calls": [
+    "tap U0 1 2"
+   ]
+  },
+  {
+   "name": "device_inspect",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "끊겼습니다"
+     }
+    ],
+    "isError": true
+   },
+   "calls": [
+    "inspect U0"
+   ]
+  },
+  {
+   "name": "device_screenshot",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "끊겼습니다"
+     }
+    ],
+    "isError": true
+   },
+   "calls": [
+    "screenshot U0"
+   ]
+  },
+  {
+   "name": "device_attach",
+   "args": {
+    "device": "adb:R5CT"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Attached SM-S908N (실기기 · Android 15). It is showing in the panel."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "screenshot R5CT"
+   ]
+  },
+  {
+   "name": "device_list",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "- iPhone 16 (iOS 18.6) [ios:U0] booted\n- SM-S908N (실기기 · Android 15) [adb:R5CT] booted — attached\n- iPhone 17 Pro (iOS 26.5) [ios:U1] shutdown\n- Pixel 7 (실기기) [adb:0123] blocked (USB 디버깅을 허용하지 않았습니다.)\nandroid is unavailable: SDK 가 없습니다."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "start"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Recording. Call device_record with action stop to save it."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "stop"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "끊겼습니다"
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  },
+  {
+   "name": "device_record",
+   "args": {
+    "action": "stop"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No recording is running. The last one ended: 녹화를 저장하지 못했습니다 — 끊겼습니다"
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_launch",
+   "args": {
+    "app": "a"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "끊겼습니다"
+     }
+    ],
+    "isError": true
+   },
+   "calls": [
+    "launch R5CT a"
+   ]
+  },
+  {
+   "name": null,
+   "args": null
+  },
+  {
+   "name": "device_launch",
+   "args": {
+    "app": "a"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Launched a."
+     }
+    ],
+    "isError": false
+   },
+   "calls": [
+    "launch R5CT a"
+   ]
+  },
+  {
+   "name": "device_detach",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Detached."
+     }
+    ],
+    "isError": false
+   },
+   "calls": []
+  },
+  {
+   "name": "device_inspect",
+   "args": {},
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No device is attached to this session. Call device_attach first."
+     }
+    ],
+    "isError": true
+   },
+   "calls": []
+  }
+ ]
+}

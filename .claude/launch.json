@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "client",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["xtask", "dev", "ui", "--port", "5173"],
+      "cwd": "rust",
+      "port": 5173
+    },
+    {
+      "name": "pwa",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["xtask", "dev", "pwa", "--port", "5174"],
+      "cwd": "rust",
+      "port": 5174
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5175", "--bind", "127.0.0.1"],
+      "cwd": "site",
+      "port": 5175
+    }
+  ]
+}

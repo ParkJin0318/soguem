@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://esm.sh https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline'; img-src data: blob: https://basemap.nationalmap.gov https://upload.wikimedia.org https://thumb.wikimedia.org; font-src data:; connect-src https://cdnjs.cloudflare.com https://esm.sh https://cdn.jsdelivr.net https://unpkg.com" />
+    <script>
+      window.addEventListener("message", function (event) {
+        if (event.source !== window.parent) return;
+        var data = event.data;
+        if (!data || data.type !== "genui:document" || typeof data.html !== "string") return;
+        document.open();
+        document.write(data.html);
+        document.close();
+      });
+      parent.postMessage({ type: "genui:loader" }, "*");
+    </script>
+  </head>
+  <body></body>
+</html>

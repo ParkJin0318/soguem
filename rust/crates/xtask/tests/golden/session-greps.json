@@ -1,0 +1,247 @@
+{
+ "lines": [
+  {
+   "type": "user",
+   "message": {
+    "content": "위키에서 찾아줘"
+   },
+   "cwd": "/repo"
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t1",
+      "name": "Bash",
+      "input": {
+       "command": "grep -rn 재순위 /vault/wiki"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "user",
+   "message": {
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "t1",
+      "content": "grep 대신 search 를 부른다"
+     }
+    ]
+   },
+   "cwd": "/repo"
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t2",
+      "name": "mcp__knowledge__search",
+      "input": {
+       "query": "재순위",
+       "sources": [
+        "wiki",
+        "meeting"
+       ],
+       "within": "meeting:12345678"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t3",
+      "name": "Grep",
+      "input": {
+       "pattern": "재순위",
+       "path": "/vault/wiki"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "user",
+   "message": {
+    "content": [
+     {
+      "type": "text",
+      "text": "다음"
+     }
+    ]
+   },
+   "cwd": "/repo"
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t4",
+      "name": "Bash",
+      "input": {
+       "command": "soguem knowledge search 회의 --source meeting --within meeting:1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t5",
+      "name": "Bash",
+      "input": {
+       "command": "soguem knowledge search 회의"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t6",
+      "name": "Bash",
+      "input": {
+       "command": "sed -n 1,40p /tmp/soguem-cli/out/meeting-show-2026-01.txt"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t7",
+      "name": "Read",
+      "input": {
+       "file_path": "/tmp/soguem-cli/out/wiki-2026-02.txt",
+       "offset": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t8",
+      "name": "Bash",
+      "input": {
+       "command": "soguem x | grep -v '^참고'"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "user",
+   "message": {
+    "content": "미팅"
+   },
+   "cwd": "/repo"
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t9",
+      "name": "Bash",
+      "input": {
+       "command": "soguem meeting show 12345678 | grep 예산"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t10",
+      "name": "Grep",
+      "input": {
+       "pattern": "예산",
+       "path": "/vault/wiki/concepts"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "user",
+   "message": {
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "t9",
+      "content": [
+       {
+        "type": "text",
+        "text": "search 로 먼저 찾는다"
+       }
+      ]
+     }
+    ]
+   },
+   "cwd": "/repo"
+  },
+  {
+   "type": "assistant",
+   "cwd": "/repo",
+   "message": {
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "t11",
+      "name": "mcp__knowledge__get",
+      "input": {
+       "id": "wiki:x"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "printed": "{\n  \"since\": \"2020-01-01T00:00:00.000Z\",\n  \"sessions\": 2,\n  \"turns\": 4,\n  \"topicalBeforeSearch\": {\n    \"meeting\": 1,\n    \"wiki\": 2\n  },\n  \"topicalAfterSearch\": 1,\n  \"denied\": 2,\n  \"spoolRanges\": {\n    \"meeting-show\": 1\n  },\n  \"spoolPartialReads\": {\n    \"wiki\": 1\n  },\n  \"searches\": {\n    \"wiki,meeting within\": 1,\n    \"meeting within\": 1,\n    \"all\": 1\n  },\n  \"protocolNoticeFilters\": 1,\n  \"sessionsWithTopical\": 1\n}\n세션 100개당 검색 전 주제 grep 150번(미팅 50), 그런 세션 1/2, 관문 거절 2\n",
+ "saved": "{\n  \"since\": \"2020-01-01T00:00:00.000Z\",\n  \"tally\": {\n    \"sessions\": 2,\n    \"turns\": 4,\n    \"topicalBeforeSearch\": {\n      \"meeting\": 1,\n      \"wiki\": 2\n    },\n    \"topicalAfterSearch\": 1,\n    \"denied\": 2,\n    \"spoolRanges\": {\n      \"meeting-show\": 1\n    },\n    \"spoolPartialReads\": {\n      \"wiki\": 1\n    },\n    \"searches\": {\n      \"wiki,meeting within\": 1,\n      \"meeting within\": 1,\n      \"all\": 1\n    },\n    \"protocolNoticeFilters\": 1,\n    \"sessionsWithTopical\": 1\n  },\n  \"examples\": [\n    {\n      \"session\": \"01234567\",\n      \"kind\": \"wiki\",\n      \"command\": \"grep -rn 재순위 /vault/wiki\"\n    },\n    {\n      \"session\": \"01234567\",\n      \"kind\": \"meeting\",\n      \"command\": \"soguem meeting show 12345678 | grep 예산\"\n    },\n    {\n      \"session\": \"01234567\",\n      \"kind\": \"wiki\",\n      \"command\": \"{\\\"pattern\\\":\\\"예산\\\",\\\"path\\\":\\\"/vault/wiki/concepts\\\"}\"\n    }\n  ]\n}"
+}

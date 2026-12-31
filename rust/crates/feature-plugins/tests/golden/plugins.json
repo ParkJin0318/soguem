@@ -1,0 +1,275 @@
+{
+ "files": {
+  "packs/alpha/agents/builder.md": "---\nname: alpha-builder\ndescription: >-\n  알파 빌더\n  둘째 줄\ntools:\n  - Read\n  - Edit\nmodel: sonnet\nmaxTurns: 50\npermissionMode: acceptEdits\ncolor: blue\ntags: [a, b]\nskills: tool-a\nmcpServers: [one, two]\n---\n# 본문",
+  "packs/alpha/agents/nameless.md": "---\nmodel: haiku\nmaxTurns: 12abc\n---\n# 이름 없음",
+  "packs/alpha/agents/plain.txt": "아님",
+  "packs/alpha/agents/.hidden.md": "숨김",
+  "packs/alpha/skills/tool-a/SKILL.md": "---\nname: tool-a\ndescription: 알파 스킬\n---\n# 스킬",
+  "packs/alpha/skills/tool-a/script.py": "print()",
+  "packs/alpha/skills/tool-a/references/deep.md": "# 참고",
+  "packs/alpha/skills/tool-a/references/SKILL.md": "안쪽",
+  "packs/alpha/skills/tool-a/Zeta.md": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "packs/alpha/skills/empty/readme.md": "스킬 아님",
+  "packs/alpha/.claude-plugin/plugin.json": "{\"name\":\"alpha\",\"description\":\"알파 팩\",\"version\":\"0.1.0\",\"author\":{\"name\":\"Someone\"},\"extra\":1}",
+  "packs/beta/agents/x.md": "# 머리 없음",
+  "packs/beta/.claude-plugin/plugin.json": "{\"name\":\"beta\",\"version\":null}",
+  "packs/broken/agents/x.md": "# 머리 없음",
+  "packs/broken/.claude-plugin/plugin.json": "{\"version\":\"1\"}",
+  "packs/notes/README.md": "팩 아님",
+  "home/.claude/agents/reviewer.md": "---\nname: reviewer\n---\n# 전역"
+ },
+ "packs": [
+  {
+   "id": "alpha",
+   "scope": "pack",
+   "title": "alpha",
+   "root": "$ROOT/packs/alpha",
+   "version": "0.1.0",
+   "description": "알파 팩",
+   "countsLabel": "2 agents · 1 skill",
+   "agents": [
+    {
+     "id": "alpha/agents/builder.md",
+     "packID": "alpha",
+     "kind": "agent",
+     "kindLabel": "Agent",
+     "name": "alpha-builder",
+     "summary": "알파 빌더 둘째 줄",
+     "filePath": "$ROOT/packs/alpha/agents/builder.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [
+      "Model sonnet",
+      "Max turns 50",
+      "Permission mode acceptEdits"
+     ],
+     "lists": [
+      {
+       "label": "Tools",
+       "items": [
+        "Read",
+        "Edit"
+       ]
+      },
+      {
+       "label": "Skills",
+       "items": [
+        "tool-a"
+       ]
+      },
+      {
+       "label": "MCP servers",
+       "items": [
+        "one",
+        "two"
+       ]
+      }
+     ],
+     "unknown": [
+      {
+       "key": "color",
+       "text": "blue"
+      },
+      {
+       "key": "tags",
+       "text": "a, b"
+      }
+     ],
+     "companions": []
+    },
+    {
+     "id": "alpha/agents/nameless.md",
+     "packID": "alpha",
+     "kind": "agent",
+     "kindLabel": "Agent",
+     "name": "nameless",
+     "filePath": "$ROOT/packs/alpha/agents/nameless.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [
+      "Model haiku"
+     ],
+     "lists": [],
+     "unknown": [],
+     "companions": []
+    }
+   ],
+   "skills": [
+    {
+     "id": "alpha/skills/tool-a/SKILL.md",
+     "packID": "alpha",
+     "kind": "skill",
+     "kindLabel": "Skill",
+     "name": "tool-a",
+     "summary": "알파 스킬",
+     "filePath": "$ROOT/packs/alpha/skills/tool-a/SKILL.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [],
+     "lists": [],
+     "unknown": [],
+     "companions": [
+      {
+       "relPath": "Zeta.md",
+       "filePath": "$ROOT/packs/alpha/skills/tool-a/Zeta.md",
+       "sizeLabel": "2KB"
+      },
+      {
+       "relPath": "references/SKILL.md",
+       "filePath": "$ROOT/packs/alpha/skills/tool-a/references/SKILL.md",
+       "sizeLabel": "6 bytes"
+      },
+      {
+       "relPath": "references/deep.md",
+       "filePath": "$ROOT/packs/alpha/skills/tool-a/references/deep.md",
+       "sizeLabel": "8 bytes"
+      },
+      {
+       "relPath": "script.py",
+       "filePath": "$ROOT/packs/alpha/skills/tool-a/script.py",
+       "sizeLabel": "7 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beta",
+   "scope": "pack",
+   "title": "beta",
+   "root": "$ROOT/packs/beta",
+   "countsLabel": "1 agent · 0 skills",
+   "agents": [
+    {
+     "id": "beta/agents/x.md",
+     "packID": "beta",
+     "kind": "agent",
+     "kindLabel": "Agent",
+     "name": "x",
+     "filePath": "$ROOT/packs/beta/agents/x.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [],
+     "lists": [],
+     "unknown": [],
+     "companions": []
+    }
+   ],
+   "skills": []
+  },
+  {
+   "id": "broken",
+   "scope": "pack",
+   "title": "broken",
+   "root": "$ROOT/packs/broken",
+   "countsLabel": "1 agent · 0 skills",
+   "agents": [
+    {
+     "id": "broken/agents/x.md",
+     "packID": "broken",
+     "kind": "agent",
+     "kindLabel": "Agent",
+     "name": "x",
+     "filePath": "$ROOT/packs/broken/agents/x.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [],
+     "lists": [],
+     "unknown": [],
+     "companions": []
+    }
+   ],
+   "skills": []
+  }
+ ],
+ "users": [
+  {
+   "id": "~/.claude",
+   "scope": "user",
+   "title": "Claude",
+   "root": "$ROOT/home/.claude",
+   "countsLabel": "1 agent · 0 skills",
+   "agents": [
+    {
+     "id": "~/.claude/agents/reviewer.md",
+     "packID": "~/.claude",
+     "kind": "agent",
+     "kindLabel": "Agent",
+     "name": "reviewer",
+     "filePath": "$ROOT/home/.claude/agents/reviewer.md",
+     "modifiedAt": "2023-11-14T22:13:20Z",
+     "chips": [],
+     "lists": [],
+     "unknown": [],
+     "companions": []
+    }
+   ],
+   "skills": []
+  }
+ ],
+ "labels": [
+  [
+   0,
+   "0 bytes"
+  ],
+  [
+   1,
+   "1 byte"
+  ],
+  [
+   999,
+   "999 bytes"
+  ],
+  [
+   1000,
+   "1KB"
+  ],
+  [
+   1499,
+   "1KB"
+  ],
+  [
+   1500,
+   "2KB"
+  ],
+  [
+   999499,
+   "999KB"
+  ],
+  [
+   999500,
+   "1000KB"
+  ],
+  [
+   1000000,
+   "1MB"
+  ],
+  [
+   1050000,
+   "1.1MB"
+  ],
+  [
+   1250000,
+   "1.3MB"
+  ],
+  [
+   12345678,
+   "12.3MB"
+  ],
+  [
+   999999999,
+   "1000MB"
+  ],
+  [
+   1000000000,
+   "1GB"
+  ],
+  [
+   1005000000,
+   "1GB"
+  ],
+  [
+   1500000000,
+   "1.50GB"
+  ],
+  [
+   123456789012,
+   "123.46GB"
+  ]
+ ]
+}

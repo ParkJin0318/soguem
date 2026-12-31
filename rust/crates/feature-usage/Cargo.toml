@@ -1,0 +1,27 @@
+[package]
+name = "feature-usage"
+description = "The usage module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+shared-base.workspace = true
+shared-protocol.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+server-engine.workspace = true
+server-session.workspace = true
+sha1.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true

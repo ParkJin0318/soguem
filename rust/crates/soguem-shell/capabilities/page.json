@@ -1,0 +1,7 @@
+{
+  "identifier": "page",
+  "description": "Our own page may call the bridge commands and nothing else",
+  "local": true,
+  "windows": ["main", "widget"],
+  "permissions": ["bridge"]
+}

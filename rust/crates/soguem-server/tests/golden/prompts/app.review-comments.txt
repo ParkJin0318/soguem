@@ -1,0 +1,12 @@
+===== turn =====
+변경 사항에 대한 리뷰 코멘트입니다. 하나씩 반영해 주십시오.
+
+- app/src/main/java/DeviceListViewModel.kt:42 `val devices = repo.devices()`
+  정렬을 여기서 하지 말고
+  저장소에서 해 주세요.
+
+- README.md
+  설명 한 줄 추가
+
+- app/src/main/java/DeviceRepository.kt:18 (지운 줄) `cache.clear()`
+  캐시를 비우는 줄은 남겨 주세요.

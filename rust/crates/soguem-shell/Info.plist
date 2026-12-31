@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIconName</key>
+  <string>AppIcon</string>
+  <key>NSAccentColorName</key>
+  <string>AccentColor</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>미팅 녹음 시 마이크 음성을 함께 기록합니다. 오디오는 기기 밖으로 나가지 않습니다.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>회의 상대의 소리를 함께 녹음하기 위해 시스템 오디오를 캡처합니다. 오디오는 기기 밖으로 나가지 않습니다.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+</dict>
+</plist>

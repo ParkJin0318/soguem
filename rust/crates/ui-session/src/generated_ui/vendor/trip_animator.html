@@ -1,0 +1,96 @@
+<script>window.createTripAnimator = function createTripAnimator(options) {
+  const { stopCount, onFrame, onState } = options, duration = options.durationMs ?? 6000;
+  if (!Number.isInteger(stopCount) || stopCount < 2 || stopCount > 30)
+    throw Error("A trip needs 2\u201330 stops.");
+  if (!Number.isFinite(duration) || duration < 1000 || duration > 120000)
+    throw Error("Trip duration must be between 1 and 120 seconds.");
+  options.pinElements?.forEach((pin, index) => {
+    if (!pin.textContent?.trim())
+      pin.textContent = String(index + 1);
+  });
+  let elapsed = 0, lastTime = null, frameId = null, playing = !1, disposed = !1;
+  const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1, emit = () => {
+    const progress = Math.min(1, elapsed / duration), step = progress * (stopCount - 1), fromIndex = Math.min(stopCount - 2, Math.floor(step)), travel = Math.min(1, (step - fromIndex) / 0.8), fraction = travel * travel * (3 - 2 * travel), pinStep = progress * stopCount, pinIndex = Math.min(stopCount - 1, Math.floor(pinStep)), pinProgress = progress === 1 ? 1 : Math.min(1, (pinStep - pinIndex) / 0.55);
+    options.pinElements?.forEach((pin, index) => {
+      const landing = index < pinIndex ? 1 : index === pinIndex ? pinProgress : 0, t = landing - 1, ease = 1 + 2.2 * t * t * t + 1.2 * t * t;
+      pin.style.opacity = landing > 0 ? "1" : "0";
+      pin.style.transform = `translateY(${-18 * (1 - ease)}px) scale(${0.72 + 0.28 * ease})`;
+    });
+    onFrame({
+      progress,
+      fromIndex,
+      toIndex: fromIndex + 1,
+      fraction,
+      activeStop: pinIndex,
+      pinIndex,
+      pinProgress
+    });
+  }, pause = () => {
+    if (disposed)
+      return;
+    playing = !1;
+    lastTime = null;
+    if (frameId !== null)
+      cancelAnimationFrame(frameId);
+    frameId = null;
+    onState?.(elapsed >= duration ? "complete" : "paused");
+  }, tick = (time) => {
+    if (!playing || disposed)
+      return;
+    if (lastTime !== null)
+      elapsed = Math.min(duration, elapsed + Math.max(0, time - lastTime));
+    lastTime = time;
+    emit();
+    if (elapsed >= duration)
+      pause();
+    else
+      frameId = requestAnimationFrame(tick);
+  }, play = () => {
+    if (disposed || playing)
+      return;
+    if (reduceMotion()) {
+      elapsed = duration;
+      emit();
+      onState?.("complete");
+      return;
+    }
+    if (elapsed >= duration)
+      return;
+    playing = !0;
+    lastTime = null;
+    onState?.("playing");
+    frameId = requestAnimationFrame(tick);
+  }, seek = (stop) => {
+    if (disposed)
+      return;
+    if (!Number.isInteger(stop) || stop < 0 || stop >= stopCount)
+      throw Error("Stop index is outside this trip.");
+    pause();
+    elapsed = stop === stopCount - 1 ? duration : duration * (stop + 0.6) / stopCount;
+    emit();
+    onState?.(elapsed >= duration ? "complete" : "paused");
+  }, replay = () => {
+    if (disposed)
+      return;
+    pause();
+    elapsed = 0;
+    emit();
+    play();
+  }, onVisibility = () => {
+    if (document.hidden)
+      pause();
+  }, dispose = () => {
+    if (disposed)
+      return;
+    pause();
+    disposed = !0;
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", dispose);
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", dispose);
+  if (reduceMotion())
+    elapsed = duration;
+  emit();
+  return { play, pause, replay, seek, dispose };
+};</script>

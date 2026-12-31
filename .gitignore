@@ -1,0 +1,15 @@
+.DS_Store
+llm-wiki
+
+/dist/
+
+rust/crates/xtask/results/
+
+scripts/diarization-eval/results/
+
+__pycache__/
+.pytest_cache/
+
+.claude/settings.local.json
+.claude/worktrees/
+

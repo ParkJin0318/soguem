@@ -1,0 +1,454 @@
+{
+"prefixes":[
+["# 제목\n\n첫 문단입니다. **굵은 글** 과 `코드` 😀\n둘째 줄\n\n```ts\nconst a = 1;\n\nconst b = `x`;\n```\n\n- 하나\n- 둘\n  - 셋\n\n\n\n마지막 **열린 굵",[3145864718,894532723,1104375439,3704504611,4097604967,2558134963,2764418445,2304083322,2949077862,2341260127,2625803641,1035743680,2408248070,4085886452,1782524938,3455726026,1673834172,2849041022,244816982,2087862715,2677743299,2126530121,749175391,3049856793,1630010349,212986784,624148824,3617469912,3193518941,3731659943,914126485,863484321,2552551520,485213318,116375178,3798627733,892625921,2443080345,1619523856,3550869242,3664356588,1766750714,4224832541,2137522011,1894096823,3013399305,3080159647,1132911609,1433992027,1755117737,1299996823,1329648559,1569798259,2188732135,4161648527,3835795895,3094952707,2809590757,585528739,4104514165,1507870715,3378409141,394076199,3805753885,4197010683,1521682163,1615664979,3640461519,4034605927,3424299551,2903429615,3726579649,2398758999,2388470005,1108945891,204947191,835616469,408341995,1790460461,2021582603,287518186,1548187490,2336318124,2355767539,1891362032,1346140856,3186897968,381582160,1111988438,2382892754,2702484070,2363556885,216322029,3742311909,3456632524,299514662,4293814420,3021068078,482357032,2730602205,2877060416,2220780972,417178370,2150143208,2147142063,365002602,212739422,2571271298]],
+["앞 글\n~~~python title=\"a b\"\nprint('가')\n```\n아직 안\n~~~\n바로 뒤\n    ```\n들여쓴 울타리\n\n   ```  \n\n1. 목록 `열린 코드\n\n> 인용\n",[3145864718,1630658897,564332125,1153192079,393151963,3684321083,2185947901,2781010098,3433236346,632387374,55348358,2859501742,1423336770,3715551454,3914362042,1517111786,1272759639,2812928943,2762449407,3172137280,124952125,1322218079,1817782056,1670116112,1817327706,2824424300,2850366222,2650709238,512422530,4093058860,3263400372,4233496784,148981612,3403766478,4148716630,766787204,491151946,3905305752,2917534238,3482669358,2737542042,1058631102,2244713148,1719773008,675539148,3128126876,1727052486,3516271408,1354951520,3268095381,3268095381,2987623270,2155221054,3582474802,1384889179,3162205376,1544795682,4262157510,4069758130,3542671670,805917843,2042675009,48575227,96735711,552564263,2043157073,2942388391,1278826907,1153854603,338362117,1722993635,2824240599,3265363073,836598487,4233707723,1059533543,1565430021,2004335057,3716962485,827311351,116850173,116850173,2733643963,3174752558,2676079008,1918102684,1013189648,2079744475,1856839983,4010866727,3229861010,2538982169,2299050725,3412004224,821621958,1514475032,3298610818,2552542078,1398317642,115750649,2436982308,3949484129]],
+["<details>\n<summary>접기</summary>\n\n안쪽 문단\n\n```\n<details>\n```\n\n<details open>\n\n안의 안\n\n</details>\n\n끝\n</details>\n\n뒤 `<details>` 는 코드\n\n</details>\n\n다음",[3145864718,2497970394,2098666142,3794767869,791522037,1915767542,4211625911,1864131023,3956520888,3856036746,2262601828,427589168,3508717349,2419934316,2275557203,3236244534,1015364333,2430208159,2454127616,3601429950,529869697,4224360019,2544894547,3849752900,3844075449,2858901832,2385682867,4125505750,1239612849,3810556367,1669470564,78052558,399387912,1369280822,2270513991,1927129872,2717060320,2397224979,1884380437,2099236215,437377113,2419535703,907081613,2064167767,757330165,1296969177,227417733,2406233664,1942256920,3507025981,2557260178,3508613610,3762586811,3278903145,3943551115,3031864583,774563111,2797922119,535413947,2891064745,907987281,1763860793,3809599718,1181540754,2583612997,1468544832,1036113564,914240319,2477673939,3521707824,3133699680,1742887245,1807901851,1038120921,1715828571,2480918209,1533067252,1158208147,4278186335,3912392700,3677489402,2754825328,3374856440,497232747,2319936091,680649326,1010772674,3340921855,3583629624,552103692,2030123537,873166083,2899348849,4078076195,3924032696,3398197958,4257700218,625264907,3493378475,2061914032,377918516,3745491807,1726143602,1062598486,1262118257,2817259235,1747148227,2490363581,984197974,1488586862,815444106,3058260846,3716474706,4104294481,3812202689,4053652346,1103953967,3755603271,622502140,1575417894,91349626,404492858,496893441,1727043889,3050311944,3543001326,932563418,4037623352,2472544208,3955005953,4071787613,2915211534,1969498966,4259045589,1539611460,4288300204,1478610199,1368662825,823227427,2568328633,1661524055,2307365564]],
+["본문[^1] 과 더\n\n둘째 문단\n\n[^1]: 각주 내용\n\n셋째\n",[3145864718,1357135152,225686387,1310676290,2719477572,396326771,2522849806,1988574806,2469066809,109612125,4202348145,235415927,443200209,1881711561,1650636864,500217200,2970331515,187652705,594130872,4118778178,377520377,1350989363,3985425502,1113165557,1712265888,1883552800,224579743,2106426656,1839315904,3020708315,1760436960,3636723098,3555322440,2142583704,41085397,1636994599]],
+["\n\n \t \n \n\r\n가\r\n\r\n나\r\n```\r\ncode\r\n```\r\n끝**\n\n```js\n안 닫힘 **\n\n  x\n",[3145864718,3863670232,872371350,296882454,3459716662,1733574070,824245344,3633589794,1285389756,96897750,2352657856,3895745266,729052144,17561771,4130334220,3446889539,3360128715,2248071805,3336657597,3843321521,3451289991,1083995898,1625787044,3297029194,3328459114,1689682736,3918684580,1575688430,574353628,87204806,3796251358,160508326,3035305264,3313192248,3387361938,3208015341,176234411,2953161781,1519668751,1689468565,393537739,2211950261,3122051296,4057310992,221508082,1568096280,3576304336,345258676,1858884868,1435592868,3472663952,3043576080,4101535528,414489586,4174934748,122634980,4283468144,3907598876,3649435790]],
+["| a | b |\n|---|---|\n| 1 | **2** |\n\n**a** **b\n`a` `b` `\n\n   ~~~\n x\n~~~~\n\n```lang   more words\n```\n\n``` \n```x\n",[3145864718,3310900378,3119093586,3024499589,650753369,1866828993,1344842605,4125837435,1772636791,509539439,1844375515,3533198917,1362637634,2516365687,315856760,2393139724,2174725415,1725386830,893294973,3696929149,1600994607,3140850843,671575199,3907425228,251380764,1229484824,886416264,4062404206,2566539644,3284199810,2866156104,1137376958,2320354678,1310206866,1509008889,3277292311,4270817701,1889129531,1350569120,1494563586,4209045472,3279871380,2112719506,3690961868,2364414130,1823550418,3713496834,911539831,1221083235,658774719,3701388427,1129877901,2033879629,764565809,3938932449,1005322260,2261051822,3129379302,20676814,3394649734,3987510068,1887957090,2753793781,3622330611,1371397623,3768344467,1181910709,1668707949,3478214079,3864818346,2705013868,3795847862,1030609892,2344180348,621662340,514486733,2982127607,962978755,1458161445,2185220273,896581509,771456193,3822847797,3661374220,2093070393,3574923411,917439576,3525450388,114994005,2442643646,3521766072,1626546520,3342263961,3014792223,1549050325,995159407,244778940,4280959946,1967633848,104843536,2360617448,2483904373,1843595557,2544565951,616713925,2058549171,1803304048,1290428454,941397896]]
+],
+"whole":[
+["# 제목\n\n첫 문단입니다. **굵은 글** 과 `코드` 😀\n둘째 줄\n\n```ts\nconst a = 1;\n\nconst b = `x`;\n```\n\n- 하나\n- 둘\n  - 셋\n\n\n\n마지막 **열린 굵",[["# 제목\n\n","첫 문단입니다. **굵은 글** 과 `코드` 😀\n둘째 줄\n\n","```ts\nconst a = 1;\n\nconst b = `x`;\n```\n","- 하나\n- 둘\n  - 셋\n\n"],"마지막 **열린 굵","마지막 **열린 굵**","# 제목\n\n첫 문단입니다. **굵은 글** 과 `코드` 😀\n둘째 줄\n\n```ts\nconst a = 1;\n\nconst b = `x`;\n```\n\n- 하나\n- 둘\n  - 셋\n\n\n\n마지막 **열린 굵**",[null,null,["ts","const a = 1;\n\nconst b = `x`;"],null],null]],
+["앞 글\n~~~python title=\"a b\"\nprint('가')\n```\n아직 안\n~~~\n바로 뒤\n    ```\n들여쓴 울타리\n\n   ```  \n\n1. 목록 `열린 코드\n\n> 인용\n",[["앞 글\n","~~~python title=\"a b\"\nprint('가')\n```\n아직 안\n~~~\n","바로 뒤\n","    ```\n들여쓴 울타리\n\n   ```  \n","1. 목록 `열린 코드\n\n","> 인용\n\n"],"","","앞 글\n~~~python title=\"a b\"\nprint('가')\n```\n아직 안\n~~~\n바로 뒤\n    ```\n들여쓴 울타리\n\n   ```  \n\n1. 목록 `열린 코드\n\n> 인용\n```",[null,["python","print('가')\n```\n아직 안"],null,["","들여쓴 울타리\n"],null,null],null]],
+["<details>\n<summary>접기</summary>\n\n안쪽 문단\n\n```\n<details>\n```\n\n<details open>\n\n안의 안\n\n</details>\n\n끝\n</details>\n\n뒤 `<details>` 는 코드\n\n</details>\n\n다음",[["<details>\n<summary>접기</summary>\n\n안쪽 문단\n\n```\n<details>\n```\n\n<details open>\n\n안의 안\n\n</details>\n\n끝\n</details>\n\n","뒤 `<details>` 는 코드\n\n","</details>\n\n"],"다음","다음","<details>\n<summary>접기</summary>\n\n안쪽 문단\n\n```\n<details>\n```\n\n<details open>\n\n안의 안\n\n</details>\n\n끝\n</details>\n\n뒤 `<details>` 는 코드\n\n</details>\n\n다음",[null,null,null],null]],
+["본문[^1] 과 더\n\n둘째 문단\n\n[^1]: 각주 내용\n\n셋째\n",[[],"본문[^1] 과 더\n\n둘째 문단\n\n[^1]: 각주 내용\n\n셋째\n","본문[^1] 과 더\n\n둘째 문단\n\n[^1]: 각주 내용\n\n셋째\n","본문[^1] 과 더\n\n둘째 문단\n\n[^1]: 각주 내용\n\n셋째\n",[],null]],
+["\n\n \t \n \n\r\n가\r\n\r\n나\r\n```\r\ncode\r\n```\r\n끝**\n\n```js\n안 닫힘 **\n\n  x\n",[["\r\n가\r\n\r\n나\r\n","```\r\ncode\r\n```\r\n","끝**\n\n"],"```js\n안 닫힘 **\n\n  x\n\n","```js\n안 닫힘 **\n\n  x\n\n```","\n\n \t \n \n\r\n가\r\n\r\n나\r\n```\r\ncode\r\n```\r\n끝**\n\n```js\n안 닫힘 **\n\n  x\n```",[null,["\r","code\r"],null],["js","안 닫힘 **\n\n  x"]]],
+["| a | b |\n|---|---|\n| 1 | **2** |\n\n**a** **b\n`a` `b` `\n\n   ~~~\n x\n~~~~\n\n```lang   more words\n```\n\n``` \n```x\n",[["| a | b |\n|---|---|\n| 1 | **2** |\n\n","**a** **b\n`a` `b` `\n\n","   ~~~\n x\n~~~~\n","```lang   more words\n```\n","``` \n```x\n"],"","","| a | b |\n|---|---|\n| 1 | **2** |\n\n**a** **b\n`a` `b` `\n\n   ~~~\n x\n~~~~\n\n```lang   more words\n```\n\n``` \n```x\n",[null,null,[""," x"],["lang",""],["",""]],null]],
+["",[[],"","","",[],null]],
+[" ",[[],"",""," ",[],null]],
+["\n",[[],"","","\n",[],null]],
+["```",[[],"```","```\n```","```\n```",[],["",""]]],
+["```\n",[[],"```\n\n","```\n\n```","```\n```",[],["",""]]],
+["```\n```",[["```\n```\n"],"","","```\n````",[["",""]],null]],
+["```ts\na",[[],"```ts\na","```ts\na\n```","```ts\na\n```",[],["ts","a"]]],
+["~~~\n```\n~~~",[["~~~\n```\n~~~\n"],"","","~~~\n```\n~~~\n```",[["","```"]],null]],
+["`",[[],"`","``","``",[],null]],
+["``",[[],"``","``","``",[],null]],
+["**",[[],"**","****","****",[],null]],
+["****",[[],"****","****","****",[],null]],
+["a**",[[],"a**","a****","a****",[],null]],
+["`a**",[[],"`a**","`a**`","`a**`",[],null]],
+["```a```",[[],"```a```","```a```\n```","```a```\n```",[],["a```",""]]],
+["\n```x\ny\n```\n",[["```x\ny\n```\n"],"","","\n```x\ny\n```\n",[["x","y"]],null]],
+["[^1]: 각주- a<details>😀글자\t가```</details>\n\n",[[],"[^1]: 각주- a<details>😀글자\t가```</details>\n\n","[^1]: 각주- a<details>😀글자\t가```</details>\n\n","[^1]: 각주- a<details>😀글자\t가```</details>\n\n",[],null]],
+["</details>\n\n",[["</details>\n\n"],"","","</details>\n\n",[null],null]],
+["```a# <details[^ ]:\n\n  가<details",[[],"```a# <details[^ ]:\n\n  가<details","```a# <details[^ ]:\n\n  가<details\n```","```a# <details[^ ]:\n\n  가<details\n```",[],["a#","\n  가<details"]]],
+["가\n\n😀- [^ ]:<details[^ ]: \na```",[["가\n\n"],"😀- [^ ]:<details[^ ]: \na```","😀- [^ ]:<details[^ ]: \na````","가\n\n😀- [^ ]:<details[^ ]: \na````",[null],null]],
+["글자\n\n`a[^ ]:a\n\n<details````",[["글자\n\n","`a[^ ]:a\n\n"],"<details````","<details````","글자\n\n`a[^ ]:a\n\n<details````",[null,null],null]],
+["`\r\n[^1]\na```[^1]글자- 가[^1]",[[],"`\r\n[^1]\na```[^1]글자- 가[^1]","`\r\n[^1]\na```[^1]글자- 가[^1]`","`\r\n[^1]\na```[^1]글자- 가[^1]`",[],null]],
+["　~~~ ",[[],"　~~~ ","　~~~ ","　~~~ ",[],["",""]]],
+["**﻿",[[],"**﻿","**﻿**","**﻿**",[],null]],
+["　````    [^ ]:\t글자````[^ ]:\n\n😀",[["　````    [^ ]:\t글자````[^ ]:\n\n"],"😀","😀","　````    [^ ]:\t글자````[^ ]:\n\n😀",[["`",""]],null]],
+["**<details> [^1]: 각주~~~    ```tsa<detailsx>😀\n\n",[[],"**<details> [^1]: 각주~~~    ```tsa<detailsx>😀\n\n\n","**<details> [^1]: 각주~~~    ```tsa<detailsx>😀\n\n\n","**<details> [^1]: 각주~~~    ```tsa<detailsx>😀\n\n",[],null]],
+["````**````<details😀😀* \n**\n\n\r\n",[[],"````**````<details😀😀* \n**\n\n\r\n\n","````**````<details😀😀* \n**\n\n\r\n\n```","````**````<details😀😀* \n**\n\n\r\n```",[],["`**````<details😀😀*","**"]]],
+["* <detailsx>> [^1]: 각주[^1]</details>\n\n[^1]: 각주\n\n    \n```````",[[],"* <detailsx>> [^1]: 각주[^1]</details>\n\n[^1]: 각주\n\n    \n```````","* <detailsx>> [^1]: 각주[^1]</details>\n\n[^1]: 각주\n\n    \n```````\n```","* <detailsx>> [^1]: 각주[^1]</details>\n\n[^1]: 각주\n\n    \n```````\n```",[],null]],
+["\t</details><details[^ ]:\r\n<details open>    # <detailsx>a> ",[[],"\t</details><details[^ ]:\r\n<details open>    # <detailsx>a> ","\t</details><details[^ ]:\r\n<details open>    # <detailsx>a> ","\t</details><details[^ ]:\r\n<details open>    # <detailsx>a> ",[],null]],
+["`가<details open><details>﻿﻿</details>\t",[[],"`가<details open><details>﻿﻿</details>\t","`가<details open><details>﻿﻿</details>\t`","`가<details open><details>﻿﻿</details>\t`",[],null]],
+["```a```ts[^1]: 각주<detailsx>﻿\t\n가﻿# ",[[],"```a```ts[^1]: 각주<detailsx>﻿\t\n가﻿# ","```a```ts[^1]: 각주<detailsx>﻿\t\n가﻿# \n```","```a```ts[^1]: 각주<detailsx>﻿\t\n가﻿# \n```",[],["a```ts[^1]:","가﻿#"]]],
+["# a<details open>```a",[[],"# a<details open>```a","# a<details open>```a`","# a<details open>```a`",[],null]],
+["a*~~~````````",[[],"a*~~~````````","a*~~~````````","a*~~~````````",[],null]],
+["~~~#   \t\n\n\n\n\n<details open>",[[],"~~~#   \t\n\n\n\n\n<details open>","~~~#   \t\n\n\n\n\n<details open>\n```","~~~#   \t\n\n\n\n\n<details open>\n```",[],["#","\n\n\n\n<details open>"]]],
+["**</details>```ts\t<details  \t\na",[[],"**</details>```ts\t<details  \t\na","**</details>```ts\t<details  \t\na","**</details>```ts\t<details  \t\na",[],null]],
+[" ```ts\n \n\n`😀가 <details　\r\n",[[" ```ts\n \n\n"],"`😀가 <details　\r\n\n","`😀가 <details　\r\n\n"," ```ts\n \n\n`😀가 <details　\r\n",[["ts",""]],null]],
+["[^1]: 각주a```<details\t~~~ <details># <details😀　글자<detailsx>",[[],"[^1]: 각주a```<details\t~~~ <details># <details😀　글자<detailsx>","[^1]: 각주a```<details\t~~~ <details># <details😀　글자<detailsx>`","[^1]: 각주a```<details\t~~~ <details># <details😀　글자<detailsx>`",[],null]],
+["　[^1]글자<details>  ",[[],"　[^1]글자<details>  ","　[^1]글자<details>  ","　[^1]글자<details>  ",[],null]],
+["\n가　a  a",[[],"가　a  a","가　a  a","\n가　a  a",[],null]],
+["*# [^1]*\r\n````<details>**﻿[^ ]:**[^1]\n\n ```",[["*# [^1]*\r\n"],"````<details>**﻿[^ ]:**[^1]\n\n ```","````<details>**﻿[^ ]:**[^1]\n\n ```\n```","*# [^1]*\r\n````<details>**﻿[^ ]:**[^1]\n\n ```\n```",[null],["`<details>**﻿[^",""]]],
+["```*> <detailsx>         \n\n😀﻿\n\n\t  [^1]",[[],"```*> <detailsx>         \n\n😀﻿\n\n\t  [^1]","```*> <detailsx>         \n\n😀﻿\n\n\t  [^1]\n```","```*> <detailsx>         \n\n😀﻿\n\n\t  [^1]\n```",[],["*>","\n😀﻿\n\n\t  [^1]"]]],
+["</details>\n\n```ts# [^1]  `#   ﻿ [^1]",[["</details>\n\n"],"```ts# [^1]  `#   ﻿ [^1]","```ts# [^1]  `#   ﻿ [^1]\n```","</details>\n\n```ts# [^1]  `#   ﻿ [^1]\n```",[null],["ts#",""]]],
+["*글자<details````\n\n*```[^1]*<details",[["*글자<details````\n\n"],"*```[^1]*<details","*```[^1]*<details`","*글자<details````\n\n*```[^1]*<details`",[null],null]],
+["  <details open>[^1]: 각주</details>```ts\n\n<details \n\n~~~- # ```**",[["  <details open>[^1]: 각주</details>```ts\n\n"],"<details \n\n~~~- # ```**","<details \n\n~~~- # ```**\n```","  <details open>[^1]: 각주</details>```ts\n\n<details \n\n~~~- # ```**\n```",[null],null]],
+["*😀**>     - </details>",[[],"*😀**>     - </details>","*😀**>     - </details>**","*😀**>     - </details>**",[],null]],
+["\t<details open>﻿````<detailsx>　글자     [^1]: 각주[^ ]:\n",[[],"\t<details open>﻿````<detailsx>　글자     [^1]: 각주[^ ]:\n\n","\t<details open>﻿````<detailsx>　글자     [^1]: 각주[^ ]:\n\n","\t<details open>﻿````<detailsx>　글자     [^1]: 각주[^ ]:\n",[],null]],
+["```\t",[[],"```\t","```\t\n```","```\t\n```",[],["",""]]],
+["````\t<details",[[],"````\t<details","````\t<details\n```","````\t<details\n```",[],["`\t<details",""]]],
+[" \n\n\n</details>```",[[],"</details>```","</details>````"," \n\n\n</details>````",[],null]],
+["</details>```ts <details open>\r\n````\t<details open>　\n\n",[["</details>```ts <details open>\r\n"],"````\t<details open>　\n\n\n","````\t<details open>　\n\n\n```","</details>```ts <details open>\r\n````\t<details open>　\n\n```",[null],["`\t<details",""]]],
+["가 ```````",[[],"가 ```````","가 ````````","가 ````````",[],null]],
+["`　글자`    ````*  #  😀> **```",[[],"`　글자`    ````*  #  😀> **```","`　글자`    ````*  #  😀> **````","`　글자`    ````*  #  😀> **````",[],null]],
+["````\n\n````<detailsx>\r\n*\r\n",[["````\n\n````<detailsx>\r\n","*\r\n\n"],"","","````\n\n````<detailsx>\r\n*\r\n",[["`",""],null],null]],
+["a\n\n- [^1]: 각주　\t\n\n😀",[["a\n\n","- [^1]: 각주　\t\n\n"],"😀","😀","a\n\n- [^1]: 각주　\t\n\n😀",[null,null],null]],
+["[^1]: 각주[^1]\t[^ ]:<details>　<detailsx>*<detailsx></details>",[[],"[^1]: 각주[^1]\t[^ ]:<details>　<detailsx>*<detailsx></details>","[^1]: 각주[^1]\t[^ ]:<details>　<detailsx>*<detailsx></details>","[^1]: 각주[^1]\t[^ ]:<details>　<detailsx>*<detailsx></details>",[],null]],
+["😀[^1]: 각주- 😀[^1]\t\n\n[^1]       ",[["😀[^1]: 각주- 😀[^1]\t\n\n"],"[^1]       ","[^1]       ","😀[^1]: 각주- 😀[^1]\t\n\n[^1]       ",[null],null]],
+["- a````````\r\n<details\n> 가```ts> **<detailsx>",[[],"- a````````\r\n<details\n> 가```ts> **<detailsx>","- a````````\r\n<details\n> 가```ts> **<detailsx>`","- a````````\r\n<details\n> 가```ts> **<detailsx>`",[],null]],
+["\ta😀﻿﻿[^ ]:[^1]: 각주> ````[^ ]:",[[],"\ta😀﻿﻿[^ ]:[^1]: 각주> ````[^ ]:","\ta😀﻿﻿[^ ]:[^1]: 각주> ````[^ ]:","\ta😀﻿﻿[^ ]:[^1]: 각주> ````[^ ]:",[],null]],
+["    ﻿😀`",[[],"    ﻿😀`","    ﻿😀``","    ﻿😀``",[],null]],
+["\t a\t  <detailsx><details open><detailsx>가</details>😀\n ````</details>",[["\t a\t  <detailsx><details open><detailsx>가</details>😀\n"]," ````</details>"," ````</details>\n```","\t a\t  <detailsx><details open><detailsx>가</details>😀\n ````</details>\n```",[null],["`</details>",""]]],
+["**\n~~~~~~~~~\n<details````",[["**\n"],"~~~~~~~~~\n<details````","~~~~~~~~~\n<details````\n```","**\n~~~~~~~~~\n<details````\n```",[null],["~~~~~~","<details````"]]],
+["* ﻿\n\t😀글자````﻿<details>[^ ]:\t😀````",[[],"* ﻿\n\t😀글자````﻿<details>[^ ]:\t😀````","* ﻿\n\t😀글자````﻿<details>[^ ]:\t😀````","* ﻿\n\t😀글자````﻿<details>[^ ]:\t😀````",[],null]],
+["[^1]: 각주> >      <details open>```ts\n```ts<details　 😀",[[],"[^1]: 각주> >      <details open>```ts\n```ts<details　 😀","[^1]: 각주> >      <details open>```ts\n```ts<details　 😀\n```","[^1]: 각주> >      <details open>```ts\n```ts<details　 😀\n```",[],null]],
+["<details>　가> \n\n```</details>\n\n</details><details><detailsx>> ",[[],"<details>　가> \n\n```</details>\n\n</details><details><detailsx>> ","<details>　가> \n\n```</details>\n\n</details><details><detailsx>> \n```","<details>　가> \n\n```</details>\n\n</details><details><detailsx>> \n```",[],null]],
+["```ts- <details```ts[^1]*[^1]<details> \n\na",[[],"```ts- <details```ts[^1]*[^1]<details> \n\na","```ts- <details```ts[^1]*[^1]<details> \n\na\n```","```ts- <details```ts[^1]*[^1]<details> \n\na\n```",[],["ts-","\na"]]],
+["** ````- ",[[],"** ````- ","** ````- **","** ````- **",[],null]],
+["\n```ts- ",[[],"```ts- ","```ts- \n```","\n```ts- \n```",[],["ts-",""]]],
+["[^1]: 각주# ",[[],"[^1]: 각주# ","[^1]: 각주# ","[^1]: 각주# ",[],null]],
+["a~~~- \n\n    - > ",[["a~~~- \n\n"],"    - > ","    - > ","a~~~- \n\n    - > ",[null],null]],
+["```\t`<details",[[],"```\t`<details","```\t`<details\n```","```\t`<details\n```",[],["`<details",""]]],
+["```[^1]: 각주<detailsx>    [^1]```*\r\n \n\n　# ``` ",[[],"```[^1]: 각주<detailsx>    [^1]```*\r\n \n\n　# ``` ","```[^1]: 각주<detailsx>    [^1]```*\r\n \n\n　# ``` \n```","```[^1]: 각주<detailsx>    [^1]```*\r\n \n\n　# ``` \n```",[],["[^1]:"," \n\n　# ```"]]],
+["    글자<detailsx> <details<details>[^1]> \r\n",[[],"    글자<detailsx> <details<details>[^1]> \r\n\n","    글자<detailsx> <details<details>[^1]> \r\n\n","    글자<detailsx> <details<details>[^1]> \r\n",[],null]],
+["\r\n글자- </details> <detailsx>\n> 글자\n*</details>",[[],"\r\n글자- </details> <detailsx>\n> 글자\n*</details>","\r\n글자- </details> <detailsx>\n> 글자\n*</details>","\r\n글자- </details> <detailsx>\n> 글자\n*</details>",[],null]],
+["<detailsx>`a가*    \n    <details```ts```~~~",[[],"<detailsx>`a가*    \n    <details```ts```~~~","<detailsx>`a가*    \n    <details```ts```~~~","<detailsx>`a가*    \n    <details```ts```~~~",[],null]],
+["*\n",[["*\n\n"],"","","*\n",[null],null]],
+["<details open># ```ts** 　﻿  **﻿<details\t# ",[[],"<details open># ```ts** 　﻿  **﻿<details\t# ","<details open># ```ts** 　﻿  **﻿<details\t# `","<details open># ```ts** 　﻿  **﻿<details\t# `",[],null]],
+["[^1]: 각주[^1]</details>\t　\t[^1]**[^1]: 각주*</details>",[[],"[^1]: 각주[^1]</details>\t　\t[^1]**[^1]: 각주*</details>","[^1]: 각주[^1]</details>\t　\t[^1]**[^1]: 각주*</details>**","[^1]: 각주[^1]</details>\t　\t[^1]**[^1]: 각주*</details>**",[],null]],
+["*```ts😀***\t\r\n글자",[[],"*```ts😀***\t\r\n글자","*```ts😀***\t\r\n글자","*```ts😀***\t\r\n글자",[],null]],
+["\n\n- \n\n가",[["- \n\n"],"가","가","\n\n- \n\n가",[null],null]],
+["[^ ]:[^1]\n<details>",[[],"[^ ]:[^1]\n<details>","[^ ]:[^1]\n<details>","[^ ]:[^1]\n<details>",[],null]],
+["~~~# </details>[^1]: 각주<detailsx>\r\n**\t<details open>\n\n````",[[],"~~~# </details>[^1]: 각주<detailsx>\r\n**\t<details open>\n\n````","~~~# </details>[^1]: 각주<detailsx>\r\n**\t<details open>\n\n````","~~~# </details>[^1]: 각주<detailsx>\r\n**\t<details open>\n\n````",[],["#","**\t<details open>\n\n````"]]],
+["\n  😀`[^ ]:\n</details><details open>[^1]글자[^ ]:    ",[[],"  😀`[^ ]:\n</details><details open>[^1]글자[^ ]:    ","  😀`[^ ]:\n</details><details open>[^1]글자[^ ]:    ","\n  😀`[^ ]:\n</details><details open>[^1]글자[^ ]:    ",[],null]],
+["```\n\n글자> ``````~~~\t    **\r\n*\t글자 ",[[],"```\n\n글자> ``````~~~\t    **\r\n*\t글자 ","```\n\n글자> ``````~~~\t    **\r\n*\t글자 \n```","```\n\n글자> ``````~~~\t    **\r\n*\t글자 \n```",[],["","\n글자> ``````~~~\t    **\r\n*\t글자"]]],
+["~~~** ```tsa<details\n[^1]: 각주```ts\n\n",[[],"~~~** ```tsa<details\n[^1]: 각주```ts\n\n","~~~** ```tsa<details\n[^1]: 각주```ts\n\n```","~~~** ```tsa<details\n[^1]: 각주```ts\n\n```",[],["** ```tsa<details","[^1]: 각주```ts"]]],
+["\r\n<detailsx>\t\r\n<details<detailsx>﻿````ts",[[],"\r\n<detailsx>\t\r\n<details<detailsx>﻿````ts","\r\n<detailsx>\t\r\n<details<detailsx>﻿````ts","\r\n<detailsx>\t\r\n<details<detailsx>﻿````ts",[],null]],
+[">   <details```\r\n ````\n  \t> 가<details>a",[[],">   <details```\r\n ````\n  \t> 가<details>a",">   <details```\r\n ````\n  \t> 가<details>a",">   <details```\r\n ````\n  \t> 가<details>a",[],null]],
+["**</details>\n**\t",[[],"**</details>\n**\t","**</details>\n**\t**","**</details>\n**\t**",[],null]],
+["가````﻿",[[],"가````﻿","가````﻿","가````﻿",[],null]],
+["\n[^1]: 각주<details>~~~",[[],"\n[^1]: 각주<details>~~~","\n[^1]: 각주<details>~~~","\n[^1]: 각주<details>~~~",[],null]],
+["<details<details",[[],"<details<details","<details<details","<details<details",[],null]],
+["가가````가\t가- ````</details>      ~~~﻿",[[],"가가````가\t가- ````</details>      ~~~﻿","가가````가\t가- ````</details>      ~~~﻿","가가````가\t가- ````</details>      ~~~﻿",[],null]],
+["    글자\n\r\n```ts<details></details>~~~> >    😀 ",[["    글자\n\r\n"],"```ts<details></details>~~~> >    😀 ","```ts<details></details>~~~> >    😀 \n```","    글자\n\r\n```ts<details></details>~~~> >    😀 \n```",[null],["ts<details></details>~~~>",""]]],
+["글자[^1]> \r\n<details open><details[^1]: 각주<detailsx>> ````\t글자```",[[],"글자[^1]> \r\n<details open><details[^1]: 각주<detailsx>> ````\t글자```","글자[^1]> \r\n<details open><details[^1]: 각주<detailsx>> ````\t글자````","글자[^1]> \r\n<details open><details[^1]: 각주<detailsx>> ````\t글자````",[],null]],
+["[^ ]:> [^1]~~~",[[],"[^ ]:> [^1]~~~","[^ ]:> [^1]~~~","[^ ]:> [^1]~~~",[],null]],
+["﻿```ts\n\n[^1]\n    ",[["﻿```ts\n\n","[^1]\n    \n"],"","","﻿```ts\n\n[^1]\n    ",[null,null],null]],
+["\r\n````\na</details> <detailsx>\n",[[],"\r\n````\na</details> <detailsx>\n\n","\r\n````\na</details> <detailsx>\n\n```","\r\n````\na</details> <detailsx>\n```",[],["`","a</details> <detailsx>"]]],
+["\n\n글자<detailsx>글자**<details>글자# ```\t\n",[[],"글자<detailsx>글자**<details>글자# ```\t\n\n","글자<detailsx>글자**<details>글자# ```\t\n\n","\n\n글자<detailsx>글자**<details>글자# ```\t\n",[],null]],
+["``````ts  [^1]",[[],"``````ts  [^1]","``````ts  [^1]\n```","``````ts  [^1]\n```",[],["```ts",""]]],
+["\n\n    \n\n",[[],"","","\n\n    \n\n",[],null]],
+["😀```",[[],"😀```","😀````","😀````",[],null]],
+[" 글자\t\n\n[^1]　﻿```😀`﻿<details>",[[" 글자\t\n\n"],"[^1]　﻿```😀`﻿<details>","[^1]　﻿```😀`﻿<details>"," 글자\t\n\n[^1]　﻿```😀`﻿<details>",[null],null]],
+["a````**글자[^1]: 각주> <detailsx>",[[],"a````**글자[^1]: 각주> <detailsx>","a````**글자[^1]: 각주> <detailsx>**","a````**글자[^1]: 각주> <detailsx>**",[],null]],
+["*    ﻿**~~~﻿[^1]- 　😀</details>```ts ",[[],"*    ﻿**~~~﻿[^1]- 　😀</details>```ts ","*    ﻿**~~~﻿[^1]- 　😀</details>```ts `","*    ﻿**~~~﻿[^1]- 　😀</details>```ts `",[],null]],
+["`> \r\n\n\n</details>~~~\n\n",[["`> \r\n\n","</details>~~~\n\n"],"","","`> \r\n\n\n</details>~~~\n\n",[null,null],null]],
+["\n\t😀가[^1]: 각주~~~\n` [^1]　````",[[],"\t😀가[^1]: 각주~~~\n` [^1]　````","\t😀가[^1]: 각주~~~\n` [^1]　`````","\n\t😀가[^1]: 각주~~~\n` [^1]　`````",[],null]],
+["- \t",[[],"- \t","- \t","- \t",[],null]],
+["\t<details>```  [^1]: 각주````>       > \n\n가[^1]",[[],"\t<details>```  [^1]: 각주````>       > \n\n가[^1]","\t<details>```  [^1]: 각주````>       > \n\n가[^1]","\t<details>```  [^1]: 각주````>       > \n\n가[^1]",[],null]],
+[" <details open>😀가</details><details<details>　  <detailsx>\n\n<details>",[[]," <details open>😀가</details><details<details>　  <detailsx>\n\n<details>"," <details open>😀가</details><details<details>　  <detailsx>\n\n<details>"," <details open>😀가</details><details<details>　  <detailsx>\n\n<details>",[],null]],
+[" 😀# [^1]가```ts😀",[[]," 😀# [^1]가```ts😀"," 😀# [^1]가```ts😀`"," 😀# [^1]가```ts😀`",[],null]],
+["a[^1]　```가\n<details open>```",[[],"a[^1]　```가\n<details open>```","a[^1]　```가\n<details open>````","a[^1]　```가\n<details open>````",[],null]],
+["\n <details open>\r\n",[[]," <details open>\r\n\n"," <details open>\r\n\n","\n <details open>\r\n",[],null]],
+["[^1]: 각주\n\n<detailsx>\n\n\n\n",[[],"[^1]: 각주\n\n<detailsx>\n\n\n\n","[^1]: 각주\n\n<detailsx>\n\n\n\n","[^1]: 각주\n\n<detailsx>\n\n\n\n",[],null]],
+["    <detailsx>  ~~~***a- 글자 - \n\n\r\n",[["    <detailsx>  ~~~***a- 글자 - \n\n"],"","","    <detailsx>  ~~~***a- 글자 - \n\n\r\n",[null],null]],
+["[^ ]:-  ﻿",[[],"[^ ]:-  ﻿","[^ ]:-  ﻿","[^ ]:-  ﻿",[],null]],
+["\na~~~> ```</details>`> - ",[[],"a~~~> ```</details>`> - ","a~~~> ```</details>`> - ","\na~~~> ```</details>`> - ",[],null]],
+["😀\n\n\t```[^1]> **- <details>",[["😀\n\n"],"\t```[^1]> **- <details>","\t```[^1]> **- <details>`","😀\n\n\t```[^1]> **- <details>`",[null],["[^1]>",""]]],
+["`<details>\n[^1]: 각주<details>```</details><details\n<details open>😀",[[],"`<details>\n[^1]: 각주<details>```</details><details\n<details open>😀","`<details>\n[^1]: 각주<details>```</details><details\n<details open>😀","`<details>\n[^1]: 각주<details>```</details><details\n<details open>😀",[],null]],
+["가 [^1]\n\n<details open>﻿글자a<detailsx>- ",[["가 [^1]\n\n"],"<details open>﻿글자a<detailsx>- ","<details open>﻿글자a<detailsx>- ","가 [^1]\n\n<details open>﻿글자a<detailsx>- ",[null],null]],
+["````\n\n  <detailsx>      ",[[],"````\n\n  <detailsx>      ","````\n\n  <detailsx>      \n```","````\n\n  <detailsx>      \n```",[],["`","\n  <detailsx>"]]],
+[" ````가",[[]," ````가"," ````가"," ````가",[],["`가",""]]],
+["```````[^1]: 각주# ```",[[],"```````[^1]: 각주# ```","```````[^1]: 각주# ```\n```","```````[^1]: 각주# ```\n```",[],["````[^1]:",""]]],
+[" 글자글자[^1]: 각주<details># **- \t가# <details open> ",[[]," 글자글자[^1]: 각주<details># **- \t가# <details open> "," 글자글자[^1]: 각주<details># **- \t가# <details open> **"," 글자글자[^1]: 각주<details># **- \t가# <details open> **",[],null]],
+["```ts    * </details># ﻿[^ ]:\t- ",[[],"```ts    * </details># ﻿[^ ]:\t- ","```ts    * </details># ﻿[^ ]:\t- \n```","```ts    * </details># ﻿[^ ]:\t- \n```",[],["ts",""]]],
+["\t</details>> [^ ]:````　[^1]: 각주　",[[],"\t</details>> [^ ]:````　[^1]: 각주　","\t</details>> [^ ]:````　[^1]: 각주　","\t</details>> [^ ]:````　[^1]: 각주　",[],null]],
+["# 😀",[[],"# 😀","# 😀","# 😀",[],null]],
+["`\n\n<details open>~~~[^1]: 각주````[^1]```  a[^1]: 각주",[["`\n\n"],"<details open>~~~[^1]: 각주````[^1]```  a[^1]: 각주","<details open>~~~[^1]: 각주````[^1]```  a[^1]: 각주`","`\n\n<details open>~~~[^1]: 각주````[^1]```  a[^1]: 각주`",[null],null]],
+["** [^ ]:> </details> ",[[],"** [^ ]:> </details> ","** [^ ]:> </details> **","** [^ ]:> </details> **",[],null]],
+["# </details>**``````\n\n>   ```~~~*",[["# </details>**``````\n\n"],">   ```~~~*",">   ```~~~*`","# </details>**``````\n\n>   ```~~~*`",[null],null]],
+["  <details  ",[[],"  <details  ","  <details  ","  <details  ",[],null]],
+["글자<detailsx># \n[^1]: 각주[^ ]:　",[[],"글자<detailsx># \n[^1]: 각주[^ ]:　","글자<detailsx># \n[^1]: 각주[^ ]:　","글자<detailsx># \n[^1]: 각주[^ ]:　",[],null]],
+["가\n\n# ",[["가\n\n"],"# ","# ","가\n\n# ",[null],null]],
+["\n[^1]: 각주*글자\t```tsa# ```\t```",[[],"\n[^1]: 각주*글자\t```tsa# ```\t```","\n[^1]: 각주*글자\t```tsa# ```\t````","\n[^1]: 각주*글자\t```tsa# ```\t````",[],null]],
+["😀﻿```  <detailsx>[^1]: 각주<details open><details open>",[[],"😀﻿```  <detailsx>[^1]: 각주<details open><details open>","😀﻿```  <detailsx>[^1]: 각주<details open><details open>`","😀﻿```  <detailsx>[^1]: 각주<details open><details open>`",[],null]],
+["    [^1]　\r\n```ts</details>````<details open>[^ ]:[^1]*# *- ",[["    [^1]　\r\n"],"```ts</details>````<details open>[^ ]:[^1]*# *- ","```ts</details>````<details open>[^ ]:[^1]*# *- \n```","    [^1]　\r\n```ts</details>````<details open>[^ ]:[^1]*# *- \n```",[null],["ts</details>````<details",""]]],
+["<details open><detailsx>",[[],"<details open><detailsx>","<details open><detailsx>","<details open><detailsx>",[],null]],
+["글자<details><details open>",[[],"글자<details><details open>","글자<details><details open>","글자<details><details open>",[],null]],
+["[^ ]:\n\n**~~~```    \r\n```> \n\n# <details<detailsx>",[["[^ ]:\n\n","**~~~```    \r\n"],"```> \n\n# <details<detailsx>","```> \n\n# <details<detailsx>\n```","[^ ]:\n\n**~~~```    \r\n```> \n\n# <details<detailsx>\n```",[null,null],[">","\n# <details<detailsx>"]]],
+["-       \t 　a<detailsx>",[[],"-       \t 　a<detailsx>","-       \t 　a<detailsx>","-       \t 　a<detailsx>",[],null]],
+["- ```<details\na\n<details[^ ]:# [^1]: 각주\n\n[^ ]:```ts<details>",[["- ```<details\na\n<details[^ ]:# [^1]: 각주\n\n"],"[^ ]:```ts<details>","[^ ]:```ts<details>`","- ```<details\na\n<details[^ ]:# [^1]: 각주\n\n[^ ]:```ts<details>`",[null],null]],
+[" \n\n\n<details[^1]﻿- **[^1]\n\n\t`",[["<details[^1]﻿- **[^1]\n\n"],"\t`","\t``"," \n\n\n<details[^1]﻿- **[^1]\n\n\t``",[null],null]],
+["```[^1]",[[],"```[^1]","```[^1]\n```","```[^1]\n```",[],["[^1]",""]]],
+["[^1]~~~[^1]: 각주a<details open>\n~~~<details \n\n`글자　글자[^1]: 각주",[[],"[^1]~~~[^1]: 각주a<details open>\n~~~<details \n\n`글자　글자[^1]: 각주","[^1]~~~[^1]: 각주a<details open>\n~~~<details \n\n`글자　글자[^1]: 각주\n```","[^1]~~~[^1]: 각주a<details open>\n~~~<details \n\n`글자　글자[^1]: 각주\n```",[],null]],
+["``````> <details<details~~~`[^ ]:~~~글자",[[],"``````> <details<details~~~`[^ ]:~~~글자","``````> <details<details~~~`[^ ]:~~~글자\n```","``````> <details<details~~~`[^ ]:~~~글자\n```",[],["```>",""]]],
+["[^1]\n> *\t😀\n\n[^1]: 각주*<details\r\n[^1]: 각주",[[],"[^1]\n> *\t😀\n\n[^1]: 각주*<details\r\n[^1]: 각주","[^1]\n> *\t😀\n\n[^1]: 각주*<details\r\n[^1]: 각주","[^1]\n> *\t😀\n\n[^1]: 각주*<details\r\n[^1]: 각주",[],null]],
+["<detailsx>  a",[[],"<detailsx>  a","<detailsx>  a","<detailsx>  a",[],null]],
+["````</details><detailsx>`````",[[],"````</details><detailsx>`````","````</details><detailsx>`````\n```","````</details><detailsx>`````\n```",[],["`</details><detailsx>`````",""]]],
+["[^ ]:\t> \n\n - 　 <details\r\n> \n\n",[["[^ ]:\t> \n\n"]," - 　 <details\r\n> \n\n\n"," - 　 <details\r\n> \n\n\n","[^ ]:\t> \n\n - 　 <details\r\n> \n\n",[null],null]],
+["﻿가",[[],"﻿가","﻿가","﻿가",[],null]],
+["[^1][^ ]:<details<details글자~~~\n\n [^1]: 각주",[["[^1][^ ]:<details<details글자~~~\n\n"]," [^1]: 각주"," [^1]: 각주","[^1][^ ]:<details<details글자~~~\n\n [^1]: 각주",[null],null]],
+["~~~**",[[],"~~~**","~~~**\n```","~~~**\n```",[],["**",""]]],
+["　 # \n</details>`[^ ]:**[^ ]:\t😀",[[],"　 # \n</details>`[^ ]:**[^ ]:\t😀","　 # \n</details>`[^ ]:**[^ ]:\t😀`","　 # \n</details>`[^ ]:**[^ ]:\t😀`",[],null]],
+[" 😀\t *a \n\n- ",[[" 😀\t *a \n\n"],"- ","- "," 😀\t *a \n\n- ",[null],null]],
+["- [^1]: 각주> *[^1]글자\n\n> \n",[["- [^1]: 각주> *[^1]글자\n\n","> \n\n"],"","","- [^1]: 각주> *[^1]글자\n\n> \n",[null,null],null]],
+["<detailsx>글자\r\n\r\n\r\n",[["<detailsx>글자\r\n\r\n\r\n\n"],"","","<detailsx>글자\r\n\r\n\r\n",[null],null]],
+["　글자```[^ ]:\n`가　",[[],"　글자```[^ ]:\n`가　","　글자```[^ ]:\n`가　`","　글자```[^ ]:\n`가　`",[],null]],
+["﻿\n\n글자가<details```**# ",[["﻿\n\n"],"글자가<details```**# ","글자가<details```**# `","﻿\n\n글자가<details```**# `",[null],null]],
+["<details😀\n```<details```\r\n\n﻿[^ ]:\n",[["<details😀\n"],"```<details```\r\n\n﻿[^ ]:\n\n","```<details```\r\n\n﻿[^ ]:\n\n```","<details😀\n```<details```\r\n\n﻿[^ ]:\n```",[null],["<details```\r","\n﻿[^ ]:"]]],
+["　```  [^1]: 각주</details>*\n\n  \n```    ",[["　```  [^1]: 각주</details>*\n\n"],"```    ","```    \n```","　```  [^1]: 각주</details>*\n\n  \n```    \n```",[["[^1]:",""]],["",""]]],
+["a\n- [^1]가```<details>",[[],"a\n- [^1]가```<details>","a\n- [^1]가```<details>`","a\n- [^1]가```<details>`",[],null]],
+["a\r\n",[["a\r\n\n"],"","","a\r\n",[null],null]],
+["[^1]: 각주<detailsx>`- **<detailsx><details````",[[],"[^1]: 각주<detailsx>`- **<detailsx><details````","[^1]: 각주<detailsx>`- **<detailsx><details`````","[^1]: 각주<detailsx>`- **<detailsx><details`````",[],null]],
+["*😀```````ts😀-      \t```",[[],"*😀```````ts😀-      \t```","*😀```````ts😀-      \t```","*😀```````ts😀-      \t```",[],null]],
+["```ts````[^1]*\r\n  </details>",[[],"```ts````[^1]*\r\n  </details>","```ts````[^1]*\r\n  </details>\n```","```ts````[^1]*\r\n  </details>\n```",[],["ts````[^1]*\r","  </details>"]]],
+["<detailsx><details>```ts 가<details\n\n<details open>",[[],"<detailsx><details>```ts 가<details\n\n<details open>","<detailsx><details>```ts 가<details\n\n<details open>","<detailsx><details>```ts 가<details\n\n<details open>",[],null]],
+["\n[^1]﻿a\t \r\n가",[[],"[^1]﻿a\t \r\n가","[^1]﻿a\t \r\n가","\n[^1]﻿a\t \r\n가",[],null]],
+["</details>*　　 😀  ~~~    가- ",[[],"</details>*　　 😀  ~~~    가- ","</details>*　　 😀  ~~~    가- ","</details>*　　 😀  ~~~    가- ",[],null]],
+["　<details`\n<details>````글자",[[],"　<details`\n<details>````글자","　<details`\n<details>````글자","　<details`\n<details>````글자",[],null]],
+["가\r\n ",[["가\r\n \n"],"","","가\r\n ",[null],null]],
+["# # **a [^ ]:\n```**</details>\n**글자**",[["# # **a [^ ]:\n"],"```**</details>\n**글자**","```**</details>\n**글자**\n```","# # **a [^ ]:\n```**</details>\n**글자**\n```",[null],["**</details>","**글자**"]]],
+["</details>*[^ ]: -  # **<details>```ts> <details>",[[],"</details>*[^ ]: -  # **<details>```ts> <details>","</details>*[^ ]: -  # **<details>```ts> <details>`","</details>*[^ ]: -  # **<details>```ts> <details>`",[],null]],
+["a</details>**# \r\n글자````\n [^ ]:\n글자````** ",[[],"a</details>**# \r\n글자````\n [^ ]:\n글자````** ","a</details>**# \r\n글자````\n [^ ]:\n글자````** **","a</details>**# \r\n글자````\n [^ ]:\n글자````** **",[],null]],
+["</details>﻿[^1]: 각주<details글자~~~~~~```\n``` ",[["</details>﻿[^1]: 각주<details글자~~~~~~```\n"],"``` ","``` \n```","</details>﻿[^1]: 각주<details글자~~~~~~```\n``` \n```",[null],["",""]]],
+["```ts\t```  \n\n ",[[],"```ts\t```  \n\n ","```ts\t```  \n\n \n```","```ts\t```  \n\n \n```",[],["ts\t```",""]]],
+["`😀- `😀<details</details><details open>~~~[^1][^1]: 각주가글자`*",[[],"`😀- `😀<details</details><details open>~~~[^1][^1]: 각주가글자`*","`😀- `😀<details</details><details open>~~~[^1][^1]: 각주가글자`*`","`😀- `😀<details</details><details open>~~~[^1][^1]: 각주가글자`*`",[],null]],
+["<details open>﻿",[[],"<details open>﻿","<details open>﻿","<details open>﻿",[],null]],
+["```<detailsx>\n- ﻿```ts",[[],"```<detailsx>\n- ﻿```ts","```<detailsx>\n- ﻿```ts\n```","```<detailsx>\n- ﻿```ts\n```",[],["<detailsx>","- ﻿```ts"]]],
+["😀글자가\n\n<details가# ﻿　a",[["😀글자가\n\n"],"<details가# ﻿　a","<details가# ﻿　a","😀글자가\n\n<details가# ﻿　a",[null],null]],
+["글자# ```````ts```ts~~~ [^ ]:<details><details>",[[],"글자# ```````ts```ts~~~ [^ ]:<details><details>","글자# ```````ts```ts~~~ [^ ]:<details><details>","글자# ```````ts```ts~~~ [^ ]:<details><details>",[],null]],
+["    **　````<detailsx><details></details>[^1]*",[[],"    **　````<detailsx><details></details>[^1]*","    **　````<detailsx><details></details>[^1]***","    **　````<detailsx><details></details>[^1]***",[],null]],
+["글자<details>\t</details>```a가",[[],"글자<details>\t</details>```a가","글자<details>\t</details>```a가`","글자<details>\t</details>```a가`",[],null]],
+["글자 `가<details open>",[[],"글자 `가<details open>","글자 `가<details open>`","글자 `가<details open>`",[],null]],
+["\n</details>[^1]﻿",[[],"</details>[^1]﻿","</details>[^1]﻿","\n</details>[^1]﻿",[],null]],
+["\n\ta\n ```ts# > a[^1]: 각주</details>",[[],"\ta\n ```ts# > a[^1]: 각주</details>","\ta\n ```ts# > a[^1]: 각주</details>`","\n\ta\n ```ts# > a[^1]: 각주</details>`",[],null]],
+["\n\n**```﻿- [^1]: 각주",[[],"**```﻿- [^1]: 각주","**```﻿- [^1]: 각주`","\n\n**```﻿- [^1]: 각주`",[],null]],
+["\na\n가\n\n```  ```ts",[["a\n가\n\n"],"```  ```ts","```  ```ts\n```","\na\n가\n\n```  ```ts\n```",[null],["```ts",""]]],
+["- \n# \n    ",[["- \n# \n    \n"],"","","- \n# \n    ",[null],null]],
+["[^1]: 각주[^ ]:# 😀- `\t``````\r\n<details open>글자[^1]: 각주*</details>",[[],"[^1]: 각주[^ ]:# 😀- `\t``````\r\n<details open>글자[^1]: 각주*</details>","[^1]: 각주[^ ]:# 😀- `\t``````\r\n<details open>글자[^1]: 각주*</details>","[^1]: 각주[^ ]:# 😀- `\t``````\r\n<details open>글자[^1]: 각주*</details>",[],null]],
+["# ```` ```````    \n````\t[^1]\t\n\n　",[["# ```` ```````    \n"],"````\t[^1]\t\n\n　","````\t[^1]\t\n\n　\n```","# ```` ```````    \n````\t[^1]\t\n\n　\n```",[null],["`\t[^1]",""]]],
+["[^ ]:\n\n[^ ]:",[["[^ ]:\n\n"],"[^ ]:","[^ ]:","[^ ]:\n\n[^ ]:",[null],null]],
+["a글자가```[^1]- [^1]: 각주\n\na<details>- 글자</details>> \t",[["a글자가```[^1]- [^1]: 각주\n\n"],"a<details>- 글자</details>> \t","a<details>- 글자</details>> \t","a글자가```[^1]- [^1]: 각주\n\na<details>- 글자</details>> \t",[null],null]],
+["\t <details>\r\n😀<details><details open><detailsx>~~~ [^1]: 각주  ",[[],"\t <details>\r\n😀<details><details open><detailsx>~~~ [^1]: 각주  ","\t <details>\r\n😀<details><details open><detailsx>~~~ [^1]: 각주  ","\t <details>\r\n😀<details><details open><detailsx>~~~ [^1]: 각주  ",[],null]],
+["```\t<details>```\n**<details> ",[[],"```\t<details>```\n**<details> ","```\t<details>```\n**<details> \n```","```\t<details>```\n**<details> \n```",[],["<details>```","**<details>"]]],
+["\t*\n<details open>```　```가  <details open>😀*",[[],"\t*\n<details open>```　```가  <details open>😀*","\t*\n<details open>```　```가  <details open>😀*","\t*\n<details open>```　```가  <details open>😀*",[],null]],
+["😀 \r\n글자[^1]\n",[["😀 \r\n글자[^1]\n\n"],"","","😀 \r\n글자[^1]\n",[null],null]],
+["﻿<detailsx>```* <details open>**\n\n~~~\n\t  <details><detailsx>",[[],"﻿<detailsx>```* <details open>**\n\n~~~\n\t  <details><detailsx>","﻿<detailsx>```* <details open>**\n\n~~~\n\t  <details><detailsx>\n```","﻿<detailsx>```* <details open>**\n\n~~~\n\t  <details><detailsx>\n```",[],null]],
+["`[^1]: 각주 <details  ",[[],"`[^1]: 각주 <details  ","`[^1]: 각주 <details  `","`[^1]: 각주 <details  `",[],null]],
+[" \r\n[^1]: 각주[^1]**",[[]," \r\n[^1]: 각주[^1]**"," \r\n[^1]: 각주[^1]****"," \r\n[^1]: 각주[^1]****",[],null]],
+[" > [^1]: 각주<details>```````ts- `　\n> \r\n```ts```ts[^1]: 각주",[[]," > [^1]: 각주<details>```````ts- `　\n> \r\n```ts```ts[^1]: 각주"," > [^1]: 각주<details>```````ts- `　\n> \r\n```ts```ts[^1]: 각주\n```"," > [^1]: 각주<details>```````ts- `　\n> \r\n```ts```ts[^1]: 각주\n```",[],null]],
+["　[^1]가\n~~~**```ts> 글자`가",[["　[^1]가\n"],"~~~**```ts> 글자`가","~~~**```ts> 글자`가\n```","　[^1]가\n~~~**```ts> 글자`가\n```",[null],["**```ts>",""]]],
+["😀```\r\n",[["😀```\r\n\n"],"","","😀```\r\n",[null],null]],
+["\t```ts글자😀[^ ]:```a<details>    ",[[],"\t```ts글자😀[^ ]:```a<details>    ","\t```ts글자😀[^ ]:```a<details>    ","\t```ts글자😀[^ ]:```a<details>    ",[],["ts글자😀[^",""]]],
+["　~~~",[[],"　~~~","　~~~","　~~~",[],["",""]]],
+[" 　[^1]\r\n<details open># [^ ]:﻿`",[[]," 　[^1]\r\n<details open># [^ ]:﻿`"," 　[^1]\r\n<details open># [^ ]:﻿``"," 　[^1]\r\n<details open># [^ ]:﻿``",[],null]],
+["[^1]\r\n[^1]-     가```~~~a\n~~~글자\r\n",[["[^1]\r\n[^1]-     가```~~~a\n"],"~~~글자\r\n\n","~~~글자\r\n\n```","[^1]\r\n[^1]-     가```~~~a\n~~~글자\r\n```",[null],["글자",""]]],
+["# <details[^1]: 각주[^ ]:😀\n\n</details> \n</details>```ts</details>　",[["# <details[^1]: 각주[^ ]:😀\n\n"],"</details> \n</details>```ts</details>　","</details> \n</details>```ts</details>　`","# <details[^1]: 각주[^ ]:😀\n\n</details> \n</details>```ts</details>　`",[null],null]],
+["\t  😀",[[],"\t  😀","\t  😀","\t  😀",[],null]],
+["    　",[[],"","","    　",[],null]],
+["> 😀    [^1]: 각주﻿~~~",[[],"> 😀    [^1]: 각주﻿~~~","> 😀    [^1]: 각주﻿~~~","> 😀    [^1]: 각주﻿~~~",[],null]],
+["a\n    😀<details `\n\n***<detailsx>\n\n````  ",[[],"a\n    😀<details `\n\n***<detailsx>\n\n````  ","a\n    😀<details `\n\n***<detailsx>\n\n````  \n```","a\n    😀<details `\n\n***<detailsx>\n\n````  \n```",[],null]],
+[" \n\n가**- ",[[],"가**- ","가**- **"," \n\n가**- **",[],null]],
+["```[^ ]:\n\n",[[],"```[^ ]:\n\n\n","```[^ ]:\n\n\n```","```[^ ]:\n\n```",[],["[^",""]]],
+["```ts\n",[[],"```ts\n\n","```ts\n\n```","```ts\n```",[],["ts",""]]],
+["**\t# ```ts\n </details>",[[],"**\t# ```ts\n </details>","**\t# ```ts\n </details>","**\t# ```ts\n </details>",[],null]],
+["가가````\r\n**　  ```",[[],"가가````\r\n**　  ```","가가````\r\n**　  ````","가가````\r\n**　  ````",[],null]],
+["<details> <details open> a\n ﻿\n\n[^ ]:    **글자a﻿",[[],"<details> <details open> a\n ﻿\n\n[^ ]:    **글자a﻿","<details> <details open> a\n ﻿\n\n[^ ]:    **글자a﻿**","<details> <details open> a\n ﻿\n\n[^ ]:    **글자a﻿**",[],null]],
+["[^ ]:글자<details>> \n**```ts",[[],"[^ ]:글자<details>> \n**```ts","[^ ]:글자<details>> \n**```ts`","[^ ]:글자<details>> \n**```ts`",[],null]],
+["😀<details[^1]: 각주",[[],"😀<details[^1]: 각주","😀<details[^1]: 각주","😀<details[^1]: 각주",[],null]],
+["~~~  \n# \r\n    ````\n\n",[[],"~~~  \n# \r\n    ````\n\n\n","~~~  \n# \r\n    ````\n\n\n","~~~  \n# \r\n    ````\n\n",[],["","# \r\n    ````"]]],
+["<details open>  ",[[],"<details open>  ","<details open>  ","<details open>  ",[],null]],
+["\n\n\n\n",[[],"","","\n\n\n\n",[],null]],
+["<details open>😀> - 😀\n\n　</details>  # ",[[],"<details open>😀> - 😀\n\n　</details>  # ","<details open>😀> - 😀\n\n　</details>  # ","<details open>😀> - 😀\n\n　</details>  # ",[],null]],
+["\n <detailsx>> ﻿`<details> `~~~```글자﻿<detailsx>",[[]," <detailsx>> ﻿`<details> `~~~```글자﻿<detailsx>"," <detailsx>> ﻿`<details> `~~~```글자﻿<detailsx>`","\n <detailsx>> ﻿`<details> `~~~```글자﻿<detailsx>`",[],null]],
+["  ~~~# ﻿﻿[^1]> [^1]: 각주``````# ",[[],"  ~~~# ﻿﻿[^1]> [^1]: 각주``````# ","  ~~~# ﻿﻿[^1]> [^1]: 각주``````# \n```","  ~~~# ﻿﻿[^1]> [^1]: 각주``````# \n```",[],["#",""]]],
+["    **",[[],"    **","    ****","    ****",[],null]],
+["```글자````\n\n\n**`[^1]: 각주 \r\n````",[["```글자````\n\n\n**`[^1]: 각주 \r\n````\n"],"","","```글자````\n\n\n**`[^1]: 각주 \r\n````",[["글자````","\n\n**`[^1]: 각주 \r"]],null]],
+["- \n",[["- \n\n"],"","","- \n",[null],null]],
+["    [^ ]:````[^ ]:가*``` 　",[[],"    [^ ]:````[^ ]:가*``` 　","    [^ ]:````[^ ]:가*``` 　`","    [^ ]:````[^ ]:가*``` 　`",[],null]],
+["~~~﻿\n ```ts",[[],"~~~﻿\n ```ts","~~~﻿\n ```ts`","~~~﻿\n ```ts`",[],["﻿"," ```ts"]]],
+[" 가<details <details",[[]," 가<details <details"," 가<details <details"," 가<details <details",[],null]],
+["<details```\n[^ ]:\r\n[^ ]:```ts-  ",[[],"<details```\n[^ ]:\r\n[^ ]:```ts-  ","<details```\n[^ ]:\r\n[^ ]:```ts-  `","<details```\n[^ ]:\r\n[^ ]:```ts-  `",[],null]],
+["가<details><details>\n\n**[^1]```ts```ts\n\n</details></details> *",[[],"가<details><details>\n\n**[^1]```ts```ts\n\n</details></details> *","가<details><details>\n\n**[^1]```ts```ts\n\n</details></details> *","가<details><details>\n\n**[^1]```ts```ts\n\n</details></details> *",[],null]],
+[" ```<details",[[]," ```<details"," ```<details`"," ```<details`",[],["<details",""]]],
+["　a    가~~~~~~[^ ]:\n```**",[["　a    가~~~~~~[^ ]:\n"],"```**","```**\n```","　a    가~~~~~~[^ ]:\n```**\n```",[null],["**",""]]],
+["[^ ]:\n\n가- <detailsx><detailsx>```````　\n",[["[^ ]:\n\n","가- <detailsx><detailsx>```````　\n\n"],"","","[^ ]:\n\n가- <detailsx><detailsx>```````　\n",[null,null],null]],
+["     <details open>```\t\n```<details>\n\n# [^1]*# ",[[],"     <details open>```\t\n```<details>\n\n# [^1]*# ","     <details open>```\t\n```<details>\n\n# [^1]*# \n```","     <details open>```\t\n```<details>\n\n# [^1]*# \n```",[],null]],
+["*[^1]",[[],"*[^1]","*[^1]","*[^1]",[],null]],
+["    글자<details>\n\n\r\n",[[],"    글자<details>\n\n\r\n\n","    글자<details>\n\n\r\n\n","    글자<details>\n\n\r\n",[],null]],
+["**　# <detailsx>``````ts가\n\n",[["**　# <detailsx>``````ts가\n\n"],"","","**　# <detailsx>``````ts가\n\n",[null],null]],
+["```ts글자**[^1]: 각주\t\n\n```　",[["```ts글자**[^1]: 각주\t\n\n```　\n"],"","","```ts글자**[^1]: 각주\t\n\n```　`",[["ts글자**[^1]:",""]],null]],
+[" <details[^1]``````ts#     글자*a글자[^ ]:**",[[]," <details[^1]``````ts#     글자*a글자[^ ]:**"," <details[^1]``````ts#     글자*a글자[^ ]:****"," <details[^1]``````ts#     글자*a글자[^ ]:****",[],null]],
+["[^1]: 각주> ```\n<details> \t가<details>",[[],"[^1]: 각주> ```\n<details> \t가<details>","[^1]: 각주> ```\n<details> \t가<details>","[^1]: 각주> ```\n<details> \t가<details>",[],null]],
+["\t가     <details># <details> <detailsx>﻿﻿[^ ]:[^ ]:",[[],"\t가     <details># <details> <detailsx>﻿﻿[^ ]:[^ ]:","\t가     <details># <details> <detailsx>﻿﻿[^ ]:[^ ]:","\t가     <details># <details> <detailsx>﻿﻿[^ ]:[^ ]:",[],null]],
+["\t[^ ]:a```",[[],"\t[^ ]:a```","\t[^ ]:a````","\t[^ ]:a````",[],null]],
+["</details> <details>﻿\n",[["</details> <details>﻿\n\n"],"","","</details> <details>﻿\n",[null],null]],
+["﻿ ````<details<details open><details [^1]<details>[^1]: 각주﻿\n\n[^1]: 각주",[[],"﻿ ````<details<details open><details [^1]<details>[^1]: 각주﻿\n\n[^1]: 각주","﻿ ````<details<details open><details [^1]<details>[^1]: 각주﻿\n\n[^1]: 각주","﻿ ````<details<details open><details [^1]<details>[^1]: 각주﻿\n\n[^1]: 각주",[],null]],
+["`\t- <details open><details>~~~``",[[],"`\t- <details open><details>~~~``","`\t- <details open><details>~~~```","`\t- <details open><details>~~~```",[],null]],
+["**** a`\r\n**글자*<details open>```ts[^ ]:<details",[[],"**** a`\r\n**글자*<details open>```ts[^ ]:<details","**** a`\r\n**글자*<details open>```ts[^ ]:<details`","**** a`\r\n**글자*<details open>```ts[^ ]:<details`",[],null]],
+["*<details**글자\r\n\r\n````\n\n```````> ``````# [^ ]:",[["*<details**글자\r\n\r\n","````\n\n```````> ``````# [^ ]:\n"],"","","*<details**글자\r\n\r\n````\n\n```````> ``````# [^ ]:`",[null,["`",""]],null]],
+["\n\n\n```ts> 글자`\n[^1]\r\n<details>```",[[],"```ts> 글자`\n[^1]\r\n<details>```","```ts> 글자`\n[^1]\r\n<details>```\n```","\n\n\n```ts> 글자`\n[^1]\r\n<details>```\n```",[],["ts>","[^1]\r\n<details>```"]]],
+["```> # ````\t　 ",[[],"```> # ````\t　 ","```> # ````\t　 \n```","```> # ````\t　 \n```",[],[">",""]]],
+["<details>- [^ ]:<details>```<details",[[],"<details>- [^ ]:<details>```<details","<details>- [^ ]:<details>```<details`","<details>- [^ ]:<details>```<details`",[],null]],
+["\n\n```\n  ````a```````> 글자😀````[^1]",[["```\n  ````a```````> 글자😀````[^1]\n"],"","","\n\n```\n  ````a```````> 글자😀````[^1]`",[["",""]],null]],
+["[^1]: 각주 ",[[],"[^1]: 각주 ","[^1]: 각주 ","[^1]: 각주 ",[],null]],
+[" \r\n<details open>a\n<details😀```ts[^1]: 각주",[[]," \r\n<details open>a\n<details😀```ts[^1]: 각주"," \r\n<details open>a\n<details😀```ts[^1]: 각주`"," \r\n<details open>a\n<details😀```ts[^1]: 각주`",[],null]],
+["````*\t \n\n  </details>\n\n```ts",[["````*\t \n\n  </details>\n\n```ts\n"],"","","````*\t \n\n  </details>\n\n```ts`",[["`*","\n  </details>\n"]],null]],
+["[^1]: 각주\n﻿[^1]<detailsx><details open>```",[[],"[^1]: 각주\n﻿[^1]<detailsx><details open>```","[^1]: 각주\n﻿[^1]<detailsx><details open>````","[^1]: 각주\n﻿[^1]<detailsx><details open>````",[],null]],
+["[^1]: 각주- **글자````",[[],"[^1]: 각주- **글자````","[^1]: 각주- **글자````**","[^1]: 각주- **글자````**",[],null]],
+["<details글자",[[],"<details글자","<details글자","<details글자",[],null]],
+["가\n\n﻿    ﻿",[["가\n\n"],"﻿    ﻿","﻿    ﻿","가\n\n﻿    ﻿",[null],null]],
+["a    \n\n > a- - [^ ]:<details>```ts~~~# 글자",[["a    \n\n"]," > a- - [^ ]:<details>```ts~~~# 글자"," > a- - [^ ]:<details>```ts~~~# 글자`","a    \n\n > a- - [^ ]:<details>```ts~~~# 글자`",[null],null]],
+["😀😀*",[[],"😀😀*","😀😀*","😀😀*",[],null]],
+["글자<details></details>    😀~~~[^1]: 각주\r\n    # [^1][^1]```",[[],"글자<details></details>    😀~~~[^1]: 각주\r\n    # [^1][^1]```","글자<details></details>    😀~~~[^1]: 각주\r\n    # [^1][^1]````","글자<details></details>    😀~~~[^1]: 각주\r\n    # [^1][^1]````",[],null]],
+[" a글자~~~**  </details>[^1]: 각주**- \n\r\n",[[" a글자~~~**  </details>[^1]: 각주**- \n\r\n\n"],"",""," a글자~~~**  </details>[^1]: 각주**- \n\r\n",[null],null]],
+["<detailsx></details>> ",[[],"<detailsx></details>> ","<detailsx></details>> ","<detailsx></details>> ",[],null]],
+["\n\n``````\n\n\t[^ ]:　😀",[["``````\n\n"],"\t[^ ]:　😀","\t[^ ]:　😀","\n\n``````\n\n\t[^ ]:　😀",[["```",""]],null]],
+["- *\n가\r\n가[^ ]:```가[^ ]:**- ﻿    ",[[],"- *\n가\r\n가[^ ]:```가[^ ]:**- ﻿    ","- *\n가\r\n가[^ ]:```가[^ ]:**- ﻿    `","- *\n가\r\n가[^ ]:```가[^ ]:**- ﻿    `",[],null]],
+["[^1]: 각주 \n\n</details><detailsx>```ts\n\n﻿</details>\r\n",[[],"[^1]: 각주 \n\n</details><detailsx>```ts\n\n﻿</details>\r\n","[^1]: 각주 \n\n</details><detailsx>```ts\n\n﻿</details>\r\n","[^1]: 각주 \n\n</details><detailsx>```ts\n\n﻿</details>\r\n",[],null]],
+["[^ ]: 가<details open>*```**- `　 \n　<details>    ",[[],"[^ ]: 가<details open>*```**- `　 \n　<details>    ","[^ ]: 가<details open>*```**- `　 \n　<details>    ","[^ ]: 가<details open>*```**- `　 \n　<details>    ",[],null]],
+["[^1]: 각주 \r\n  ** <details open><details open>```~~~<details>\n\n\n",[[],"[^1]: 각주 \r\n  ** <details open><details open>```~~~<details>\n\n\n","[^1]: 각주 \r\n  ** <details open><details open>```~~~<details>\n\n\n","[^1]: 각주 \r\n  ** <details open><details open>```~~~<details>\n\n\n",[],null]],
+["a- 　   # 가글자",[[],"a- 　   # 가글자","a- 　   # 가글자","a- 　   # 가글자",[],null]],
+["# [^ ]:[^ ]:글자</details>﻿````",[[],"# [^ ]:[^ ]:글자</details>﻿````","# [^ ]:[^ ]:글자</details>﻿````","# [^ ]:[^ ]:글자</details>﻿````",[],null]],
+["</details>``````가~~~글자</details># \n　**",[[],"</details>``````가~~~글자</details># \n　**","</details>``````가~~~글자</details># \n　****","</details>``````가~~~글자</details># \n　****",[],null]],
+["    ````﻿`",[[],"    ````﻿`","    ````﻿`\n```","    ````﻿`\n```",[],["`﻿`",""]]],
+["\n# <details>[^1]",[[],"# <details>[^1]","# <details>[^1]","\n# <details>[^1]",[],null]],
+["😀\t﻿ 　> ",[[],"😀\t﻿ 　> ","😀\t﻿ 　> ","😀\t﻿ 　> ",[],null]],
+["가<details- # a<details open>\n\n\t> # **- ````",[[],"가<details- # a<details open>\n\n\t> # **- ````","가<details- # a<details open>\n\n\t> # **- ````**","가<details- # a<details open>\n\n\t> # **- ````**",[],null]],
+["<detailsx>~~~</details>a   [^1]: 각주\t<details open>[^1]: 각주[^ ]:<details",[[],"<detailsx>~~~</details>a   [^1]: 각주\t<details open>[^1]: 각주[^ ]:<details","<detailsx>~~~</details>a   [^1]: 각주\t<details open>[^1]: 각주[^ ]:<details","<detailsx>~~~</details>a   [^1]: 각주\t<details open>[^1]: 각주[^ ]:<details",[],null]],
+["<details><details[^1]: 각주*\n글자 \n\n  ",[[],"<details><details[^1]: 각주*\n글자 \n\n  ","<details><details[^1]: 각주*\n글자 \n\n  ","<details><details[^1]: 각주*\n글자 \n\n  ",[],null]],
+["[^1]: 각주<detailsx>```ts가```\n\n`\n```  <details open>\r\n글자<details open>",[[],"[^1]: 각주<detailsx>```ts가```\n\n`\n```  <details open>\r\n글자<details open>","[^1]: 각주<detailsx>```ts가```\n\n`\n```  <details open>\r\n글자<details open>\n```","[^1]: 각주<detailsx>```ts가```\n\n`\n```  <details open>\r\n글자<details open>\n```",[],null]],
+[" ﻿ **\n\n[^1]- \r\n```ts<details>[^ ]:> 😀",[[" ﻿ **\n\n","[^1]- \r\n"],"```ts<details>[^ ]:> 😀","```ts<details>[^ ]:> 😀\n```"," ﻿ **\n\n[^1]- \r\n```ts<details>[^ ]:> 😀\n```",[null,null],["ts<details>[^",""]]],
+["\n\r\n[^ ]:```글자[^ ]:[^1]: 각주> ",[[],"\r\n[^ ]:```글자[^ ]:[^1]: 각주> ","\r\n[^ ]:```글자[^ ]:[^1]: 각주> `","\n\r\n[^ ]:```글자[^ ]:[^1]: 각주> `",[],null]],
+["    <details\n\n # <details>",[["    <details\n\n"]," # <details>"," # <details>","    <details\n\n # <details>",[null],null]],
+["\t    ",[[],"","","\t    ",[],null]],
+["- [^1]  \r\n가",[[],"- [^1]  \r\n가","- [^1]  \r\n가","- [^1]  \r\n가",[],null]],
+["\r\n[^ ]:~~~😀 \t<details글자\n <detailsx>",[[],"\r\n[^ ]:~~~😀 \t<details글자\n <detailsx>","\r\n[^ ]:~~~😀 \t<details글자\n <detailsx>","\r\n[^ ]:~~~😀 \t<details글자\n <detailsx>",[],null]],
+["[^1]: 각주 <details>**가\n`**````",[[],"[^1]: 각주 <details>**가\n`**````","[^1]: 각주 <details>**가\n`**`````","[^1]: 각주 <details>**가\n`**`````",[],null]],
+["    [^ ]:> \t- 😀```````가",[[],"    [^ ]:> \t- 😀```````가","    [^ ]:> \t- 😀```````가`","    [^ ]:> \t- 😀```````가`",[],null]],
+["*```</details>  - 😀﻿    **",[[],"*```</details>  - 😀﻿    **","*```</details>  - 😀﻿    **`","*```</details>  - 😀﻿    **`",[],null]],
+[" ```",[[]," ```"," ```\n```"," ```\n```",[],["",""]]],
+["<details**````\r\n   ```ts글자<details`a",[["<details**````\r\n"],"   ```ts글자<details`a","   ```ts글자<details`a\n```","<details**````\r\n   ```ts글자<details`a\n```",[null],["ts글자<details`a",""]]],
+["[^1]: 각주 `😀<detailsx>````﻿\t😀\n\n<details open> \n<details open>a",[[],"[^1]: 각주 `😀<detailsx>````﻿\t😀\n\n<details open> \n<details open>a","[^1]: 각주 `😀<detailsx>````﻿\t😀\n\n<details open> \n<details open>a","[^1]: 각주 `😀<detailsx>````﻿\t😀\n\n<details open> \n<details open>a",[],null]],
+["[^ ]:가[^1]",[[],"[^ ]:가[^1]","[^ ]:가[^1]","[^ ]:가[^1]",[],null]],
+["**",[[],"**","****","****",[],null]],
+["가\ta\t\n    😀[^1]: 각주\n\n\r\n\n\n",[["가\ta\t\n    😀[^1]: 각주\n\n"],"","","가\ta\t\n    😀[^1]: 각주\n\n\r\n\n\n",[null],null]],
+["a\n글자\n ",[["a\n글자\n \n"],"","","a\n글자\n ",[null],null]],
+["<detailsx>　 글자` 글자",[[],"<detailsx>　 글자` 글자","<detailsx>　 글자` 글자`","<detailsx>　 글자` 글자`",[],null]],
+["````a",[[],"````a","````a\n```","````a\n```",[],["`a",""]]],
+["　 ",[[],"","","　 ",[],null]],
+["가</details>[^ ]:[^1]   글자<detailsx>😀```` 😀﻿",[[],"가</details>[^ ]:[^1]   글자<detailsx>😀```` 😀﻿","가</details>[^ ]:[^1]   글자<detailsx>😀```` 😀﻿","가</details>[^ ]:[^1]   글자<detailsx>😀```` 😀﻿",[],null]],
+["[^1]: 각주a\r\n가<details\n\n````**<details open>\n~~~<details>[^1]: 각주> ",[[],"[^1]: 각주a\r\n가<details\n\n````**<details open>\n~~~<details>[^1]: 각주> ","[^1]: 각주a\r\n가<details\n\n````**<details open>\n~~~<details>[^1]: 각주> ","[^1]: 각주a\r\n가<details\n\n````**<details open>\n~~~<details>[^1]: 각주> ",[],null]],
+["<details open>````````> \n[^1]😀[^1]~~~> \r\na\r\n",[[],"<details open>````````> \n[^1]😀[^1]~~~> \r\na\r\n\n","<details open>````````> \n[^1]😀[^1]~~~> \r\na\r\n\n","<details open>````````> \n[^1]😀[^1]~~~> \r\na\r\n",[],null]],
+["<details open>글자가\n\n 😀<details<details open> ``` ** ",[[],"<details open>글자가\n\n 😀<details<details open> ``` ** ","<details open>글자가\n\n 😀<details<details open> ``` ** `","<details open>글자가\n\n 😀<details<details open> ``` ** `",[],null]],
+["```ts[^1]: 각주\t`> 글자<detailsx>\n",[[],"```ts[^1]: 각주\t`> 글자<detailsx>\n\n","```ts[^1]: 각주\t`> 글자<detailsx>\n\n```","```ts[^1]: 각주\t`> 글자<detailsx>\n```",[],["ts[^1]:",""]]],
+["\n\n\n  [^1]: 각주```ts",[[],"\n\n\n  [^1]: 각주```ts","\n\n\n  [^1]: 각주```ts`","\n\n\n  [^1]: 각주```ts`",[],null]],
+["a~~~```[^1]- <detailsx>글자",[[],"a~~~```[^1]- <detailsx>글자","a~~~```[^1]- <detailsx>글자`","a~~~```[^1]- <detailsx>글자`",[],null]],
+["```ts<details open>\n\n```글자😀[^1]: 각주#      **　``` \t",[["```ts<details open>\n\n```글자😀[^1]: 각주#      **　``` \t\n"],"","","```ts<details open>\n\n```글자😀[^1]: 각주#      **　``` \t**",[["ts<details",""]],null]],
+["</details>* -   <detailsx>\r\n*  글자```",[[],"</details>* -   <detailsx>\r\n*  글자```","</details>* -   <detailsx>\r\n*  글자````","</details>* -   <detailsx>\r\n*  글자````",[],null]],
+["\n   가\n[^1]: 각주",[[],"\n   가\n[^1]: 각주","\n   가\n[^1]: 각주","\n   가\n[^1]: 각주",[],null]],
+["~~~````",[[],"~~~````","~~~````\n```","~~~````\n```",[],["````",""]]],
+["- \r\n 글자😀``````ts ````````[^1]",[[],"- \r\n 글자😀``````ts ````````[^1]","- \r\n 글자😀``````ts ````````[^1]","- \r\n 글자😀``````ts ````````[^1]",[],null]],
+["<detailsx>\r\n\n\n　😀> [^1]: 각주\n\n\r\n<details<details open>    \t",[["<detailsx>\r\n\n","　😀> [^1]: 각주\n\n"],"\r\n<details<details open>    \t","\r\n<details<details open>    \t","<detailsx>\r\n\n\n　😀> [^1]: 각주\n\n\r\n<details<details open>    \t",[null,null],null]],
+["`﻿",[[],"`﻿","`﻿`","`﻿`",[],null]],
+["# ~~~글자</details>a 가<detailsx>글자",[[],"# ~~~글자</details>a 가<detailsx>글자","# ~~~글자</details>a 가<detailsx>글자","# ~~~글자</details>a 가<detailsx>글자",[],null]],
+["- [^ ]:",[[],"- [^ ]:","- [^ ]:","- [^ ]:",[],null]],
+["\n\n\t**[^ ]:",[[],"\t**[^ ]:","\t**[^ ]:**","\n\n\t**[^ ]:**",[],null]],
+["# ````",[[],"# ````","# ````","# ````",[],null]],
+["` <detailsx>[^1]<details>- <details>````\r\n```가\t﻿```ts",[["` <detailsx>[^1]<details>- <details>````\r\n"],"```가\t﻿```ts","```가\t﻿```ts\n```","` <detailsx>[^1]<details>- <details>````\r\n```가\t﻿```ts\n```",[null],["가\t﻿```ts",""]]],
+["가\t",[[],"가\t","가\t","가\t",[],null]],
+["```ts  \n\n",[[],"```ts  \n\n\n","```ts  \n\n\n```","```ts  \n\n```",[],["ts",""]]],
+["[^ ]:# [^1]: 각주\n\n\n　\n\n가 ``` ``````",[["[^ ]:# [^1]: 각주\n\n"],"가 ``` ``````","가 ``` ```````","[^ ]:# [^1]: 각주\n\n\n　\n\n가 ``` ```````",[null],null]],
+[" ~~~<details[^1]aa<detailsx>﻿\t \t",[[]," ~~~<details[^1]aa<detailsx>﻿\t \t"," ~~~<details[^1]aa<detailsx>﻿\t \t"," ~~~<details[^1]aa<detailsx>﻿\t \t",[],["<details[^1]aa<detailsx>﻿",""]]],
+["> ```ts\t\n가- ",[[],"> ```ts\t\n가- ","> ```ts\t\n가- ","> ```ts\t\n가- ",[],null]],
+["```ts</details>- 😀    `",[[],"```ts</details>- 😀    `","```ts</details>- 😀    `\n```","```ts</details>- 😀    `\n```",[],["ts</details>-",""]]],
+["<details>[^1]: 각주</details>~~~**",[[],"<details>[^1]: 각주</details>~~~**","<details>[^1]: 각주</details>~~~****","<details>[^1]: 각주</details>~~~****",[],null]],
+["가~~~ ```ts",[[],"가~~~ ```ts","가~~~ ```ts`","가~~~ ```ts`",[],null]],
+["\n\n> ```\r\n[^1]\r\na  > <details</details>",[[],"> ```\r\n[^1]\r\na  > <details</details>","> ```\r\n[^1]\r\na  > <details</details>","\n\n> ```\r\n[^1]\r\na  > <details</details>",[],null]],
+["[^1]: 각주  <details>aa~~~",[[],"[^1]: 각주  <details>aa~~~","[^1]: 각주  <details>aa~~~","[^1]: 각주  <details>aa~~~",[],null]],
+["<detailsx>\n\n~~~😀<detailsx>﻿  　\n\n\n\n\n- \t\n> ",[["<detailsx>\n\n"],"~~~😀<detailsx>﻿  　\n\n\n\n\n- \t\n> ","~~~😀<detailsx>﻿  　\n\n\n\n\n- \t\n> \n```","<detailsx>\n\n~~~😀<detailsx>﻿  　\n\n\n\n\n- \t\n> \n```",[null],["😀<detailsx>﻿","\n\n\n\n- \t\n>"]]],
+["```ts<details> 😀<details>*<details>　```  　\n\na\t",[[],"```ts<details> 😀<details>*<details>　```  　\n\na\t","```ts<details> 😀<details>*<details>　```  　\n\na\t\n```","```ts<details> 😀<details>*<details>　```  　\n\na\t\n```",[],["ts<details>","\na"]]],
+["\n    </details>　　```\n\n```ts\t~~~가\n\n",[["    </details>　　```\n\n"],"```ts\t~~~가\n\n\n","```ts\t~~~가\n\n\n```","\n    </details>　　```\n\n```ts\t~~~가\n\n```",[null],["ts\t~~~가",""]]],
+["`<detailsx>",[[],"`<detailsx>","`<detailsx>`","`<detailsx>`",[],null]],
+["<details>    ",[[],"<details>    ","<details>    ","<details>    ",[],null]],
+["````ts",[[],"````ts","````ts\n```","````ts\n```",[],["`ts",""]]],
+["\n> <details>\n\n\n\n",[[],"> <details>\n\n\n\n\n","> <details>\n\n\n\n\n","\n> <details>\n\n\n\n",[],null]],
+["\t</details>\n~~~<details open> <details open> - **  ```[^ ]:﻿ ",[["\t</details>\n"],"~~~<details open> <details open> - **  ```[^ ]:﻿ ","~~~<details open> <details open> - **  ```[^ ]:﻿ \n```","\t</details>\n~~~<details open> <details open> - **  ```[^ ]:﻿ \n```",[null],["<details",""]]],
+["<detailsx>[^1]  **\n\n`<details~~~",[["<detailsx>[^1]  **\n\n"],"`<details~~~","`<details~~~`","<detailsx>[^1]  **\n\n`<details~~~`",[null],null]],
+["```ts   가 a  <details\n\n﻿\t",[[],"```ts   가 a  <details\n\n﻿\t","```ts   가 a  <details\n\n﻿\t\n```","```ts   가 a  <details\n\n﻿\t\n```",[],["ts","\n﻿"]]],
+["</details>~~~```ts",[[],"</details>~~~```ts","</details>~~~```ts`","</details>~~~```ts`",[],null]],
+["</details>글자　> <details open>[^1]\n\n  ",[["</details>글자　> <details open>[^1]\n\n"],"","","</details>글자　> <details open>[^1]\n\n  ",[null],null]],
+["<details><detailsx>aa<details open>>  [^ ]:글자\n*</details>````",[[],"<details><detailsx>aa<details open>>  [^ ]:글자\n*</details>````","<details><detailsx>aa<details open>>  [^ ]:글자\n*</details>````","<details><detailsx>aa<details open>>  [^ ]:글자\n*</details>````",[],null]],
+["<details>  a\n\n",[[],"<details>  a\n\n\n","<details>  a\n\n\n","<details>  a\n\n",[],null]],
+["\n\n ﻿글자`글자<details><details>a\t",[[]," ﻿글자`글자<details><details>a\t"," ﻿글자`글자<details><details>a\t`","\n\n ﻿글자`글자<details><details>a\t`",[],null]],
+[">  [^1]: 각주# 　 [^ ]:*글자<details>- **",[[],">  [^1]: 각주# 　 [^ ]:*글자<details>- **",">  [^1]: 각주# 　 [^ ]:*글자<details>- ****",">  [^1]: 각주# 　 [^ ]:*글자<details>- ****",[],null]],
+[" - ~~~- a",[[]," - ~~~- a"," - ~~~- a"," - ~~~- a",[],null]],
+["```ts```` ﻿    ﻿~~~ a글자\n\n\n",[[],"```ts```` ﻿    ﻿~~~ a글자\n\n\n\n","```ts```` ﻿    ﻿~~~ a글자\n\n\n\n```","```ts```` ﻿    ﻿~~~ a글자\n\n\n```",[],["ts````",""]]],
+["글자*```**`\t\n\n# <details open>　가<details**> ",[["글자*```**`\t\n\n"],"# <details open>　가<details**> ","# <details open>　가<details**> **","글자*```**`\t\n\n# <details open>　가<details**> **",[null],null]],
+["**😀- \r\n",[["**😀- \r\n\n"],"","","**😀- \r\n",[null],null]],
+["~~~*```**    \n\n# 　<details></details>",[[],"~~~*```**    \n\n# 　<details></details>","~~~*```**    \n\n# 　<details></details>\n```","~~~*```**    \n\n# 　<details></details>\n```",[],["*```**","\n# 　<details></details>"]]],
+["\n\n글자 `<details <details open>",[[],"글자 `<details <details open>","글자 `<details <details open>`","\n\n글자 `<details <details open>`",[],null]],
+[" ",[[],"",""," ",[],null]],
+["</details><detailsx>\n\n\n\t<detailsx>**",[["</details><detailsx>\n\n"],"\t<detailsx>**","\t<detailsx>****","</details><detailsx>\n\n\n\t<detailsx>****",[null],null]],
+["</details>\n> ```*- </details>[^ ]:```<details>- ﻿　**  ",[[],"</details>\n> ```*- </details>[^ ]:```<details>- ﻿　**  ","</details>\n> ```*- </details>[^ ]:```<details>- ﻿　**  **","</details>\n> ```*- </details>[^ ]:```<details>- ﻿　**  **",[],null]],
+["#  　 \n가    \t",[[],"#  　 \n가    \t","#  　 \n가    \t","#  　 \n가    \t",[],null]],
+["</details>\n\n`~~~\n<detailsx>[^ ]:<details>>     😀  `",[["</details>\n\n"],"`~~~\n<detailsx>[^ ]:<details>>     😀  `","`~~~\n<detailsx>[^ ]:<details>>     😀  ``","</details>\n\n`~~~\n<detailsx>[^ ]:<details>>     😀  ``",[null],null]],
+["> \n> a\n\n[^ ]:\r\n",[["> \n> a\n\n","[^ ]:\r\n\n"],"","","> \n> a\n\n[^ ]:\r\n",[null,null],null]],
+["글자~~~ 😀글자>  [^ ]:*",[[],"글자~~~ 😀글자>  [^ ]:*","글자~~~ 😀글자>  [^ ]:*","글자~~~ 😀글자>  [^ ]:*",[],null]],
+[" <details</details><details[^1]# - <details```</details>````<details>\n\n\n\n글자",[[" <details</details><details[^1]# - <details```</details>````<details>\n\n"],"글자","글자"," <details</details><details[^1]# - <details```</details>````<details>\n\n\n\n글자",[null],null]],
+["  　````</details>",[[],"  　````</details>","  　````</details>","  　````</details>",[],["`</details>",""]]],
+["😀\n `[^1]\n```ts﻿<detailsx>\r\n  ",[["😀\n `[^1]\n"],"```ts﻿<detailsx>\r\n  ","```ts﻿<detailsx>\r\n  \n```","😀\n `[^1]\n```ts﻿<detailsx>\r\n  \n```",[null],["ts﻿<detailsx>",""]]],
+["*```</details>    가  [^ ]:",[[],"*```</details>    가  [^ ]:","*```</details>    가  [^ ]:`","*```</details>    가  [^ ]:`",[],null]],
+["글자\t  [^1]: 각주*<details open>** <detailsx><details>\r\n\r\n",[[],"글자\t  [^1]: 각주*<details open>** <detailsx><details>\r\n\r\n\n","글자\t  [^1]: 각주*<details open>** <detailsx><details>\r\n\r\n\n","글자\t  [^1]: 각주*<details open>** <detailsx><details>\r\n\r\n",[],null]],
+["</details>```    [^1]: 각주 ```ts  **  ````😀",[[],"</details>```    [^1]: 각주 ```ts  **  ````😀","</details>```    [^1]: 각주 ```ts  **  ````😀**","</details>```    [^1]: 각주 ```ts  **  ````😀**",[],null]],
+[" a``````ts<details가😀<details ```\n😀*",[[]," a``````ts<details가😀<details ```\n😀*"," a``````ts<details가😀<details ```\n😀*"," a``````ts<details가😀<details ```\n😀*",[],null]],
+["```    \n가글자﻿```ts> \na\r\n<details[^ ]:[^1]: 각주<details open>",[[],"```    \n가글자﻿```ts> \na\r\n<details[^ ]:[^1]: 각주<details open>","```    \n가글자﻿```ts> \na\r\n<details[^ ]:[^1]: 각주<details open>\n```","```    \n가글자﻿```ts> \na\r\n<details[^ ]:[^1]: 각주<details open>\n```",[],["","가글자﻿```ts> \na\r\n<details[^ ]:[^1]: 각주<details open>"]]],
+["# \n~~~<details>```ts\n* ````\r\n```ts**",[["# \n"],"~~~<details>```ts\n* ````\r\n```ts**","~~~<details>```ts\n* ````\r\n```ts**`","# \n~~~<details>```ts\n* ````\r\n```ts**`",[null],["<details>```ts","* ````\r\n```ts**"]]],
+["😀*　`*\n\n<details> ",[["😀*　`*\n\n"],"<details> ","<details> ","😀*　`*\n\n<details> ",[null],null]],
+["\n😀<details>    ```ts<detailsx>[^1]",[[],"😀<details>    ```ts<detailsx>[^1]","😀<details>    ```ts<detailsx>[^1]`","\n😀<details>    ```ts<detailsx>[^1]`",[],null]],
+[" > ``` [^1]</details>😀 a　\n\n```ts**가<details>",[[" > ``` [^1]</details>😀 a　\n\n"],"```ts**가<details>","```ts**가<details>\n```"," > ``` [^1]</details>😀 a　\n\n```ts**가<details>\n```",[null],["ts**가<details>",""]]],
+["````<details open>글자\t\t😀",[[],"````<details open>글자\t\t😀","````<details open>글자\t\t😀\n```","````<details open>글자\t\t😀\n```",[],["`<details",""]]],
+["[^1]: 각주\n**```````*글자가```a\n",[[],"[^1]: 각주\n**```````*글자가```a\n","[^1]: 각주\n**```````*글자가```a\n","[^1]: 각주\n**```````*글자가```a\n",[],null]],
+["`<details  ````<details open>",[[],"`<details  ````<details open>","`<details  ````<details open>`","`<details  ````<details open>`",[],null]],
+["- 가    *- a가 ***\r\n```",[["- 가    *- a가 ***\r\n"],"```","```\n```","- 가    *- a가 ***\r\n```\n```",[null],["",""]]],
+["````\t  글자~~~\n　- >   ",[[],"````\t  글자~~~\n　- >   ","````\t  글자~~~\n　- >   \n```","````\t  글자~~~\n　- >   \n```",[],["`\t","　- >"]]],
+["```ts\r\n```</details>가`　\n\n\r\n\n\n",[["```ts\r\n```</details>가`　\n"],"","","```ts\r\n```</details>가`　\n\n\r\n\n\n",[["ts\r",""]],null]],
+["*a      😀",[[],"*a      😀","*a      😀","*a      😀",[],null]],
+["<details open></details>[^1]: 각주````\n</details><detailsx>\r\n　    <details>**```ts# ",[[],"<details open></details>[^1]: 각주````\n</details><detailsx>\r\n　    <details>**```ts# ","<details open></details>[^1]: 각주````\n</details><detailsx>\r\n　    <details>**```ts# `","<details open></details>[^1]: 각주````\n</details><detailsx>\r\n　    <details>**```ts# `",[],null]],
+["[^ ]:````　[^1]> \r\n",[["[^ ]:````　[^1]> \r\n\n"],"","","[^ ]:````　[^1]> \r\n",[null],null]],
+["`    ```[^1]",[[],"`    ```[^1]","`    ```[^1]","`    ```[^1]",[],null]],
+["```[^ ]:````가\t# a</details>``````ts",[[],"```[^ ]:````가\t# a</details>``````ts","```[^ ]:````가\t# a</details>``````ts\n```","```[^ ]:````가\t# a</details>``````ts\n```",[],["[^",""]]],
+[" <details open></details>",[[]," <details open></details>"," <details open></details>"," <details open></details>",[],null]],
+["# 　",[[],"# 　","# 　","# 　",[],null]],
+["```` <detailsx><details>\n<details open>\r\n　```ts",[[],"```` <detailsx><details>\n<details open>\r\n　```ts","```` <detailsx><details>\n<details open>\r\n　```ts\n```","```` <detailsx><details>\n<details open>\r\n　```ts\n```",[],["` <detailsx><details>","<details open>\r"]]],
+["﻿    > a",[[],"﻿    > a","﻿    > a","﻿    > a",[],null]],
+["**  a[^ ]:　-  <details open>``````ts",[[],"**  a[^ ]:　-  <details open>``````ts","**  a[^ ]:　-  <details open>``````ts**","**  a[^ ]:　-  <details open>``````ts**",[],null]],
+["\n\n````가　[^1]\n[^1]: 각주\n\n\n[^1]: 각주```\r\n\ta**",[[],"\n\n````가　[^1]\n[^1]: 각주\n\n\n[^1]: 각주```\r\n\ta**","\n\n````가　[^1]\n[^1]: 각주\n\n\n[^1]: 각주```\r\n\ta**\n```","\n\n````가　[^1]\n[^1]: 각주\n\n\n[^1]: 각주```\r\n\ta**\n```",[],["`가　[^1]","[^1]: 각주\n\n\n[^1]: 각주```\r\n\ta**"]]],
+["` 　 　<details open> `😀",[[],"` 　 　<details open> `😀","` 　 　<details open> `😀","` 　 　<details open> `😀",[],null]],
+["\n\n[^ ]:",[[],"[^ ]:","[^ ]:","\n\n[^ ]:",[],null]],
+["**가[^ ]:﻿    ```[^ ]:<details>😀`      ",[[],"**가[^ ]:﻿    ```[^ ]:<details>😀`      ","**가[^ ]:﻿    ```[^ ]:<details>😀`      **","**가[^ ]:﻿    ```[^ ]:<details>😀`      **",[],null]],
+["<details```\t\n\n\n\na[^1]\t ",[["<details```\t\n\n"],"a[^1]\t ","a[^1]\t ","<details```\t\n\n\n\na[^1]\t ",[null],null]],
+["﻿> 😀* - ",[[],"﻿> 😀* - ","﻿> 😀* - ","﻿> 😀* - ",[],null]],
+["  ````\r\n\n\n```\r\n\n[^ ]:a <details open>\n\n　",[["  ````\r\n\n\n```\r\n"],"[^ ]:a <details open>\n\n　","[^ ]:a <details open>\n\n　","  ````\r\n\n\n```\r\n\n[^ ]:a <details open>\n\n　",[["`\r","\n"]],null]],
+[" -  > ﻿😀﻿<details<detailsx>",[[]," -  > ﻿😀﻿<details<detailsx>"," -  > ﻿😀﻿<details<detailsx>"," -  > ﻿😀﻿<details<detailsx>",[],null]],
+["[^1]*````　a[^1]<details open>글자 `> [^1]",[[],"[^1]*````　a[^1]<details open>글자 `> [^1]","[^1]*````　a[^1]<details open>글자 `> [^1]`","[^1]*````　a[^1]<details open>글자 `> [^1]`",[],null]],
+["\n\n- 　````<details```ts\n ```[^1]: 각주[^1]",[[],"- 　````<details```ts\n ```[^1]: 각주[^1]","- 　````<details```ts\n ```[^1]: 각주[^1]`","\n\n- 　````<details```ts\n ```[^1]: 각주[^1]`",[],null]],
+["😀<details- -   ```\t[^ ]:\n\n```ts```<detailsx>````> ````",[["😀<details- -   ```\t[^ ]:\n\n"],"```ts```<detailsx>````> ````","```ts```<detailsx>````> ````\n```","😀<details- -   ```\t[^ ]:\n\n```ts```<detailsx>````> ````\n```",[null],["ts```<detailsx>````>",""]]],
+["\t  -   **a\t# \n    ```  *",[["\t  -   **a\t# \n"],"    ```  *","    ```  *\n```","\t  -   **a\t# \n    ```  *\n```",[null],["*",""]]],
+[" <detailsx>　 </details>",[[]," <detailsx>　 </details>"," <detailsx>　 </details>"," <detailsx>　 </details>",[],null]],
+["\n [^ ]:> ",[[]," [^ ]:> "," [^ ]:> ","\n [^ ]:> ",[],null]],
+["<details open>`\n\n글자[^ ]: ******</details>글자",[[],"<details open>`\n\n글자[^ ]: ******</details>글자","<details open>`\n\n글자[^ ]: ******</details>글자**","<details open>`\n\n글자[^ ]: ******</details>글자**",[],null]],
+["    # \r\n   **- ```[^ ]:*<details open>\n\n```````",[[],"    # \r\n   **- ```[^ ]:*<details open>\n\n```````","    # \r\n   **- ```[^ ]:*<details open>\n\n```````\n```","    # \r\n   **- ```[^ ]:*<details open>\n\n```````\n```",[],null]],
+["[^1]: 각주```<details````<detailsx>😀```﻿\r\n  **",[[],"[^1]: 각주```<details````<detailsx>😀```﻿\r\n  **","[^1]: 각주```<details````<detailsx>😀```﻿\r\n  ****","[^1]: 각주```<details````<detailsx>😀```﻿\r\n  ****",[],null]],
+["  <detailsx>\n`　﻿<details>~~~```ts",[[],"  <detailsx>\n`　﻿<details>~~~```ts","  <detailsx>\n`　﻿<details>~~~```ts","  <detailsx>\n`　﻿<details>~~~```ts",[],null]],
+["<details open>>     <details>````***[^ ]:<details>    <details>a",[[],"<details open>>     <details>````***[^ ]:<details>    <details>a","<details open>>     <details>````***[^ ]:<details>    <details>a**","<details open>>     <details>````***[^ ]:<details>    <details>a**",[],null]],
+["```\t*    \n\n\n\na<details  \n\n[^1][^1]",[[],"```\t*    \n\n\n\na<details  \n\n[^1][^1]","```\t*    \n\n\n\na<details  \n\n[^1][^1]\n```","```\t*    \n\n\n\na<details  \n\n[^1][^1]\n```",[],["*","\n\n\na<details  \n\n[^1][^1]"]]],
+["#     ﻿\ta﻿\n> <detailsx>\n\n[^ ]:<detailsx>\t",[["#     ﻿\ta﻿\n> <detailsx>\n\n"],"[^ ]:<detailsx>\t","[^ ]:<detailsx>\t","#     ﻿\ta﻿\n> <detailsx>\n\n[^ ]:<detailsx>\t",[null],null]],
+[" <details open>    ```",[[]," <details open>    ```"," <details open>    ````"," <details open>    ````",[],null]],
+["~~~<details open>\t﻿😀\n\n- ```` [^1]a````글자> ",[[],"~~~<details open>\t﻿😀\n\n- ```` [^1]a````글자> ","~~~<details open>\t﻿😀\n\n- ```` [^1]a````글자> \n```","~~~<details open>\t﻿😀\n\n- ```` [^1]a````글자> \n```",[],["<details","\n- ```` [^1]a````글자>"]]],
+["```\t\t",[[],"```\t\t","```\t\t\n```","```\t\t\n```",[],["",""]]],
+["😀😀 ```가[^ ]:*```ts`**\n[^1]: 각주 > ",[[],"😀😀 ```가[^ ]:*```ts`**\n[^1]: 각주 > ","😀😀 ```가[^ ]:*```ts`**\n[^1]: 각주 > ","😀😀 ```가[^ ]:*```ts`**\n[^1]: 각주 > ",[],null]],
+["**\n\n　<details>\n😀a글자 #   ```ts<details><details>",[["**\n\n"],"　<details>\n😀a글자 #   ```ts<details><details>","　<details>\n😀a글자 #   ```ts<details><details>`","**\n\n　<details>\n😀a글자 #   ```ts<details><details>`",[null],null]],
+["   \n\n*[^ ]:<detailsx>  가````*　</details>\n\n",[["*[^ ]:<detailsx>  가````*　</details>\n\n"],"","","   \n\n*[^ ]:<detailsx>  가````*　</details>\n\n",[null],null]],
+["  \n\n\n\n[^1]: 각주<details>가",[[],"  \n\n\n\n[^1]: 각주<details>가","  \n\n\n\n[^1]: 각주<details>가","  \n\n\n\n[^1]: 각주<details>가",[],null]],
+["글자\n  [^ ]:\n\n[^1]😀",[["글자\n  [^ ]:\n\n"],"[^1]😀","[^1]😀","글자\n  [^ ]:\n\n[^1]😀",[null],null]],
+["> [^1]    * 😀```- ````ts ",[[],"> [^1]    * 😀```- ````ts ","> [^1]    * 😀```- ````ts `","> [^1]    * 😀```- ````ts `",[],null]],
+["가\n\n",[["가\n\n"],"","","가\n\n",[null],null]],
+["````- </details>```# ````\n```",[["````- </details>```# ````\n```\n"],"","","````- </details>```# ````\n````",[["`-",""]],null]],
+["-   ```ts```[^ ]:\n",[["-   ```ts```[^ ]:\n\n"],"","","-   ```ts```[^ ]:\n",[null],null]],
+["　*가 \n\n😀> [^1]: 각주<details open>😀a\r\n",[["　*가 \n\n"],"😀> [^1]: 각주<details open>😀a\r\n\n","😀> [^1]: 각주<details open>😀a\r\n\n","　*가 \n\n😀> [^1]: 각주<details open>😀a\r\n",[null],null]],
+["a  <detailsx><details\n\n- > `~~~\n\n\r\n",[["a  <detailsx><details\n\n","- > `~~~\n\n"],"","","a  <detailsx><details\n\n- > `~~~\n\n\r\n",[null,null],null]],
+["a\n**﻿ ```` 가**`\n     ",[[],"a\n**﻿ ```` 가**`\n     ","a\n**﻿ ```` 가**`\n     ","a\n**﻿ ```` 가**`\n     ",[],null]],
+["글자    ```글자a```*<details`    </details><details가",[[],"글자    ```글자a```*<details`    </details><details가","글자    ```글자a```*<details`    </details><details가`","글자    ```글자a```*<details`    </details><details가`",[],null]],
+["[^ ]: ```ts<details```ts</details># <detailsx>",[[],"[^ ]: ```ts<details```ts</details># <detailsx>","[^ ]: ```ts<details```ts</details># <detailsx>","[^ ]: ```ts<details```ts</details># <detailsx>",[],null]],
+[" # \t[^1]: 각주~~~<details# \t\n# ",[[]," # \t[^1]: 각주~~~<details# \t\n# "," # \t[^1]: 각주~~~<details# \t\n# "," # \t[^1]: 각주~~~<details# \t\n# ",[],null]],
+["\t\n\n [^1]: 각주",[[]," [^1]: 각주"," [^1]: 각주","\t\n\n [^1]: 각주",[],null]],
+["</details>    \n\n<details open></details>\n😀\na  > a",[["</details>    \n\n"],"<details open></details>\n😀\na  > a","<details open></details>\n😀\na  > a","</details>    \n\n<details open></details>\n😀\na  > a",[null],null]],
+["```ts~~~ \n\n\t````\t~~~[^ ]:````         \t",[[],"```ts~~~ \n\n\t````\t~~~[^ ]:````         \t","```ts~~~ \n\n\t````\t~~~[^ ]:````         \t\n```","```ts~~~ \n\n\t````\t~~~[^ ]:````         \t\n```",[],["ts~~~",""]]],
+["﻿\n",[["﻿\n\n"],"","","﻿\n",[null],null]],
+["　\n\n가\t<details> `\t```**\r\n﻿",[[],"가\t<details> `\t```**\r\n﻿","가\t<details> `\t```**\r\n﻿","　\n\n가\t<details> `\t```**\r\n﻿",[],null]],
+[" \n*````a",[[],"*````a","*````a"," \n*````a",[],null]],
+["<details\n\n    　````[^1]: 각주<details open>가```<details가> \n<details>",[["<details\n\n"],"    　````[^1]: 각주<details open>가```<details가> \n<details>","    　````[^1]: 각주<details open>가```<details가> \n<details>","<details\n\n    　````[^1]: 각주<details open>가```<details가> \n<details>",[null],["`[^1]:","<details>"]]],
+["\n\n````﻿\n😀````\n가😀```~~~<details>",[[],"````﻿\n😀````\n가😀```~~~<details>","````﻿\n😀````\n가😀```~~~<details>\n```","\n\n````﻿\n😀````\n가😀```~~~<details>\n```",[],["`﻿","😀````\n가😀```~~~<details>"]]],
+["** -  \n\n     ```    > ```ts     [^1]",[["** -  \n\n"],"     ```    > ```ts     [^1]","     ```    > ```ts     [^1]\n```","** -  \n\n     ```    > ```ts     [^1]\n```",[null],[">",""]]],
+["``` ﻿가  \t ````  ",[[],"``` ﻿가  \t ````  ","``` ﻿가  \t ````  \n```","``` ﻿가  \t ````  \n```",[],["﻿가",""]]],
+["*#  [^1]: 각주**` ",[[],"*#  [^1]: 각주**` ","*#  [^1]: 각주**` `","*#  [^1]: 각주**` `",[],null]],
+["글자<details\n[^1]: 각주```\t  ````- ",[[],"글자<details\n[^1]: 각주```\t  ````- ","글자<details\n[^1]: 각주```\t  ````- `","글자<details\n[^1]: 각주```\t  ````- `",[],null]],
+[" \t<details",[[]," \t<details"," \t<details"," \t<details",[],null]]
+]
+}

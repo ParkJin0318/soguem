@@ -1,0 +1,914 @@
+{
+ "queries": [
+  {
+   "id": "q0",
+   "query": "질문 0",
+   "relevant": {
+    "concepts/쪽-8.html": 2,
+    "concepts/쪽-29.html": 3,
+    "concepts/쪽-15.html": 3
+   }
+  },
+  {
+   "id": "q1",
+   "query": "질문 1",
+   "relevant": {
+    "concepts/쪽-2.html": 3,
+    "concepts/쪽-6.html": 1,
+    "concepts/쪽-29.html": 1,
+    "concepts/쪽-11.html": 1
+   }
+  },
+  {
+   "id": "q2",
+   "query": "질문 2",
+   "relevant": {
+    "concepts/쪽-20.html": 3
+   }
+  },
+  {
+   "id": "q3",
+   "query": "질문 3",
+   "relevant": {
+    "concepts/쪽-22.html": 1,
+    "concepts/쪽-18.html": 2,
+    "concepts/쪽-6.html": 3,
+    "concepts/쪽-2.html": 3
+   }
+  },
+  {
+   "id": "q4",
+   "query": "질문 4",
+   "relevant": {
+    "concepts/쪽-0.html": 3
+   }
+  },
+  {
+   "id": "q5",
+   "query": "질문 5",
+   "relevant": {
+    "concepts/쪽-25.html": 3,
+    "concepts/쪽-1.html": 2
+   }
+  },
+  {
+   "id": "q6",
+   "query": "질문 6",
+   "relevant": {
+    "concepts/쪽-19.html": 2
+   }
+  },
+  {
+   "id": "q7",
+   "query": "질문 7",
+   "relevant": {
+    "concepts/쪽-23.html": 1,
+    "concepts/쪽-26.html": 2
+   }
+  },
+  {
+   "id": "q8",
+   "query": "질문 8",
+   "relevant": {
+    "concepts/쪽-13.html": 2
+   }
+  },
+  {
+   "id": "q9",
+   "query": "질문 9",
+   "relevant": {
+    "concepts/쪽-8.html": 3,
+    "concepts/쪽-18.html": 2
+   }
+  },
+  {
+   "id": "q10",
+   "query": "질문 10",
+   "relevant": {
+    "concepts/쪽-17.html": 1,
+    "concepts/쪽-2.html": 2
+   }
+  },
+  {
+   "id": "q11",
+   "query": "질문 11",
+   "relevant": {
+    "concepts/쪽-13.html": 1,
+    "concepts/쪽-23.html": 1
+   }
+  },
+  {
+   "id": "q12",
+   "query": "질문 12",
+   "relevant": {
+    "concepts/쪽-25.html": 2
+   }
+  },
+  {
+   "id": "q13",
+   "query": "질문 13",
+   "relevant": {
+    "concepts/쪽-27.html": 1,
+    "concepts/쪽-14.html": 2,
+    "concepts/쪽-18.html": 3
+   }
+  },
+  {
+   "id": "q14",
+   "query": "질문 14",
+   "relevant": {
+    "concepts/쪽-5.html": 2
+   }
+  },
+  {
+   "id": "q15",
+   "query": "질문 15",
+   "relevant": {
+    "concepts/쪽-8.html": 3
+   }
+  },
+  {
+   "id": "q16",
+   "query": "질문 16",
+   "relevant": {
+    "concepts/쪽-12.html": 2,
+    "concepts/쪽-15.html": 1,
+    "concepts/쪽-8.html": 2
+   }
+  },
+  {
+   "id": "q17",
+   "query": "질문 17",
+   "relevant": {
+    "concepts/쪽-26.html": 3
+   }
+  },
+  {
+   "id": "q18",
+   "query": "질문 18",
+   "relevant": {
+    "concepts/쪽-5.html": 3,
+    "concepts/쪽-8.html": 1
+   }
+  },
+  {
+   "id": "q19",
+   "query": "질문 19",
+   "relevant": {
+    "concepts/쪽-23.html": 2,
+    "concepts/쪽-0.html": 2
+   }
+  },
+  {
+   "id": "q20",
+   "query": "질문 20",
+   "relevant": {
+    "concepts/쪽-29.html": 1
+   }
+  },
+  {
+   "id": "q21",
+   "query": "질문 21",
+   "relevant": {
+    "concepts/쪽-17.html": 3,
+    "concepts/쪽-21.html": 3,
+    "concepts/쪽-7.html": 1
+   }
+  },
+  {
+   "id": "q22",
+   "query": "질문 22",
+   "relevant": {
+    "concepts/쪽-11.html": 3,
+    "concepts/쪽-15.html": 3
+   }
+  },
+  {
+   "id": "q23",
+   "query": "질문 23",
+   "relevant": {
+    "concepts/쪽-15.html": 3,
+    "concepts/쪽-11.html": 2,
+    "concepts/쪽-26.html": 2,
+    "concepts/쪽-10.html": 3
+   }
+  },
+  {
+   "id": "q24",
+   "query": "질문 24",
+   "relevant": {
+    "concepts/쪽-26.html": 1,
+    "concepts/쪽-7.html": 2,
+    "concepts/쪽-1.html": 1,
+    "concepts/쪽-19.html": 3
+   }
+  }
+ ],
+ "a": {
+  "q0": [
+   "concepts/쪽-16.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-1.html"
+  ],
+  "q1": [
+   "concepts/쪽-14.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-13.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-3.html"
+  ],
+  "q2": [
+   "concepts/쪽-3.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-20.html",
+   "other/6.html",
+   "concepts/쪽-9.html",
+   "other/8.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-21.html",
+   "other/11.html"
+  ],
+  "q3": [
+   "concepts/쪽-22.html",
+   "concepts/쪽-2.html",
+   "other/2.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-14.html",
+   "concepts/쪽-28.html"
+  ],
+  "q4": [
+   "concepts/쪽-25.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-0.html",
+   "other/4.html",
+   "other/5.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-15.html",
+   "other/11.html"
+  ],
+  "q5": [
+   "concepts/쪽-25.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-6.html",
+   "other/11.html"
+  ],
+  "q6": [
+   "concepts/쪽-23.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-17.html",
+   "other/7.html",
+   "other/8.html",
+   "concepts/쪽-8.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q7": [
+   "concepts/쪽-1.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-16.html",
+   "other/5.html",
+   "other/6.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-28.html",
+   "other/9.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-2.html"
+  ],
+  "q8": [
+   "concepts/쪽-13.html",
+   "concepts/쪽-1.html",
+   "other/2.html",
+   "other/3.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-16.html",
+   "other/6.html",
+   "other/7.html",
+   "concepts/쪽-3.html",
+   "other/9.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-14.html"
+  ],
+  "q9": [
+   "concepts/쪽-18.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-0.html"
+  ],
+  "q10": [
+   "concepts/쪽-15.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-17.html",
+   "other/4.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-19.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-28.html"
+  ],
+  "q11": [
+   "concepts/쪽-27.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-18.html",
+   "other/4.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-3.html"
+  ],
+  "q12": [
+   "concepts/쪽-4.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-8.html",
+   "other/3.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-12.html",
+   "other/10.html",
+   "concepts/쪽-5.html"
+  ],
+  "q13": [
+   "concepts/쪽-11.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-28.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-15.html",
+   "other/11.html"
+  ],
+  "q14": [
+   "concepts/쪽-13.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-3.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q15": [
+   "concepts/쪽-3.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-12.html",
+   "other/3.html",
+   "concepts/쪽-28.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-8.html",
+   "other/8.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-18.html",
+   "other/11.html"
+  ],
+  "q16": [
+   "concepts/쪽-8.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-1.html",
+   "other/4.html",
+   "concepts/쪽-14.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-12.html",
+   "other/8.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-11.html",
+   "other/11.html"
+  ],
+  "q17": [
+   "concepts/쪽-7.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-14.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-26.html"
+  ],
+  "q18": [
+   "concepts/쪽-19.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-25.html",
+   "other/7.html",
+   "other/8.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-13.html"
+  ],
+  "q19": [
+   "concepts/쪽-0.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-9.html",
+   "other/6.html",
+   "other/7.html",
+   "concepts/쪽-25.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-7.html"
+  ],
+  "q20": [
+   "concepts/쪽-23.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-2.html"
+  ],
+  "q21": [
+   "concepts/쪽-7.html",
+   "concepts/쪽-11.html",
+   "other/2.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-17.html",
+   "other/8.html",
+   "other/9.html",
+   "concepts/쪽-14.html",
+   "other/11.html"
+  ],
+  "q22": [
+   "concepts/쪽-23.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-5.html",
+   "other/7.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-27.html"
+  ],
+  "q23": [
+   "concepts/쪽-14.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-13.html",
+   "other/10.html",
+   "other/11.html"
+  ]
+ },
+ "b": {
+  "q0": [
+   "concepts/쪽-21.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-13.html",
+   "other/5.html",
+   "concepts/쪽-15.html",
+   "other/7.html",
+   "other/8.html",
+   "other/9.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q1": [
+   "concepts/쪽-2.html",
+   "concepts/쪽-6.html",
+   "other/2.html",
+   "concepts/쪽-11.html",
+   "other/4.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-27.html"
+  ],
+  "q2": [
+   "concepts/쪽-25.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-19.html",
+   "other/7.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-16.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q3": [
+   "concepts/쪽-6.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-22.html",
+   "other/5.html",
+   "concepts/쪽-2.html",
+   "other/7.html",
+   "other/8.html",
+   "other/9.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-26.html"
+  ],
+  "q4": [
+   "concepts/쪽-0.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-3.html",
+   "other/6.html",
+   "concepts/쪽-22.html",
+   "other/8.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-9.html"
+  ],
+  "q5": [
+   "concepts/쪽-25.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-21.html",
+   "other/6.html",
+   "other/7.html",
+   "other/8.html",
+   "concepts/쪽-26.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q6": [
+   "concepts/쪽-19.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-14.html",
+   "concepts/쪽-5.html",
+   "other/4.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-6.html",
+   "other/7.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-13.html"
+  ],
+  "q7": [
+   "concepts/쪽-11.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-2.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-24.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-1.html",
+   "other/11.html"
+  ],
+  "q8": [
+   "concepts/쪽-13.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-28.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-29.html",
+   "other/6.html",
+   "other/7.html",
+   "other/8.html",
+   "concepts/쪽-15.html",
+   "other/10.html",
+   "concepts/쪽-0.html"
+  ],
+  "q9": [
+   "concepts/쪽-1.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-22.html",
+   "other/4.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-28.html",
+   "other/10.html",
+   "concepts/쪽-2.html"
+  ],
+  "q10": [
+   "concepts/쪽-17.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-2.html",
+   "other/3.html",
+   "other/4.html",
+   "concepts/쪽-6.html",
+   "other/6.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-12.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-26.html"
+  ],
+  "q11": [
+   "concepts/쪽-19.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-23.html",
+   "other/6.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-24.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-25.html"
+  ],
+  "q12": [
+   "concepts/쪽-18.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-29.html",
+   "other/6.html",
+   "other/7.html",
+   "other/8.html",
+   "concepts/쪽-24.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q13": [
+   "concepts/쪽-21.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-14.html",
+   "other/3.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-18.html",
+   "other/8.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-20.html"
+  ],
+  "q14": [
+   "concepts/쪽-5.html",
+   "concepts/쪽-18.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-6.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-19.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q15": [
+   "concepts/쪽-24.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-18.html",
+   "other/3.html",
+   "other/4.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-15.html",
+   "other/7.html",
+   "concepts/쪽-21.html",
+   "other/9.html",
+   "other/10.html",
+   "other/11.html"
+  ],
+  "q16": [
+   "concepts/쪽-12.html",
+   "concepts/쪽-8.html",
+   "concepts/쪽-13.html",
+   "other/3.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-9.html",
+   "concepts/쪽-4.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-24.html"
+  ],
+  "q17": [
+   "concepts/쪽-2.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-20.html",
+   "other/3.html",
+   "concepts/쪽-1.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-7.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-19.html"
+  ],
+  "q18": [
+   "concepts/쪽-8.html",
+   "other/1.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-27.html",
+   "other/5.html",
+   "other/6.html",
+   "other/7.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-13.html",
+   "other/10.html",
+   "concepts/쪽-14.html"
+  ],
+  "q19": [
+   "concepts/쪽-0.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-24.html",
+   "other/3.html",
+   "concepts/쪽-23.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-11.html",
+   "concepts/쪽-13.html",
+   "other/8.html",
+   "other/9.html",
+   "other/10.html",
+   "concepts/쪽-8.html"
+  ],
+  "q20": [
+   "concepts/쪽-29.html",
+   "concepts/쪽-9.html",
+   "other/2.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-27.html",
+   "concepts/쪽-15.html",
+   "other/6.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-5.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-4.html",
+   "other/11.html"
+  ],
+  "q21": [
+   "concepts/쪽-29.html",
+   "other/1.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-19.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-3.html",
+   "concepts/쪽-25.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-21.html",
+   "concepts/쪽-16.html",
+   "concepts/쪽-1.html",
+   "other/11.html"
+  ],
+  "q22": [
+   "concepts/쪽-15.html",
+   "concepts/쪽-0.html",
+   "concepts/쪽-11.html",
+   "other/3.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-26.html",
+   "other/6.html",
+   "other/7.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-20.html",
+   "concepts/쪽-3.html",
+   "other/11.html"
+  ],
+  "q23": [
+   "concepts/쪽-11.html",
+   "concepts/쪽-14.html",
+   "concepts/쪽-10.html",
+   "concepts/쪽-22.html",
+   "concepts/쪽-7.html",
+   "concepts/쪽-15.html",
+   "concepts/쪽-29.html",
+   "concepts/쪽-13.html",
+   "concepts/쪽-17.html",
+   "concepts/쪽-26.html",
+   "concepts/쪽-20.html",
+   "other/11.html"
+  ]
+ },
+ "summaryA": {
+  "nDCG@10": 43.8,
+  "A@1": 16,
+  "A@5": 52,
+  "R@10": 72.7,
+  "MRR@10": 43.3,
+  "n": 25
+ },
+ "summaryB": {
+  "nDCG@10": 70.7,
+  "A@1": 44,
+  "A@5": 92,
+  "R@10": 92.7,
+  "MRR@10": 70.5,
+  "n": 25
+ },
+ "bootstrap": {
+  "diff": 26.92,
+  "ci95": [
+   14.45,
+   39.23
+  ]
+ },
+ "same": {
+  "diff": 0,
+  "ci95": [
+   0,
+   0
+  ]
+ },
+ "sameTop1": 16
+}

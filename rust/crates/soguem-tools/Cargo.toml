@@ -1,0 +1,23 @@
+[package]
+name = "soguem-tools"
+description = "CLI core and the app operations it calls"
+version = "0.7.2"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+httpkit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+shared-base.workspace = true
+shared-protocol.workspace = true
+libc.workspace = true
+percent-encoding.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+server-data.workspace = true

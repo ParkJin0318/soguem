@@ -1,0 +1,432 @@
+{
+ "en": {
+  "devices": [
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted"
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "reason": ""
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7 — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7 — 허용하지 않았습니다"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": ""
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 · "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "",
+     "reason": ""
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 ·  — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 ·  — 허용하지 않았습니다"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36"
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36",
+     "reason": ""
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36 — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36 — 허용하지 않았습니다"
+   }
+  ],
+  "powers": [
+   {
+    "power": "booted",
+    "variant": "success",
+    "label": "Running",
+    "section": "Running"
+   },
+   {
+    "power": "booting",
+    "variant": "warning",
+    "label": "Booting",
+    "section": "Running"
+   },
+   {
+    "power": "shutdown",
+    "variant": "neutral",
+    "label": "Off",
+    "section": "Boot"
+   },
+   {
+    "power": "blocked",
+    "variant": "warning",
+    "label": "Can't attach",
+    "section": "Can't attach"
+   }
+  ],
+  "statuses": [
+   {
+    "status": "idle",
+    "power": "shutdown"
+   },
+   {
+    "status": "booting",
+    "power": "booting"
+   },
+   {
+    "status": "ready",
+    "power": "booted"
+   },
+   {
+    "status": "failed",
+    "power": "shutdown"
+   }
+  ],
+  "modifiers": [
+   [],
+   [
+    "shift"
+   ],
+   [
+    "control"
+   ],
+   [
+    "shift",
+    "control"
+   ],
+   [
+    "option"
+   ],
+   [
+    "shift",
+    "option"
+   ],
+   [
+    "control",
+    "option"
+   ],
+   [
+    "shift",
+    "control",
+    "option"
+   ],
+   [
+    "command"
+   ],
+   [
+    "shift",
+    "command"
+   ],
+   [
+    "control",
+    "command"
+   ],
+   [
+    "shift",
+    "control",
+    "command"
+   ],
+   [
+    "option",
+    "command"
+   ],
+   [
+    "shift",
+    "option",
+    "command"
+   ],
+   [
+    "control",
+    "option",
+    "command"
+   ],
+   [
+    "shift",
+    "control",
+    "option",
+    "command"
+   ]
+  ]
+ },
+ "ko": {
+  "devices": [
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted"
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "reason": ""
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7 — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7",
+    "menu": "Pixel 7 — 허용하지 않았습니다"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": ""
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 · "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "",
+     "reason": ""
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 ·  — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7 · ",
+    "menu": "Pixel 7 ·  — 허용하지 않았습니다"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36"
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36"
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36",
+     "reason": ""
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36 — "
+   },
+   {
+    "device": {
+     "id": "adb:R5",
+     "platform": "android",
+     "name": "Pixel 7",
+     "power": "booted",
+     "detail": "API 36",
+     "reason": "허용하지 않았습니다"
+    },
+    "label": "Pixel 7 · API 36",
+    "menu": "Pixel 7 · API 36 — 허용하지 않았습니다"
+   }
+  ],
+  "powers": [
+   {
+    "power": "booted",
+    "variant": "success",
+    "label": "켜져 있음",
+    "section": "켜져 있음"
+   },
+   {
+    "power": "booting",
+    "variant": "warning",
+    "label": "켜는 중",
+    "section": "켜져 있음"
+   },
+   {
+    "power": "shutdown",
+    "variant": "neutral",
+    "label": "꺼져 있음",
+    "section": "켜기"
+   },
+   {
+    "power": "blocked",
+    "variant": "warning",
+    "label": "붙일 수 없음",
+    "section": "붙일 수 없음"
+   }
+  ],
+  "statuses": [
+   {
+    "status": "idle",
+    "power": "shutdown"
+   },
+   {
+    "status": "booting",
+    "power": "booting"
+   },
+   {
+    "status": "ready",
+    "power": "booted"
+   },
+   {
+    "status": "failed",
+    "power": "shutdown"
+   }
+  ],
+  "modifiers": [
+   [],
+   [
+    "shift"
+   ],
+   [
+    "control"
+   ],
+   [
+    "shift",
+    "control"
+   ],
+   [
+    "option"
+   ],
+   [
+    "shift",
+    "option"
+   ],
+   [
+    "control",
+    "option"
+   ],
+   [
+    "shift",
+    "control",
+    "option"
+   ],
+   [
+    "command"
+   ],
+   [
+    "shift",
+    "command"
+   ],
+   [
+    "control",
+    "command"
+   ],
+   [
+    "shift",
+    "control",
+    "command"
+   ],
+   [
+    "option",
+    "command"
+   ],
+   [
+    "shift",
+    "option",
+    "command"
+   ],
+   [
+    "control",
+    "option",
+    "command"
+   ],
+   [
+    "shift",
+    "control",
+    "option",
+    "command"
+   ]
+  ]
+ }
+}

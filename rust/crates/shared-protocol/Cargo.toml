@@ -1,0 +1,25 @@
+[package]
+name = "shared-protocol"
+description = "Topics, intents, settings and onboarding between server and clients"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+agent-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+base64.workspace = true
+url.workspace = true
+zodlite.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+jskit = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }

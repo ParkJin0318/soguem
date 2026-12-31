@@ -1,0 +1,2888 @@
+[
+ {
+  "name": "empty",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {}
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"></div>"
+ },
+ {
+  "name": "empty",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {}
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"></div>"
+ },
+ {
+  "name": "empty",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {}
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><span aria-hidden=\"true\" class=\"ui-skeleton motion-reduce:animate-none a2ui-pending\" style=\"width:60%;height:14px;animation-delay:300ms;animation-fill-mode:backwards\"></span></div>"
+ },
+ {
+  "name": "missing child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "gone",
+      3,
+      "root2"
+     ]
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"></div></div>"
+ },
+ {
+  "name": "missing child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "gone",
+      3,
+      "root2"
+     ]
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"></div></div>"
+ },
+ {
+  "name": "missing child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "gone",
+      3,
+      "root2"
+     ]
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><span aria-hidden=\"true\" class=\"ui-skeleton motion-reduce:animate-none a2ui-pending\" style=\"width:60%;height:14px;animation-delay:300ms;animation-fill-mode:backwards\"></span><span aria-hidden=\"true\" class=\"ui-skeleton motion-reduce:animate-none a2ui-pending\" style=\"width:60%;height:14px;animation-delay:300ms;animation-fill-mode:backwards\"></span></div></div>"
+ },
+ {
+  "name": "unknown",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Mystery",
+     "text": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><span class=\"ui-chip a2ui-unknown\"><span class=\"truncate\">Mystery</span></span></div>"
+ },
+ {
+  "name": "unknown",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Mystery",
+     "text": "x"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><span class=\"ui-chip a2ui-unknown\"><span class=\"truncate\">Mystery</span></span></div>"
+ },
+ {
+  "name": "unknown",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Mystery",
+     "text": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><span class=\"ui-chip a2ui-unknown\"><span class=\"truncate\">Mystery</span></span></div>"
+ },
+ {
+  "name": "gaps",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    "r1": {
+     "id": "r1",
+     "component": "Column",
+     "gap": "small",
+     "children": [
+      "d"
+     ]
+    },
+    "r2": {
+     "id": "r2",
+     "component": "Row",
+     "gap": "medium",
+     "children": [
+      "d"
+     ]
+    },
+    "r3": {
+     "id": "r3",
+     "component": "Column",
+     "gap": "large",
+     "children": [
+      "d"
+     ]
+    },
+    "r4": {
+     "id": "r4",
+     "component": "Row",
+     "gap": "huge",
+     "children": [
+      "d"
+     ]
+    },
+    "d": {
+     "id": "d",
+     "component": "Divider"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"flex flex-col gap-1.5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-col gap-5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div></div></div>"
+ },
+ {
+  "name": "gaps",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    "r1": {
+     "id": "r1",
+     "component": "Column",
+     "gap": "small",
+     "children": [
+      "d"
+     ]
+    },
+    "r2": {
+     "id": "r2",
+     "component": "Row",
+     "gap": "medium",
+     "children": [
+      "d"
+     ]
+    },
+    "r3": {
+     "id": "r3",
+     "component": "Column",
+     "gap": "large",
+     "children": [
+      "d"
+     ]
+    },
+    "r4": {
+     "id": "r4",
+     "component": "Row",
+     "gap": "huge",
+     "children": [
+      "d"
+     ]
+    },
+    "d": {
+     "id": "d",
+     "component": "Divider"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"flex flex-col gap-1.5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-col gap-5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div></div></div>"
+ },
+ {
+  "name": "gaps",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    "r1": {
+     "id": "r1",
+     "component": "Column",
+     "gap": "small",
+     "children": [
+      "d"
+     ]
+    },
+    "r2": {
+     "id": "r2",
+     "component": "Row",
+     "gap": "medium",
+     "children": [
+      "d"
+     ]
+    },
+    "r3": {
+     "id": "r3",
+     "component": "Column",
+     "gap": "large",
+     "children": [
+      "d"
+     ]
+    },
+    "r4": {
+     "id": "r4",
+     "component": "Row",
+     "gap": "huge",
+     "children": [
+      "d"
+     ]
+    },
+    "d": {
+     "id": "d",
+     "component": "Divider"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"flex flex-col gap-1.5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-col gap-5 a2ui-column\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><hr class=\"m-0 h-px w-full shrink-0 border-0 bg-line\"/></div></div></div>"
+ },
+ {
+  "name": "single child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": "T",
+     "child": "t"
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "one **two** `three`"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">T</h4><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>one <strong>two</strong> <code class=\"ui-code-chip md-inline-code\">three</code></p></div></div></div></div></div>"
+ },
+ {
+  "name": "single child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": "T",
+     "child": "t"
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "one **two** `three`"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">T</h4><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>one <strong>two</strong> <code class=\"ui-code-chip md-inline-code\">three</code></p></div></div></div></div></div>"
+ },
+ {
+  "name": "single child",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": "T",
+     "child": "t"
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "one **two** `three`"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">T</h4><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>one <strong>two</strong> <code class=\"ui-code-chip md-inline-code\">three</code></p></div></div></div></div></div>"
+ },
+ {
+  "name": "card without title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "children": [
+      "t",
+      "t"
+     ]
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div></div></div></div>"
+ },
+ {
+  "name": "card without title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "children": [
+      "t",
+      "t"
+     ]
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "x"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div></div></div></div>"
+ },
+ {
+  "name": "card without title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "children": [
+      "t",
+      "t"
+     ]
+    },
+    "t": {
+     "id": "t",
+     "component": "Text",
+     "text": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div></div></div></div>"
+ },
+ {
+  "name": "bound title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "name": "Ann"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": {
+      "path": "/name"
+     },
+     "children": []
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">Ann</h4></div></div></div>"
+ },
+ {
+  "name": "bound title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "name": "Ann"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": {
+      "path": "/name"
+     },
+     "children": []
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">Ann</h4></div></div></div>"
+ },
+ {
+  "name": "bound title",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "name": "Ann"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Card",
+     "title": {
+      "path": "/name"
+     },
+     "children": []
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"ui-card rounded-xl bg-panel p-4 a2ui-card\"><div class=\"flex flex-col gap-3\"><h4 class=\"text-body font-semibold m-0 text-ink\">Ann</h4></div></div></div>"
+ },
+ {
+  "name": "texts",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "n": 1.5,
+    "big": 1e+21,
+    "ok": true,
+    "list": [
+     "x"
+    ],
+    "nothing": null
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Text",
+     "text": "# H\n\n- one\n- two",
+     "variant": "body"
+    },
+    "b": {
+     "id": "b",
+     "component": "Text",
+     "text": "H",
+     "variant": "heading"
+    },
+    "c": {
+     "id": "c",
+     "component": "Text",
+     "text": "c",
+     "variant": "caption"
+    },
+    "d": {
+     "id": "d",
+     "component": "Text",
+     "text": {
+      "path": "/n"
+     }
+    },
+    "e": {
+     "id": "e",
+     "component": "Text",
+     "text": {
+      "path": "/big"
+     },
+     "variant": "caption"
+    },
+    "f": {
+     "id": "f",
+     "component": "Text",
+     "text": {
+      "path": "/ok"
+     },
+     "variant": "caption"
+    },
+    "g": {
+     "id": "g",
+     "component": "Text",
+     "text": {
+      "path": "/list/0"
+     },
+     "variant": 3
+    },
+    "h": {
+     "id": "h",
+     "component": "Text",
+     "text": {
+      "path": "/nothing"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><h1>H</h1>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul></div></div><h3 class=\"text-item font-semibold m-0 text-ink a2ui-keep\">H</h3><div class=\"text-meta text-ink-secondary\">c</div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>1.5</p></div></div><div class=\"text-meta text-ink-secondary\">1e+21</div><div class=\"text-meta text-ink-secondary\"></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"></div></div></div></div>"
+ },
+ {
+  "name": "texts",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "n": 1.5,
+    "big": 1e+21,
+    "ok": true,
+    "list": [
+     "x"
+    ],
+    "nothing": null
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Text",
+     "text": "# H\n\n- one\n- two",
+     "variant": "body"
+    },
+    "b": {
+     "id": "b",
+     "component": "Text",
+     "text": "H",
+     "variant": "heading"
+    },
+    "c": {
+     "id": "c",
+     "component": "Text",
+     "text": "c",
+     "variant": "caption"
+    },
+    "d": {
+     "id": "d",
+     "component": "Text",
+     "text": {
+      "path": "/n"
+     }
+    },
+    "e": {
+     "id": "e",
+     "component": "Text",
+     "text": {
+      "path": "/big"
+     },
+     "variant": "caption"
+    },
+    "f": {
+     "id": "f",
+     "component": "Text",
+     "text": {
+      "path": "/ok"
+     },
+     "variant": "caption"
+    },
+    "g": {
+     "id": "g",
+     "component": "Text",
+     "text": {
+      "path": "/list/0"
+     },
+     "variant": 3
+    },
+    "h": {
+     "id": "h",
+     "component": "Text",
+     "text": {
+      "path": "/nothing"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><h1>H</h1>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul></div></div><h3 class=\"text-item font-semibold m-0 text-ink a2ui-keep\">H</h3><div class=\"text-meta text-ink-secondary\">c</div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>1.5</p></div></div><div class=\"text-meta text-ink-secondary\">1e+21</div><div class=\"text-meta text-ink-secondary\"></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"></div></div></div></div>"
+ },
+ {
+  "name": "texts",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "n": 1.5,
+    "big": 1e+21,
+    "ok": true,
+    "list": [
+     "x"
+    ],
+    "nothing": null
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Text",
+     "text": "# H\n\n- one\n- two",
+     "variant": "body"
+    },
+    "b": {
+     "id": "b",
+     "component": "Text",
+     "text": "H",
+     "variant": "heading"
+    },
+    "c": {
+     "id": "c",
+     "component": "Text",
+     "text": "c",
+     "variant": "caption"
+    },
+    "d": {
+     "id": "d",
+     "component": "Text",
+     "text": {
+      "path": "/n"
+     }
+    },
+    "e": {
+     "id": "e",
+     "component": "Text",
+     "text": {
+      "path": "/big"
+     },
+     "variant": "caption"
+    },
+    "f": {
+     "id": "f",
+     "component": "Text",
+     "text": {
+      "path": "/ok"
+     },
+     "variant": "caption"
+    },
+    "g": {
+     "id": "g",
+     "component": "Text",
+     "text": {
+      "path": "/list/0"
+     },
+     "variant": 3
+    },
+    "h": {
+     "id": "h",
+     "component": "Text",
+     "text": {
+      "path": "/nothing"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-col gap-3 a2ui-column\"><div class=\"a2ui-text\"><div class=\"markdown selectable\"><h1>H</h1>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul></div></div><h3 class=\"text-item font-semibold m-0 text-ink a2ui-keep\">H</h3><div class=\"text-meta text-ink-secondary\">c</div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>1.5</p></div></div><div class=\"text-meta text-ink-secondary\">1e+21</div><div class=\"text-meta text-ink-secondary\"></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"><p>x</p></div></div><div class=\"a2ui-text\"><div class=\"markdown selectable\"></div></div></div></div>"
+ },
+ {
+  "name": "icons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "info",
+      "check",
+      "warning",
+      "sparkles",
+      "folder",
+      "user",
+      "key",
+      "link",
+      "code",
+      "review",
+      "ticket",
+      "board",
+      "meeting",
+      "notes",
+      "calendar",
+      "design",
+      "crash",
+      "chat",
+      "terminal",
+      "device",
+      "nope",
+      "none"
+     ]
+    },
+    "info": {
+     "id": "info",
+     "component": "Icon",
+     "name": "info"
+    },
+    "check": {
+     "id": "check",
+     "component": "Icon",
+     "name": "check"
+    },
+    "warning": {
+     "id": "warning",
+     "component": "Icon",
+     "name": "warning"
+    },
+    "sparkles": {
+     "id": "sparkles",
+     "component": "Icon",
+     "name": "sparkles"
+    },
+    "folder": {
+     "id": "folder",
+     "component": "Icon",
+     "name": "folder"
+    },
+    "user": {
+     "id": "user",
+     "component": "Icon",
+     "name": "user"
+    },
+    "key": {
+     "id": "key",
+     "component": "Icon",
+     "name": "key"
+    },
+    "link": {
+     "id": "link",
+     "component": "Icon",
+     "name": "link"
+    },
+    "code": {
+     "id": "code",
+     "component": "Icon",
+     "name": "code"
+    },
+    "review": {
+     "id": "review",
+     "component": "Icon",
+     "name": "review"
+    },
+    "ticket": {
+     "id": "ticket",
+     "component": "Icon",
+     "name": "ticket"
+    },
+    "board": {
+     "id": "board",
+     "component": "Icon",
+     "name": "board"
+    },
+    "meeting": {
+     "id": "meeting",
+     "component": "Icon",
+     "name": "meeting"
+    },
+    "notes": {
+     "id": "notes",
+     "component": "Icon",
+     "name": "notes"
+    },
+    "calendar": {
+     "id": "calendar",
+     "component": "Icon",
+     "name": "calendar"
+    },
+    "design": {
+     "id": "design",
+     "component": "Icon",
+     "name": "design"
+    },
+    "crash": {
+     "id": "crash",
+     "component": "Icon",
+     "name": "crash"
+    },
+    "chat": {
+     "id": "chat",
+     "component": "Icon",
+     "name": "chat"
+    },
+    "terminal": {
+     "id": "terminal",
+     "component": "Icon",
+     "name": "terminal"
+    },
+    "device": {
+     "id": "device",
+     "component": "Icon",
+     "name": "device"
+    },
+    "nope": {
+     "id": "nope",
+     "component": "Icon",
+     "name": "nope"
+    },
+    "none": {
+     "id": "none",
+     "component": "Icon"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars a2ui-icon\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user a2ui-icon\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-key-round a2ui-icon\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link a2ui-icon\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code a2ui-icon\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-git-pull-request a2ui-icon\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"3\"></circle><circle cx=\"6\" cy=\"6\" r=\"3\"></circle><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"></path><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ticket a2ui-icon\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"></path><path d=\"M13 5v2\"></path><path d=\"M13 17v2\"></path><path d=\"M13 11v2\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-kanban lucide-kanban-square a2ui-icon\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M8 7v7\"></path><path d=\"M12 7v4\"></path><path d=\"M16 7v9\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mic a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 19v3\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days a2ui-icon\" aria-hidden=\"true\"><path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M8 13h.01\"></path><path d=\"M12 13h.01\"></path><path d=\"M16 13h.01\"></path><path d=\"M8 17h.01\"></path><path d=\"M12 17h.01\"></path><path d=\"M16 17h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-palette a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"></path><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bug a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 20v-9\"></path><path d=\"M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z\"></path><path d=\"M14.12 3.88 16 2\"></path><path d=\"M21 21a4 4 0 0 0-3.81-4\"></path><path d=\"M21 5a4 4 0 0 1-3.55 3.97\"></path><path d=\"M22 13h-4\"></path><path d=\"M3 21a4 4 0 0 1 3.81-4\"></path><path d=\"M3 5a4 4 0 0 0 3.55 3.97\"></path><path d=\"M6 13H2\"></path><path d=\"m8 2 1.88 1.88\"></path><path d=\"M9 7.13V6a3 3 0 1 1 6 0v1.13\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square a2ui-icon\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-terminal lucide-terminal-square a2ui-icon\" aria-hidden=\"true\"><path d=\"m7 11 2-2-2-2\"></path><path d=\"M11 13h4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-smartphone a2ui-icon\" aria-hidden=\"true\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"></rect><path d=\"M12 18h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg></div></div>"
+ },
+ {
+  "name": "icons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "info",
+      "check",
+      "warning",
+      "sparkles",
+      "folder",
+      "user",
+      "key",
+      "link",
+      "code",
+      "review",
+      "ticket",
+      "board",
+      "meeting",
+      "notes",
+      "calendar",
+      "design",
+      "crash",
+      "chat",
+      "terminal",
+      "device",
+      "nope",
+      "none"
+     ]
+    },
+    "info": {
+     "id": "info",
+     "component": "Icon",
+     "name": "info"
+    },
+    "check": {
+     "id": "check",
+     "component": "Icon",
+     "name": "check"
+    },
+    "warning": {
+     "id": "warning",
+     "component": "Icon",
+     "name": "warning"
+    },
+    "sparkles": {
+     "id": "sparkles",
+     "component": "Icon",
+     "name": "sparkles"
+    },
+    "folder": {
+     "id": "folder",
+     "component": "Icon",
+     "name": "folder"
+    },
+    "user": {
+     "id": "user",
+     "component": "Icon",
+     "name": "user"
+    },
+    "key": {
+     "id": "key",
+     "component": "Icon",
+     "name": "key"
+    },
+    "link": {
+     "id": "link",
+     "component": "Icon",
+     "name": "link"
+    },
+    "code": {
+     "id": "code",
+     "component": "Icon",
+     "name": "code"
+    },
+    "review": {
+     "id": "review",
+     "component": "Icon",
+     "name": "review"
+    },
+    "ticket": {
+     "id": "ticket",
+     "component": "Icon",
+     "name": "ticket"
+    },
+    "board": {
+     "id": "board",
+     "component": "Icon",
+     "name": "board"
+    },
+    "meeting": {
+     "id": "meeting",
+     "component": "Icon",
+     "name": "meeting"
+    },
+    "notes": {
+     "id": "notes",
+     "component": "Icon",
+     "name": "notes"
+    },
+    "calendar": {
+     "id": "calendar",
+     "component": "Icon",
+     "name": "calendar"
+    },
+    "design": {
+     "id": "design",
+     "component": "Icon",
+     "name": "design"
+    },
+    "crash": {
+     "id": "crash",
+     "component": "Icon",
+     "name": "crash"
+    },
+    "chat": {
+     "id": "chat",
+     "component": "Icon",
+     "name": "chat"
+    },
+    "terminal": {
+     "id": "terminal",
+     "component": "Icon",
+     "name": "terminal"
+    },
+    "device": {
+     "id": "device",
+     "component": "Icon",
+     "name": "device"
+    },
+    "nope": {
+     "id": "nope",
+     "component": "Icon",
+     "name": "nope"
+    },
+    "none": {
+     "id": "none",
+     "component": "Icon"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars a2ui-icon\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user a2ui-icon\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-key-round a2ui-icon\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link a2ui-icon\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code a2ui-icon\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-git-pull-request a2ui-icon\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"3\"></circle><circle cx=\"6\" cy=\"6\" r=\"3\"></circle><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"></path><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ticket a2ui-icon\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"></path><path d=\"M13 5v2\"></path><path d=\"M13 17v2\"></path><path d=\"M13 11v2\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-kanban lucide-kanban-square a2ui-icon\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M8 7v7\"></path><path d=\"M12 7v4\"></path><path d=\"M16 7v9\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mic a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 19v3\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days a2ui-icon\" aria-hidden=\"true\"><path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M8 13h.01\"></path><path d=\"M12 13h.01\"></path><path d=\"M16 13h.01\"></path><path d=\"M8 17h.01\"></path><path d=\"M12 17h.01\"></path><path d=\"M16 17h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-palette a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"></path><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bug a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 20v-9\"></path><path d=\"M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z\"></path><path d=\"M14.12 3.88 16 2\"></path><path d=\"M21 21a4 4 0 0 0-3.81-4\"></path><path d=\"M21 5a4 4 0 0 1-3.55 3.97\"></path><path d=\"M22 13h-4\"></path><path d=\"M3 21a4 4 0 0 1 3.81-4\"></path><path d=\"M3 5a4 4 0 0 0 3.55 3.97\"></path><path d=\"M6 13H2\"></path><path d=\"m8 2 1.88 1.88\"></path><path d=\"M9 7.13V6a3 3 0 1 1 6 0v1.13\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square a2ui-icon\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-terminal lucide-terminal-square a2ui-icon\" aria-hidden=\"true\"><path d=\"m7 11 2-2-2-2\"></path><path d=\"M11 13h4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-smartphone a2ui-icon\" aria-hidden=\"true\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"></rect><path d=\"M12 18h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg></div></div>"
+ },
+ {
+  "name": "icons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "info",
+      "check",
+      "warning",
+      "sparkles",
+      "folder",
+      "user",
+      "key",
+      "link",
+      "code",
+      "review",
+      "ticket",
+      "board",
+      "meeting",
+      "notes",
+      "calendar",
+      "design",
+      "crash",
+      "chat",
+      "terminal",
+      "device",
+      "nope",
+      "none"
+     ]
+    },
+    "info": {
+     "id": "info",
+     "component": "Icon",
+     "name": "info"
+    },
+    "check": {
+     "id": "check",
+     "component": "Icon",
+     "name": "check"
+    },
+    "warning": {
+     "id": "warning",
+     "component": "Icon",
+     "name": "warning"
+    },
+    "sparkles": {
+     "id": "sparkles",
+     "component": "Icon",
+     "name": "sparkles"
+    },
+    "folder": {
+     "id": "folder",
+     "component": "Icon",
+     "name": "folder"
+    },
+    "user": {
+     "id": "user",
+     "component": "Icon",
+     "name": "user"
+    },
+    "key": {
+     "id": "key",
+     "component": "Icon",
+     "name": "key"
+    },
+    "link": {
+     "id": "link",
+     "component": "Icon",
+     "name": "link"
+    },
+    "code": {
+     "id": "code",
+     "component": "Icon",
+     "name": "code"
+    },
+    "review": {
+     "id": "review",
+     "component": "Icon",
+     "name": "review"
+    },
+    "ticket": {
+     "id": "ticket",
+     "component": "Icon",
+     "name": "ticket"
+    },
+    "board": {
+     "id": "board",
+     "component": "Icon",
+     "name": "board"
+    },
+    "meeting": {
+     "id": "meeting",
+     "component": "Icon",
+     "name": "meeting"
+    },
+    "notes": {
+     "id": "notes",
+     "component": "Icon",
+     "name": "notes"
+    },
+    "calendar": {
+     "id": "calendar",
+     "component": "Icon",
+     "name": "calendar"
+    },
+    "design": {
+     "id": "design",
+     "component": "Icon",
+     "name": "design"
+    },
+    "crash": {
+     "id": "crash",
+     "component": "Icon",
+     "name": "crash"
+    },
+    "chat": {
+     "id": "chat",
+     "component": "Icon",
+     "name": "chat"
+    },
+    "terminal": {
+     "id": "terminal",
+     "component": "Icon",
+     "name": "terminal"
+    },
+    "device": {
+     "id": "device",
+     "component": "Icon",
+     "name": "device"
+    },
+    "nope": {
+     "id": "nope",
+     "component": "Icon",
+     "name": "nope"
+    },
+    "none": {
+     "id": "none",
+     "component": "Icon"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars a2ui-icon\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder a2ui-icon\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user a2ui-icon\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-key-round a2ui-icon\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link a2ui-icon\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code a2ui-icon\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-git-pull-request a2ui-icon\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"3\"></circle><circle cx=\"6\" cy=\"6\" r=\"3\"></circle><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"></path><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"></line></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ticket a2ui-icon\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"></path><path d=\"M13 5v2\"></path><path d=\"M13 17v2\"></path><path d=\"M13 11v2\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-kanban lucide-kanban-square a2ui-icon\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M8 7v7\"></path><path d=\"M12 7v4\"></path><path d=\"M16 7v9\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mic a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 19v3\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days a2ui-icon\" aria-hidden=\"true\"><path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M8 13h.01\"></path><path d=\"M12 13h.01\"></path><path d=\"M16 13h.01\"></path><path d=\"M8 17h.01\"></path><path d=\"M12 17h.01\"></path><path d=\"M16 17h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-palette a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"></path><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bug a2ui-icon\" aria-hidden=\"true\"><path d=\"M12 20v-9\"></path><path d=\"M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z\"></path><path d=\"M14.12 3.88 16 2\"></path><path d=\"M21 21a4 4 0 0 0-3.81-4\"></path><path d=\"M21 5a4 4 0 0 1-3.55 3.97\"></path><path d=\"M22 13h-4\"></path><path d=\"M3 21a4 4 0 0 1 3.81-4\"></path><path d=\"M3 5a4 4 0 0 0 3.55 3.97\"></path><path d=\"M6 13H2\"></path><path d=\"m8 2 1.88 1.88\"></path><path d=\"M9 7.13V6a3 3 0 1 1 6 0v1.13\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square a2ui-icon\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-terminal lucide-terminal-square a2ui-icon\" aria-hidden=\"true\"><path d=\"m7 11 2-2-2-2\"></path><path d=\"M11 13h4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-smartphone a2ui-icon\" aria-hidden=\"true\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"></rect><path d=\"M12 18h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info a2ui-icon\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg></div></div>"
+ },
+ {
+  "name": "buttons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "l": "Bound"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Button",
+     "label": "A",
+     "variant": "primary"
+    },
+    "b": {
+     "id": "b",
+     "component": "Button",
+     "label": {
+      "path": "/l"
+     },
+     "variant": "x"
+    },
+    "c": {
+     "id": "c",
+     "component": "Button"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><button data-kit-variant=\"primary\" data-kit-size=\"md\" type=\"button\" class=\"ui-button ui-button-primary button\"><span class=\"truncate\">A</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" class=\"ui-button button\"><span class=\"truncate\">Bound</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" class=\"ui-button button\"><span class=\"truncate\">Next</span></button></div></div>"
+ },
+ {
+  "name": "buttons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "l": "Bound"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Button",
+     "label": "A",
+     "variant": "primary"
+    },
+    "b": {
+     "id": "b",
+     "component": "Button",
+     "label": {
+      "path": "/l"
+     },
+     "variant": "x"
+    },
+    "c": {
+     "id": "c",
+     "component": "Button"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><button data-kit-variant=\"primary\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button ui-button-primary button\"><span class=\"truncate\">A</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button button\"><span class=\"truncate\">Bound</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button button\"><span class=\"truncate\">Next</span></button></div></div>"
+ },
+ {
+  "name": "buttons",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "l": "Bound"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "Row",
+     "children": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "a": {
+     "id": "a",
+     "component": "Button",
+     "label": "A",
+     "variant": "primary"
+    },
+    "b": {
+     "id": "b",
+     "component": "Button",
+     "label": {
+      "path": "/l"
+     },
+     "variant": "x"
+    },
+    "c": {
+     "id": "c",
+     "component": "Button"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex flex-row items-center gap-3 flex-wrap a2ui-row\"><button data-kit-variant=\"primary\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button ui-button-primary button\"><span class=\"truncate\">A</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button button\"><span class=\"truncate\">Bound</span></button><button data-kit-variant=\"default\" data-kit-size=\"md\" type=\"button\" disabled=\"\" class=\"ui-button button\"><span class=\"truncate\">Next</span></button></div></div>"
+ },
+ {
+  "name": "multiple",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b",
+     3,
+     "a",
+     "zz"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b",
+     3,
+     "a",
+     "zz"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b",
+     3,
+     "a",
+     "zz"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "multiple",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "multiple",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "multiple",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple of text",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple of text",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "multiple of text",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" aria-describedby=\"_R_1l_\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" checked=\"\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" name=\"_R_1H2_\" checked=\"\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Pick</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" checked=\"\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" name=\"_R_1H2_\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"radio\" class=\"ui-check mt-px\" disabled=\"\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "single bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "b"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red"
+      },
+      {
+       "value": "b",
+       "label": "Banana"
+      },
+      {
+       "value": "c",
+       "label": "Cherry",
+       "description": ""
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"radiogroup\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-2.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" aria-describedby=\"_R_1l_\" name=\"_R_1H2_\" value=\"a\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Apple</span><span id=\"_R_1l_\" class=\"text-meta text-ink-secondary\">Red</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"b\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Banana</span></span></label><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"radio\" class=\"ui-check mt-px\" name=\"_R_1H2_\" value=\"c\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Cherry</span></span></label></div></div></div>"
+ },
+ {
+  "name": "tiles",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "a"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-label=\"Pick\" class=\"flex flex-col gap-2\"><span class=\"text-body font-medium text-ink-secondary\">Pick</span><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "tiles",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "a"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-label=\"Pick\" class=\"flex flex-col gap-2\"><span class=\"text-body font-medium text-ink-secondary\">Pick</span><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\" aria-disabled=\"true\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\" aria-disabled=\"true\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\" aria-disabled=\"true\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "tiles",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": [
+     "a"
+    ]
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "label": "Pick",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-label=\"Pick\" class=\"flex flex-col gap-2\"><span class=\"text-body font-medium text-ink-secondary\">Pick</span><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "tiles single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" class=\"flex flex-col gap-2\"><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "tiles single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" class=\"flex flex-col gap-2\"><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div class=\"relative ui-card rounded-xl bg-card p-3 opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\" aria-disabled=\"true\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\" aria-disabled=\"true\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 opacity-50 has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\" aria-disabled=\"true\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "tiles single",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "b"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      {
+       "value": "a",
+       "label": "Apple",
+       "description": "Red",
+       "icon": "code"
+      },
+      {
+       "value": "b",
+       "label": "Banana",
+       "icon": "nope"
+      },
+      {
+       "value": "c",
+       "label": "Cherry"
+      }
+     ],
+     "selection": "single",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" class=\"flex flex-col gap-2\"><div class=\"grid gap-2\" style=\"grid-template-columns:repeat(auto-fill, minmax(min(100%, 168px), 1fr))\"><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Apple\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Apple</span><span class=\"text-meta text-ink-secondary a2ui-keep\">Red</span></div></div></div><div data-selected=\"true\" class=\"relative ui-card rounded-xl bg-card p-3 inset-ring-[1.5px] inset-ring-accent hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Banana\" checked=\"\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\" data-on=\"true\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Banana</span></div></div></div><div class=\"relative ui-card rounded-xl bg-card p-3 hover:[background-image:linear-gradient(var(--color-hover),var(--color-hover))] active:[background-image:linear-gradient(var(--color-pressed),var(--color-pressed))] ui-lift has-[&gt;input:focus-visible]:outline-2 has-[&gt;input:focus-visible]:outline-offset-2 has-[&gt;input:focus-visible]:outline-focus\"><input type=\"checkbox\" class=\"sr-only\" aria-label=\"Cherry\"/><div class=\"flex flex-col gap-2\"><span class=\"a2ui-tile-icon\"></span><div class=\"flex flex-col gap-0.5\"><span class=\"text-body font-medium a2ui-keep\">Cherry</span></div></div></div></div></div></div>"
+ },
+ {
+  "name": "broken options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      null,
+      "x",
+      3,
+      [
+       "a"
+      ],
+      {
+       "value": "a"
+      },
+      {
+       "label": "A"
+      },
+      {
+       "value": 1,
+       "label": "One"
+      },
+      {
+       "value": "ok",
+       "label": "OK",
+       "description": 4
+      }
+     ],
+     "value": "a"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">OK</span></span></label></div></div></div>"
+ },
+ {
+  "name": "broken options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      null,
+      "x",
+      3,
+      [
+       "a"
+      ],
+      {
+       "value": "a"
+      },
+      {
+       "label": "A"
+      },
+      {
+       "value": 1,
+       "label": "One"
+      },
+      {
+       "value": "ok",
+       "label": "OK",
+       "description": 4
+      }
+     ],
+     "value": "a"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">OK</span></span></label></div></div></div>"
+ },
+ {
+  "name": "broken options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": [
+      null,
+      "x",
+      3,
+      [
+       "a"
+      ],
+      {
+       "value": "a"
+      },
+      {
+       "label": "A"
+      },
+      {
+       "value": 1,
+       "label": "One"
+      },
+      {
+       "value": "ok",
+       "label": "OK",
+       "description": 4
+      }
+     ],
+     "value": "a"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">OK</span></span></label></div></div></div>"
+ },
+ {
+  "name": "no options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"></div></div></div>"
+ },
+ {
+  "name": "no options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": "x"
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"></div></div></div>"
+ },
+ {
+  "name": "no options",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "ChoicePicker",
+     "options": "x"
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div role=\"group\" aria-labelledby=\"_R_1_\" class=\"flex min-w-0 flex-col gap-1.5\"><div class=\"flex min-w-0 items-center gap-1 sr-only\"><span id=\"_R_1_\" class=\"text-body font-medium text-ink\">Choose</span></div><div class=\"flex flex-col gap-1.5\"></div></div></div>"
+ },
+ {
+  "name": "field",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "Bo"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Name",
+     "placeholder": "Ann",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Name</label></div><div class=\"ui-input\"><input placeholder=\"Ann\" id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" value=\"Bo\"/></div></div></div>"
+ },
+ {
+  "name": "field",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "Bo"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Name",
+     "placeholder": "Ann",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Name</label></div><div class=\"ui-input\" data-disabled=\"true\"><input placeholder=\"Ann\" id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" disabled=\"\" value=\"Bo\"/></div></div></div>"
+ },
+ {
+  "name": "field",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "Bo"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Name",
+     "placeholder": "Ann",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Name</label></div><div class=\"ui-input\"><input placeholder=\"Ann\" id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" value=\"Bo\"/></div></div></div>"
+ },
+ {
+  "name": "field bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": 3
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "placeholder": 3,
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"ui-input\"><input id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" aria-label=\"Input\" value=\"\"/></div></div></div>"
+ },
+ {
+  "name": "field bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": 3
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "placeholder": 3,
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"ui-input\" data-disabled=\"true\"><input id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" aria-label=\"Input\" disabled=\"\" value=\"\"/></div></div></div>"
+ },
+ {
+  "name": "field bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": 3
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "placeholder": 3,
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"ui-input\"><input id=\"_R_1_\" type=\"text\" class=\"ui-input-control\" aria-label=\"Input\" value=\"\"/></div></div></div>"
+ },
+ {
+  "name": "field lines",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a\nb"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Note",
+     "multiline": true,
+     "placeholder": "P",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Note</label></div><textarea placeholder=\"P\" id=\"_R_1_\" rows=\"3\" class=\"ui-input\">a\nb</textarea></div></div>"
+ },
+ {
+  "name": "field lines",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a\nb"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Note",
+     "multiline": true,
+     "placeholder": "P",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Note</label></div><textarea placeholder=\"P\" id=\"_R_1_\" rows=\"3\" class=\"ui-input\" data-disabled=\"true\" disabled=\"\">a\nb</textarea></div></div>"
+ },
+ {
+  "name": "field lines",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "a\nb"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "label": "Note",
+     "multiline": true,
+     "placeholder": "P",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><div class=\"flex min-w-0 items-center gap-1\"><label for=\"_R_1_\" class=\"min-w-0 truncate text-body font-medium text-ink\">Note</label></div><textarea placeholder=\"P\" id=\"_R_1_\" rows=\"3\" class=\"ui-input\">a\nb</textarea></div></div>"
+ },
+ {
+  "name": "field lines bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "multiline": true
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><textarea id=\"_R_1_\" rows=\"3\" class=\"ui-input\" aria-label=\"Input\"></textarea></div></div>"
+ },
+ {
+  "name": "field lines bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "multiline": true
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><textarea id=\"_R_1_\" rows=\"3\" class=\"ui-input\" data-disabled=\"true\" aria-label=\"Input\" disabled=\"\"></textarea></div></div>"
+ },
+ {
+  "name": "field lines bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "TextField",
+     "multiline": true
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><div class=\"flex min-w-0 flex-col gap-1.5\" style=\"width:100%\"><textarea id=\"_R_1_\" rows=\"3\" class=\"ui-input\" aria-label=\"Input\"></textarea></div></div>"
+ },
+ {
+  "name": "check",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": true
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "Agree",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Agree</span></span></label></div>"
+ },
+ {
+  "name": "check",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": true
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "Agree",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Agree</span></span></label></div>"
+ },
+ {
+  "name": "check",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": true
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "Agree",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\" checked=\"\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Agree</span></span></label></div>"
+ },
+ {
+  "name": "check bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "true"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Choose</span></span></label></div>"
+ },
+ {
+  "name": "check bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "true"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Choose</span></span></label></div>"
+ },
+ {
+  "name": "check bare",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {
+    "v": "true"
+   },
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "value": {
+      "path": "/v"
+     }
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">Choose</span></span></label></div>"
+ },
+ {
+  "name": "check literal",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "L",
+     "value": true
+    }
+   }
+  },
+  "locked": false,
+  "streaming": false,
+  "html": "<div class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">L</span></span></label></div>"
+ },
+ {
+  "name": "check literal",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "L",
+     "value": true
+    }
+   }
+  },
+  "locked": true,
+  "streaming": false,
+  "html": "<div data-locked=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2 opacity-50\"><input type=\"checkbox\" disabled=\"\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">L</span></span></label></div>"
+ },
+ {
+  "name": "check literal",
+  "surface": {
+   "surfaceId": "s",
+   "catalogId": "c",
+   "dataModel": {},
+   "components": {
+    "root": {
+     "id": "root",
+     "component": "CheckBox",
+     "label": "L",
+     "value": true
+    }
+   }
+  },
+  "locked": false,
+  "streaming": true,
+  "html": "<div data-streaming=\"true\" class=\"flex flex-col gap-3 a2ui-surface\"><label class=\"inline-flex min-w-0 items-start gap-2\"><input type=\"checkbox\" class=\"ui-check mt-px\"/><span class=\"flex min-w-0 flex-col\"><span class=\"text-body text-ink\">L</span></span></label></div>"
+ }
+]

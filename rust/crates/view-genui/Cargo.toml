@@ -1,0 +1,23 @@
+[package]
+name = "view-genui"
+description = "The genui screens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+web-sys.workspace = true
+ui-kit.workspace = true

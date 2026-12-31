@@ -1,0 +1,1339 @@
+{
+  "apps" : [
+    {
+      "hints" : [
+        "Meet",
+        "미트"
+      ],
+      "key" : "com.apple.Safari",
+      "name" : "Safari"
+    },
+    {
+      "hints" : [
+        "Meet",
+        "미트"
+      ],
+      "key" : "com.google.Chrome",
+      "name" : "Google Chrome"
+    },
+    {
+      "hints" : [
+        "Meeting",
+        "회의"
+      ],
+      "key" : "com.microsoft.teams2",
+      "name" : "Microsoft Teams"
+    },
+    {
+      "hints" : [
+        "Huddle",
+        "허들"
+      ],
+      "key" : "com.tinyspeck.slackmacgap",
+      "name" : "Slack"
+    },
+    {
+      "hints" : [
+        "Zoom Meeting",
+        "Zoom 회의"
+      ],
+      "key" : "us.zoom.xos",
+      "name" : "Zoom"
+    }
+  ],
+  "blanks" : [
+    9,
+    32,
+    160,
+    5760,
+    8192,
+    8193,
+    8194,
+    8195,
+    8196,
+    8197,
+    8198,
+    8199,
+    8200,
+    8201,
+    8202,
+    8203,
+    8239,
+    8287,
+    12288
+  ],
+  "buffers" : [
+    {
+      "count" : 1,
+      "gain" : 0.5,
+      "level" : "3f44b209",
+      "seed" : 1
+    },
+    {
+      "count" : 13,
+      "gain" : 1,
+      "level" : "3f70a764",
+      "seed" : 7
+    },
+    {
+      "count" : 480,
+      "gain" : 0.01,
+      "level" : "3dcca4f6",
+      "seed" : 99
+    },
+    {
+      "count" : 4096,
+      "gain" : 0.29999999999999999,
+      "level" : "3f31cefd",
+      "seed" : 1234
+    },
+    {
+      "count" : 4096,
+      "gain" : 0.002,
+      "level" : "0",
+      "seed" : 5
+    },
+    {
+      "count" : 4800,
+      "gain" : 1,
+      "level" : "3f67e578",
+      "seed" : 6
+    },
+    {
+      "count" : 0,
+      "gain" : 1,
+      "level" : "0",
+      "seed" : 8
+    }
+  ],
+  "doubles" : [
+    [
+      "",
+      null
+    ],
+    [
+      " ",
+      null
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "-0",
+      "8000000000000000"
+    ],
+    [
+      "1",
+      "3ff0000000000000"
+    ],
+    [
+      "+1",
+      "3ff0000000000000"
+    ],
+    [
+      "1.5",
+      "3ff8000000000000"
+    ],
+    [
+      ".5",
+      "3fe0000000000000"
+    ],
+    [
+      "5.",
+      "4014000000000000"
+    ],
+    [
+      ".",
+      null
+    ],
+    [
+      "1e3",
+      "408f400000000000"
+    ],
+    [
+      "1E-3",
+      "3f50624dd2f1a9fc"
+    ],
+    [
+      "1e",
+      null
+    ],
+    [
+      "1e+",
+      null
+    ],
+    [
+      " 1",
+      null
+    ],
+    [
+      "1 ",
+      null
+    ],
+    [
+      "\t1",
+      null
+    ],
+    [
+      "1\n",
+      null
+    ],
+    [
+      "1,5",
+      null
+    ],
+    [
+      "nan",
+      "7ff8000000000000"
+    ],
+    [
+      "NaN",
+      "7ff8000000000000"
+    ],
+    [
+      "-nan",
+      "fff8000000000000"
+    ],
+    [
+      "nan(0x1)",
+      "7ff8000000000001"
+    ],
+    [
+      "inf",
+      "7ff0000000000000"
+    ],
+    [
+      "-inf",
+      "fff0000000000000"
+    ],
+    [
+      "Infinity",
+      "7ff0000000000000"
+    ],
+    [
+      "infinit",
+      null
+    ],
+    [
+      "0x10",
+      "4030000000000000"
+    ],
+    [
+      "0x1p-3",
+      "3fc0000000000000"
+    ],
+    [
+      "0x",
+      null
+    ],
+    [
+      "1e400",
+      "7ff0000000000000"
+    ],
+    [
+      "-1e400",
+      "fff0000000000000"
+    ],
+    [
+      "1e-400",
+      "0"
+    ],
+    [
+      "1_000",
+      null
+    ],
+    [
+      "--1",
+      null
+    ],
+    [
+      "0.1",
+      "3fb999999999999a"
+    ],
+    [
+      "12.345678901234567",
+      "4028b0fcd32f707a"
+    ],
+    [
+      "abc",
+      null
+    ],
+    [
+      "1abc",
+      null
+    ],
+    [
+      "１",
+      null
+    ],
+    [
+      "\u000b1",
+      null
+    ],
+    [
+      " 1",
+      null
+    ],
+    [
+      "1\u0000",
+      "3ff0000000000000"
+    ]
+  ],
+  "events" : [
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"\"}",
+      "text" : ""
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"plain\"}",
+      "text" : "plain"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"\\/tmp\\/a b\\/회의-mic.m4a\"}",
+      "text" : "/tmp/a b/회의-mic.m4a"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"}",
+      "text" : "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"  ﻿\"}",
+      "text" : "  ﻿"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"\\\"\\\\\\/\"}",
+      "text" : "\"\\/"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"🔊 é é\"}",
+      "text" : "🔊 é é"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"Error Domain=NSCocoaErrorDomain Code=4 \\\"a\\\\b\\\" UserInfo={x=1}\"}",
+      "text" : "Error Domain=NSCocoaErrorDomain Code=4 \"a\\b\" UserInfo={x=1}"
+    },
+    {
+      "line" : "{\"event\":\"error\",\"message\":\"�􏿿\"}",
+      "text" : "�􏿿"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0}",
+      "number" : "0"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":-0}",
+      "number" : "8000000000000000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":1}",
+      "number" : "3ff0000000000000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.10000000000000001}",
+      "number" : "3fb999999999999a"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.25}",
+      "number" : "3fd0000000000000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.33333333333333331}",
+      "number" : "3fd5555555555555"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":10000000000000000}",
+      "number" : "4341c37937e08000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":1e+17}",
+      "number" : "4376345785d8a000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":1e+21}",
+      "number" : "444b1ae4d6e2ef50"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":1.0000000000000001e-05}",
+      "number" : "3ee4f8b588e368f1"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.0001}",
+      "number" : "3f1a36e2eb1c432d"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":123456.789}",
+      "number" : "40fe240c9fbe76c9"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":4.9406564584124654e-324}",
+      "number" : "1"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":1.7976931348623157e+308}",
+      "number" : "7fefffffffffffff"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.69999998807907104}",
+      "number" : "3fe6666660000000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.3333333432674408}",
+      "number" : "3fd5555560000000"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":0.99999999999999989}",
+      "number" : "3fefffffffffffff"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":3600.0212999999999}",
+      "number" : "40ac200ae7d566cf"
+    },
+    {
+      "line" : "{\"event\":\"level\",\"system\":0,\"value\":2.4999999999999999e-07}",
+      "number" : "3e90c6f7a0b5ed8d"
+    },
+    {
+      "fields" : "stopped",
+      "line" : "{\"event\":\"stopped\",\"mic\":\"\\/b\",\"micStartOffset\":0,\"reason\":\"stdin-closed\",\"system\":\"\\/a\"}"
+    },
+    {
+      "fields" : "probe",
+      "line" : "{\"duration\":1.5,\"hasSpeech\":true}"
+    },
+    {
+      "fields" : "window",
+      "line" : "{\"appName\":\"Zoom\",\"title\":\"\"}"
+    },
+    {
+      "fields" : "empty",
+      "line" : "{}"
+    }
+  ],
+  "failures" : {
+    "aggregate" : "시스템 오디오 장치를 만들지 못했습니다 (OSStatus 1852797029)",
+    "attached" : "시스템 오디오 탭이 장치에 붙지 않았습니다 — 상대 목소리가 빠집니다",
+    "export" : "오디오 합성 세션을 만들 수 없습니다",
+    "format" : "시스템 오디오 포맷을 읽지 못했습니다",
+    "proc" : "시스템 오디오 콜백을 걸지 못했습니다 (OSStatus 0)",
+    "start" : "시스템 오디오 캡처를 시작하지 못했습니다 (OSStatus -1)",
+    "tap" : "시스템 오디오 탭을 만들지 못했습니다 (OSStatus -50)",
+    "unreadable" : "오디오 트랙을 읽을 수 없습니다: a.m4a, 나.m4a"
+  },
+  "keys" : [
+    [
+      "com.google.Chrome",
+      "com.google.Chrome"
+    ],
+    [
+      "com.google.Chrome.helper",
+      "com.google.Chrome"
+    ],
+    [
+      "com.google.Chromecast",
+      null
+    ],
+    [
+      "com.google",
+      null
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      "com.apple.Safari",
+      "com.apple.Safari"
+    ],
+    [
+      "com.apple.Safari.WebContent",
+      "com.apple.Safari"
+    ],
+    [
+      "com.apple.WebKit.GPU",
+      null
+    ],
+    [
+      "com.tinyspeck.slackmacgap",
+      "com.tinyspeck.slackmacgap"
+    ],
+    [
+      "com.tinyspeck.slackmacgap.helper.Renderer",
+      "com.tinyspeck.slackmacgap"
+    ],
+    [
+      "us.zoom.xos",
+      "us.zoom.xos"
+    ],
+    [
+      "us.zoom.xos.",
+      "us.zoom.xos"
+    ],
+    [
+      "us.zoom.xos2",
+      null
+    ],
+    [
+      "US.zoom.xos",
+      null
+    ],
+    [
+      "com.microsoft.teams2",
+      "com.microsoft.teams2"
+    ],
+    [
+      "com.microsoft.teams2.modulehost",
+      "com.microsoft.teams2"
+    ],
+    [
+      "com.microsoft.teams",
+      null
+    ]
+  ],
+  "lines" : [
+    {
+      "bytes" : [
+
+      ],
+      "lines" : [
+
+      ]
+    },
+    {
+      "bytes" : [
+        10
+      ],
+      "lines" : [
+        ""
+      ]
+    },
+    {
+      "bytes" : [
+        115,
+        116,
+        111,
+        112
+      ],
+      "lines" : [
+        "stop"
+      ]
+    },
+    {
+      "bytes" : [
+        115,
+        116,
+        111,
+        112,
+        10
+      ],
+      "lines" : [
+        "stop"
+      ]
+    },
+    {
+      "bytes" : [
+        115,
+        116,
+        111,
+        112,
+        13,
+        10
+      ],
+      "lines" : [
+        "stop"
+      ]
+    },
+    {
+      "bytes" : [
+        115,
+        116,
+        111,
+        112,
+        13
+      ],
+      "lines" : [
+        "stop\r"
+      ]
+    },
+    {
+      "bytes" : [
+        97,
+        10,
+        10,
+        98,
+        10
+      ],
+      "lines" : [
+        "a",
+        "",
+        "b"
+      ]
+    },
+    {
+      "bytes" : [
+        97,
+        13,
+        13,
+        10
+      ],
+      "lines" : [
+        "a\r"
+      ]
+    },
+    {
+      "bytes" : [
+        13,
+        10
+      ],
+      "lines" : [
+        ""
+      ]
+    },
+    {
+      "bytes" : [
+        13
+      ],
+      "lines" : [
+        "\r"
+      ]
+    },
+    {
+      "bytes" : [
+        97,
+        13,
+        98,
+        10
+      ],
+      "lines" : [
+        "a\rb"
+      ]
+    },
+    {
+      "bytes" : [
+        236,
+        157,
+        188,
+        236,
+        139,
+        156,
+        10,
+        112,
+        97,
+        117,
+        115,
+        101,
+        32,
+        10
+      ],
+      "lines" : [
+        "일시",
+        "pause "
+      ]
+    },
+    {
+      "bytes" : [
+        97,
+        255,
+        98,
+        10
+      ],
+      "lines" : [
+        "a�b"
+      ]
+    },
+    {
+      "bytes" : [
+        227,
+        128,
+        10,
+        97
+      ],
+      "lines" : [
+        "�",
+        "a"
+      ]
+    },
+    {
+      "bytes" : [
+        240,
+        159,
+        148,
+        10
+      ],
+      "lines" : [
+        "�"
+      ]
+    },
+    {
+      "bytes" : [
+        97,
+        0,
+        98,
+        10
+      ],
+      "lines" : [
+        "a\u0000b"
+      ]
+    },
+    {
+      "bytes" : [
+        237,
+        160,
+        128,
+        10
+      ],
+      "lines" : [
+        "���"
+      ]
+    },
+    {
+      "bytes" : [
+        192,
+        175,
+        10
+      ],
+      "lines" : [
+        "��"
+      ]
+    }
+  ],
+  "meters" : [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "bf800000",
+      "0"
+    ],
+    [
+      "3089705f",
+      "0"
+    ],
+    [
+      "3a83126f",
+      "0"
+    ],
+    [
+      "3b4f1801",
+      "0"
+    ],
+    [
+      "3b4f3e37",
+      "0"
+    ],
+    [
+      "3b4f4a56",
+      "38266666"
+    ],
+    [
+      "3c23d70a",
+      "3e4ccccd"
+    ],
+    [
+      "3c449ba6",
+      "3e6d3b8f"
+    ],
+    [
+      "3d4ccccd",
+      "3ef58c8e"
+    ],
+    [
+      "3dcccccd",
+      "3f19999a"
+    ],
+    [
+      "3e800000",
+      "3f42595c"
+    ],
+    [
+      "3eaaaaaa",
+      "3f4f248d"
+    ],
+    [
+      "3f000000",
+      "3f612cae"
+    ],
+    [
+      "3f3504f4",
+      "3f709657"
+    ],
+    [
+      "3f7fbe77",
+      "3f7ff49c"
+    ],
+    [
+      "3f800000",
+      "3f800000"
+    ],
+    [
+      "3fc00000",
+      "3f800000"
+    ],
+    [
+      "42200000",
+      "3f800000"
+    ],
+    [
+      "7f800000",
+      "3f800000"
+    ],
+    [
+      "7fc00000",
+      "0"
+    ],
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "paths" : [
+    {
+      "child" : "/a/b.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b.m4a",
+      "path" : "/a/b.m4a",
+      "resolved" : "/a/b.m4a"
+    },
+    {
+      "child" : "/a/b.tar.gz/회의 1-mic.m4a",
+      "mixed" : "/a/b.tar.mixed.m4a",
+      "name" : "b.tar.gz",
+      "path" : "/a/b.tar.gz",
+      "resolved" : "/a/b.tar.gz"
+    },
+    {
+      "child" : "/a/b/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b",
+      "path" : "/a/b",
+      "resolved" : "/a/b"
+    },
+    {
+      "child" : "/a/.hidden/회의 1-mic.m4a",
+      "mixed" : "/a/.hidden.mixed.m4a",
+      "name" : ".hidden",
+      "path" : "/a/.hidden",
+      "resolved" : "/a/.hidden"
+    },
+    {
+      "child" : "/a/b./회의 1-mic.m4a",
+      "mixed" : "/a/b..mixed.m4a",
+      "name" : "b.",
+      "path" : "/a/b.",
+      "resolved" : "/a/b."
+    },
+    {
+      "child" : "/a/b. m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b. m4a",
+      "path" : "/a/b. m4a",
+      "resolved" : "/a/b. m4a"
+    },
+    {
+      "child" : "/a/회의-system.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/회의-system.mixed.m4a",
+      "name" : "회의-system.m4a",
+      "path" : "/a/회의-system.m4a",
+      "resolved" : "/a/회의-system.m4a"
+    },
+    {
+      "child" : "/a/café.caf/회의 1-mic.m4a",
+      "mixed" : "/a/café.mixed.m4a",
+      "name" : "café.caf",
+      "path" : "/a/café.caf",
+      "resolved" : "/a/café.caf"
+    },
+    {
+      "child" : "/a/b c/d%20e.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b c/d%20e.mixed.m4a",
+      "name" : "d%20e.m4a",
+      "path" : "/a/b c/d%20e.m4a",
+      "resolved" : "/a/b c/d%20e.m4a"
+    },
+    {
+      "child" : "/a//b.m4a/회의 1-mic.m4a",
+      "mixed" : "/a//b.mixed.m4a",
+      "name" : "b.m4a",
+      "path" : "/a//b.m4a",
+      "resolved" : "/a//b.m4a"
+    },
+    {
+      "child" : "/a/./b.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/./b.mixed.m4a",
+      "name" : "b.m4a",
+      "path" : "/a/./b.m4a",
+      "resolved" : "/a/./b.m4a"
+    },
+    {
+      "child" : "/a/../b.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/../b.mixed.m4a",
+      "name" : "b.m4a",
+      "path" : "/a/../b.m4a",
+      "resolved" : "/a/../b.m4a"
+    },
+    {
+      "child" : "/a/b/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b",
+      "path" : "/a/b/",
+      "resolved" : "/a/b"
+    },
+    {
+      "child" : "/회의 1-mic.m4a",
+      "mixed" : "/.mixed.m4a",
+      "name" : "/",
+      "path" : "/",
+      "resolved" : "/"
+    },
+    {
+      "child" : "/a/b#c?d.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b#c?d.mixed.m4a",
+      "name" : "b#c?d.m4a",
+      "path" : "/a/b#c?d.m4a",
+      "resolved" : "/a/b#c?d.m4a"
+    },
+    {
+      "child" : "/tmp/회의 1-mic.m4a",
+      "mixed" : "/tmp.mixed.m4a",
+      "name" : "tmp",
+      "path" : "/tmp",
+      "resolved" : "/tmp"
+    },
+    {
+      "child" : "/a/b.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b.m4a",
+      "path" : "/a/b.m4a/",
+      "resolved" : "/a/b.m4a"
+    },
+    {
+      "child" : "/a/회의-system.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/회의-system.mixed.m4a",
+      "name" : "회의-system.m4a",
+      "path" : "/a/회의-system.m4a",
+      "resolved" : "/a/회의-system.m4a"
+    },
+    {
+      "child" : "/a/b.🔊/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b.🔊",
+      "path" : "/a/b.🔊",
+      "resolved" : "/a/b.🔊"
+    },
+    {
+      "child" : "/a/b.한글/회의 1-mic.m4a",
+      "mixed" : "/a/b.mixed.m4a",
+      "name" : "b.한글",
+      "path" : "/a/b.한글",
+      "resolved" : "/a/b.한글"
+    },
+    {
+      "child" : "/a/👨‍👩.m4a/회의 1-mic.m4a",
+      "mixed" : "/a/👨‍👩.mixed.m4a",
+      "name" : "👨‍👩.m4a",
+      "path" : "/a/👨‍👩.m4a",
+      "resolved" : "/a/👨‍👩.m4a"
+    },
+    {
+      "child" : "/a/b..m4a/회의 1-mic.m4a",
+      "mixed" : "/a/b..mixed.m4a",
+      "name" : "b..m4a",
+      "path" : "/a/b..m4a",
+      "resolved" : "/a/b..m4a"
+    }
+  ],
+  "tidied" : [
+    {
+      "tidied" : [
+
+      ],
+      "turns" : [
+
+      ]
+    },
+    {
+      "tidied" : [
+
+      ],
+      "turns" : [
+        [
+          "0",
+          "3fe0000000000000"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "0",
+          "3fe3333333333333"
+        ]
+      ],
+      "turns" : [
+        [
+          "0",
+          "3fe3333333333333"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "0",
+          "3ff4000000000000"
+        ]
+      ],
+      "turns" : [
+        [
+          "0",
+          "3fd0000000000000"
+        ],
+        [
+          "3ff0000000000000",
+          "3ff4000000000000"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "0",
+          "3ff4cccccccccccd"
+        ]
+      ],
+      "turns" : [
+        [
+          "0",
+          "3fd0000000000000"
+        ],
+        [
+          "3ff0cccccccccccd",
+          "3ff4cccccccccccd"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "3ff4000000000000",
+          "4000000000000000"
+        ]
+      ],
+      "turns" : [
+        [
+          "0",
+          "3fd0000000000000"
+        ],
+        [
+          "3ff4000000000000",
+          "4000000000000000"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "0",
+          "4000000000000000"
+        ],
+        [
+          "4022000000000000",
+          "4025000000000000"
+        ]
+      ],
+      "turns" : [
+        [
+          "0",
+          "3ff0000000000000"
+        ],
+        [
+          "3ffccccccccccccd",
+          "4000000000000000"
+        ],
+        [
+          "4008000000000000",
+          "400a000000000000"
+        ],
+        [
+          "4022000000000000",
+          "4023000000000000"
+        ],
+        [
+          "4024800000000000",
+          "4025000000000000"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "3fd0000000000000",
+          "3ffc000000000000"
+        ]
+      ],
+      "turns" : [
+        [
+          "3fd0000000000000",
+          "3fe8000000000000"
+        ],
+        [
+          "3ff8000000000000",
+          "3ffc000000000000"
+        ],
+        [
+          "4010000000000000",
+          "4012000000000000"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "3fb999999999999a",
+          "4000cccccccccccd"
+        ]
+      ],
+      "turns" : [
+        [
+          "3fb999999999999a",
+          "3fe6666666666666"
+        ],
+        [
+          "3ff8000000000000",
+          "4000cccccccccccd"
+        ]
+      ]
+    },
+    {
+      "tidied" : [
+        [
+          "3fb999999999999a",
+          "3ff4cccccccccccd"
+        ]
+      ],
+      "turns" : [
+        [
+          "3fb999999999999a",
+          "3fd999999999999a"
+        ],
+        [
+          "3ff3333333333333",
+          "3ff4cccccccccccd"
+        ]
+      ]
+    }
+  ],
+  "titles" : [
+    {
+      "app" : "Google Chrome",
+      "cleaned" : "Meet - abc-defg-hij",
+      "sounding" : true,
+      "title" : "Meet - abc-defg-hij 🔊 - Google Chrome"
+    },
+    {
+      "app" : "Slack",
+      "cleaned" : "회의실",
+      "sounding" : true,
+      "title" : "🔊 회의실 - Slack"
+    },
+    {
+      "app" : "Slack",
+      "cleaned" : "허들: 디자인",
+      "sounding" : false,
+      "title" : "* 허들: 디자인 🏠 *"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "Zoom Meeting",
+      "sounding" : false,
+      "title" : "Zoom Meeting"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "",
+      "sounding" : false,
+      "title" : ""
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "",
+      "sounding" : false,
+      "title" : " - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "",
+      "sounding" : true,
+      "title" : "🔊"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a",
+      "sounding" : false,
+      "title" : "a - Zoom - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a -  Zoom",
+      "sounding" : false,
+      "title" : "a -  Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a - zoom",
+      "sounding" : false,
+      "title" : "a - zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a",
+      "sounding" : false,
+      "title" : "a - Zoomed"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a - Zoóm",
+      "sounding" : false,
+      "title" : "a - Zoóm"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a - Zooḿ",
+      "sounding" : false,
+      "title" : "a - Zooḿ"
+    },
+    {
+      "app" : "Café",
+      "cleaned" : "café",
+      "sounding" : false,
+      "title" : "café - Café"
+    },
+    {
+      "app" : "크롬",
+      "cleaned" : "회의",
+      "sounding" : false,
+      "title" : "회의 - 크롬"
+    },
+    {
+      "app" : "크롬",
+      "cleaned" : "회의",
+      "sounding" : false,
+      "title" : "회의 - 크롬"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "🔊️ a",
+      "sounding" : false,
+      "title" : "🔊️ a"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a 🔊️",
+      "sounding" : false,
+      "title" : "a 🔊️"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : " a ",
+      "sounding" : false,
+      "title" : " a "
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "\ta\n",
+      "sounding" : false,
+      "title" : "\ta\n"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a",
+      "sounding" : true,
+      "title" : " *🔊🏠 a 🏠🔊* "
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a 👩‍💻",
+      "sounding" : false,
+      "title" : "a 👩‍💻 - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a‍",
+      "sounding" : false,
+      "title" : "a‍ - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a\r\n",
+      "sounding" : false,
+      "title" : "a\r\n - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "- Zoom",
+      "sounding" : false,
+      "title" : "- Zoom"
+    },
+    {
+      "app" : "",
+      "cleaned" : "a",
+      "sounding" : false,
+      "title" : "a - "
+    },
+    {
+      "app" : "",
+      "cleaned" : "a",
+      "sounding" : false,
+      "title" : "a - b - "
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "🏡 a",
+      "sounding" : false,
+      "title" : "🏠🏡 a"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a🔊b",
+      "sounding" : true,
+      "title" : "a🔊b"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "👨‍👩‍👧",
+      "sounding" : true,
+      "title" : "👨‍👩‍👧🔊"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "🇰🇷",
+      "sounding" : true,
+      "title" : "🇰🇷🔊 - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "a -́ Zoom",
+      "sounding" : false,
+      "title" : "a -́ Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "*́a",
+      "sounding" : false,
+      "title" : "*́a"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "क्षि",
+      "sounding" : false,
+      "title" : "क्षि - Zoom"
+    },
+    {
+      "app" : "Zoom",
+      "cleaned" : "한",
+      "sounding" : false,
+      "title" : "한 - Zoom"
+    }
+  ]
+}

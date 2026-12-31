@@ -1,0 +1,20 @@
+[package]
+name = "shared-content"
+description = "Wiki, calendar and generated UI models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+agent-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+jiff.workspace = true
+url.workspace = true
+zodlite.workspace = true
+shared-base.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }

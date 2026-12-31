@@ -1,0 +1,31 @@
+[package]
+name = "feature-desktop"
+description = "The desktop module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit.workspace = true
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+server-engine.workspace = true
+server-session.workspace = true
+
+[dev-dependencies]
+agent-drivers = { workspace = true, features = ["testing"] }
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true

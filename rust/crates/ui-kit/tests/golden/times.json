@@ -1,0 +1,318 @@
+{
+ "parsed": [
+  {
+   "input": "",
+   "seconds": null
+  },
+  {
+   "input": " ",
+   "seconds": null
+  },
+  {
+   "input": "9",
+   "seconds": 32400
+  },
+  {
+   "input": "09",
+   "seconds": 32400
+  },
+  {
+   "input": "930",
+   "seconds": 34200
+  },
+  {
+   "input": "0930",
+   "seconds": 34200
+  },
+  {
+   "input": "1130",
+   "seconds": 41400
+  },
+  {
+   "input": "2359",
+   "seconds": 86340
+  },
+  {
+   "input": "2400",
+   "seconds": null
+  },
+  {
+   "input": "12345",
+   "seconds": null
+  },
+  {
+   "input": "9:30",
+   "seconds": 34200
+  },
+  {
+   "input": "9.30",
+   "seconds": 34200
+  },
+  {
+   "input": "9:5",
+   "seconds": 32700
+  },
+  {
+   "input": "09:30:15",
+   "seconds": 34215
+  },
+  {
+   "input": "9:30:",
+   "seconds": 34200
+  },
+  {
+   "input": "9::30",
+   "seconds": null
+  },
+  {
+   "input": ":30",
+   "seconds": null
+  },
+  {
+   "input": "9 30",
+   "seconds": 34200
+  },
+  {
+   "input": "9am",
+   "seconds": 32400
+  },
+  {
+   "input": "9 AM",
+   "seconds": 32400
+  },
+  {
+   "input": "9a.m.",
+   "seconds": 32400
+  },
+  {
+   "input": "9 p. m.",
+   "seconds": 75600
+  },
+  {
+   "input": "12am",
+   "seconds": 0
+  },
+  {
+   "input": "12 pm",
+   "seconds": 43200
+  },
+  {
+   "input": "0am",
+   "seconds": null
+  },
+  {
+   "input": "13pm",
+   "seconds": null
+  },
+  {
+   "input": "11:59 PM",
+   "seconds": 86340
+  },
+  {
+   "input": "오전 9시",
+   "seconds": 32400
+  },
+  {
+   "input": "오후 3시 20분",
+   "seconds": 55200
+  },
+  {
+   "input": "3시20분5초",
+   "seconds": null
+  },
+  {
+   "input": "오후 12시",
+   "seconds": 43200
+  },
+  {
+   "input": "오전 12시 5분",
+   "seconds": 300
+  },
+  {
+   "input": "pm 3",
+   "seconds": 54000
+  },
+  {
+   "input": "am pm 3",
+   "seconds": 54000
+  },
+  {
+   "input": "3 a",
+   "seconds": null
+  },
+  {
+   "input": "24:00",
+   "seconds": null
+  },
+  {
+   "input": "23:60",
+   "seconds": null
+  },
+  {
+   "input": "1:2:3",
+   "seconds": 3723
+  },
+  {
+   "input": "1:2:3:4",
+   "seconds": null
+  },
+  {
+   "input": "noon",
+   "seconds": null
+  },
+  {
+   "input": "-1",
+   "seconds": null
+  },
+  {
+   "input": "+9",
+   "seconds": null
+  },
+  {
+   "input": "９",
+   "seconds": null
+  },
+  {
+   "input": "9 h",
+   "seconds": null
+  },
+  {
+   "input": "3시",
+   "seconds": 10800
+  },
+  {
+   "input": "15시 7분",
+   "seconds": 54420
+  },
+  {
+   "input": "오후 15시",
+   "seconds": null
+  },
+  {
+   "input": "P.M.3.20",
+   "seconds": 55200
+  }
+ ],
+ "shown": [
+  {
+   "total": 0,
+   "h12": "12:00 AM",
+   "h24": "00:00",
+   "iso": "00:00",
+   "isoSeconds": "00:00:00"
+  },
+  {
+   "total": 59,
+   "h12": "12:00:59 AM",
+   "h24": "00:00:59",
+   "iso": "00:00:59",
+   "isoSeconds": "00:00:59"
+  },
+  {
+   "total": 60,
+   "h12": "12:01 AM",
+   "h24": "00:01",
+   "iso": "00:01",
+   "isoSeconds": "00:01:00"
+  },
+  {
+   "total": 3600,
+   "h12": "1:00 AM",
+   "h24": "01:00",
+   "iso": "01:00",
+   "isoSeconds": "01:00:00"
+  },
+  {
+   "total": 34200,
+   "h12": "9:30 AM",
+   "h24": "09:30",
+   "iso": "09:30",
+   "isoSeconds": "09:30:00"
+  },
+  {
+   "total": 43200,
+   "h12": "12:00 PM",
+   "h24": "12:00",
+   "iso": "12:00",
+   "isoSeconds": "12:00:00"
+  },
+  {
+   "total": 43205,
+   "h12": "12:00:05 PM",
+   "h24": "12:00:05",
+   "iso": "12:00:05",
+   "isoSeconds": "12:00:05"
+  },
+  {
+   "total": 46800,
+   "h12": "1:00 PM",
+   "h24": "13:00",
+   "iso": "13:00",
+   "isoSeconds": "13:00:00"
+  },
+  {
+   "total": 86340,
+   "h12": "11:59 PM",
+   "h24": "23:59",
+   "iso": "23:59",
+   "isoSeconds": "23:59:00"
+  },
+  {
+   "total": 86399,
+   "h12": "11:59:59 PM",
+   "h24": "23:59:59",
+   "iso": "23:59:59",
+   "isoSeconds": "23:59:59"
+  }
+ ],
+ "stored": [
+  {
+   "value": "",
+   "seconds": null
+  },
+  {
+   "value": "09:30",
+   "seconds": 34200
+  },
+  {
+   "value": "9:30",
+   "seconds": null
+  },
+  {
+   "value": "24:00",
+   "seconds": null
+  },
+  {
+   "value": "23:59:59",
+   "seconds": 86399
+  },
+  {
+   "value": "23:59:60",
+   "seconds": null
+  },
+  {
+   "value": "09:60",
+   "seconds": null
+  },
+  {
+   "value": "09:30:",
+   "seconds": null
+  },
+  {
+   "value": "09:30:05",
+   "seconds": 34205
+  },
+  {
+   "value": "ab:cd",
+   "seconds": null
+  },
+  {
+   "value": " 09:30",
+   "seconds": null
+  },
+  {
+   "value": "09:30 ",
+   "seconds": null
+  }
+ ]
+}

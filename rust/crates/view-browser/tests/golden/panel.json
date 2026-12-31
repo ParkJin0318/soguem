@@ -1,0 +1,1206 @@
+{
+ "en": [
+  {
+   "title": "",
+   "url": "about:blank",
+   "shown": "New tab"
+  },
+  {
+   "title": "",
+   "url": "",
+   "shown": "New tab"
+  },
+  {
+   "title": "",
+   "url": " ",
+   "shown": " "
+  },
+  {
+   "title": "",
+   "url": "about:blank#a",
+   "shown": "about:blank#a"
+  },
+  {
+   "title": "",
+   "url": "about:srcdoc",
+   "shown": "about:srcdoc"
+  },
+  {
+   "title": "",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": "localhost:5173"
+  },
+  {
+   "title": "",
+   "url": "https://github.com:443/pulls",
+   "shown": "github.com"
+  },
+  {
+   "title": "",
+   "url": "http://github.com:443/",
+   "shown": "github.com:443"
+  },
+  {
+   "title": "",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": "example.com:8443"
+  },
+  {
+   "title": "",
+   "url": "http://[::1]:3000/",
+   "shown": "[::1]:3000"
+  },
+  {
+   "title": "",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": "[2001:db8::1]"
+  },
+  {
+   "title": "",
+   "url": "http://127.1/",
+   "shown": "127.0.0.1"
+  },
+  {
+   "title": "",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": "127.0.0.1"
+  },
+  {
+   "title": "",
+   "url": "https://한글.kr/길",
+   "shown": "xn--bj0bj06e.kr"
+  },
+  {
+   "title": "",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": "xn--bj0bj06e.kr"
+  },
+  {
+   "title": "",
+   "url": "https://a.b./",
+   "shown": "a.b."
+  },
+  {
+   "title": "",
+   "url": "http://a%41.com/",
+   "shown": "aa.com"
+  },
+  {
+   "title": "",
+   "url": "file:///Users/a/b.html",
+   "shown": "file:///Users/a/b.html"
+  },
+  {
+   "title": "",
+   "url": "file://server/share",
+   "shown": "server"
+  },
+  {
+   "title": "",
+   "url": "data:text/html,a",
+   "shown": "data:text/html,a"
+  },
+  {
+   "title": "",
+   "url": "blob:https://a.com/1-2",
+   "shown": "blob:https://a.com/1-2"
+  },
+  {
+   "title": "",
+   "url": "javascript:void 0",
+   "shown": "javascript:void 0"
+  },
+  {
+   "title": "",
+   "url": "chrome://version/",
+   "shown": "version"
+  },
+  {
+   "title": "",
+   "url": "chrome-error://chromewebdata/",
+   "shown": "chromewebdata"
+  },
+  {
+   "title": "",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": "abcdef"
+  },
+  {
+   "title": "",
+   "url": "view-source:https://a.com/",
+   "shown": "view-source:https://a.com/"
+  },
+  {
+   "title": "",
+   "url": "ws://a:81/",
+   "shown": "a:81"
+  },
+  {
+   "title": "",
+   "url": "ftp://a:21/",
+   "shown": "a"
+  },
+  {
+   "title": "",
+   "url": "custom://Host:9/x",
+   "shown": "Host:9"
+  },
+  {
+   "title": "",
+   "url": "custom:/x",
+   "shown": "custom:/x"
+  },
+  {
+   "title": "",
+   "url": "mailto:a@b.c",
+   "shown": "mailto:a@b.c"
+  },
+  {
+   "title": "",
+   "url": "그냥 글",
+   "shown": "그냥 글"
+  },
+  {
+   "title": "",
+   "url": "localhost:5173",
+   "shown": "localhost:5173"
+  },
+  {
+   "title": "",
+   "url": "//a.com",
+   "shown": "//a.com"
+  },
+  {
+   "title": "",
+   "url": "http://",
+   "shown": "http://"
+  },
+  {
+   "title": "",
+   "url": "http://a b/",
+   "shown": "http://a b/"
+  },
+  {
+   "title": "",
+   "url": "http://a:99999/",
+   "shown": "http://a:99999/"
+  },
+  {
+   "title": "",
+   "url": "  https://a.com/  ",
+   "shown": "a.com"
+  },
+  {
+   "title": "",
+   "url": "https://a.com:/",
+   "shown": "a.com"
+  },
+  {
+   "title": "",
+   "url": "http:\\\\a.com\\b",
+   "shown": "a.com"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:blank",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": " ",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:blank#a",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:srcdoc",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://github.com:443/pulls",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://github.com:443/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://[::1]:3000/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://127.1/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://한글.kr/길",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://a.b./",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a%41.com/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "file:///Users/a/b.html",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "file://server/share",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "data:text/html,a",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "blob:https://a.com/1-2",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "javascript:void 0",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome://version/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome-error://chromewebdata/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "view-source:https://a.com/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "ws://a:81/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "ftp://a:21/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "custom://Host:9/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "custom:/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "mailto:a@b.c",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "그냥 글",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "localhost:5173",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "//a.com",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a b/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a:99999/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "  https://a.com/  ",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://a.com:/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http:\\\\a.com\\b",
+   "shown": "대시보드"
+  },
+  {
+   "title": " ",
+   "url": "about:blank",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": " ",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "about:blank#a",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "about:srcdoc",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://github.com:443/pulls",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://github.com:443/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://[::1]:3000/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://127.1/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://한글.kr/길",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://a.b./",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a%41.com/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "file:///Users/a/b.html",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "file://server/share",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "data:text/html,a",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "blob:https://a.com/1-2",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "javascript:void 0",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome://version/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome-error://chromewebdata/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "view-source:https://a.com/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "ws://a:81/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "ftp://a:21/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "custom://Host:9/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "custom:/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "mailto:a@b.c",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "그냥 글",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "localhost:5173",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "//a.com",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a b/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a:99999/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "  https://a.com/  ",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://a.com:/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http:\\\\a.com\\b",
+   "shown": " "
+  }
+ ],
+ "ko": [
+  {
+   "title": "",
+   "url": "about:blank",
+   "shown": "새 탭"
+  },
+  {
+   "title": "",
+   "url": "",
+   "shown": "새 탭"
+  },
+  {
+   "title": "",
+   "url": " ",
+   "shown": " "
+  },
+  {
+   "title": "",
+   "url": "about:blank#a",
+   "shown": "about:blank#a"
+  },
+  {
+   "title": "",
+   "url": "about:srcdoc",
+   "shown": "about:srcdoc"
+  },
+  {
+   "title": "",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": "localhost:5173"
+  },
+  {
+   "title": "",
+   "url": "https://github.com:443/pulls",
+   "shown": "github.com"
+  },
+  {
+   "title": "",
+   "url": "http://github.com:443/",
+   "shown": "github.com:443"
+  },
+  {
+   "title": "",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": "example.com:8443"
+  },
+  {
+   "title": "",
+   "url": "http://[::1]:3000/",
+   "shown": "[::1]:3000"
+  },
+  {
+   "title": "",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": "[2001:db8::1]"
+  },
+  {
+   "title": "",
+   "url": "http://127.1/",
+   "shown": "127.0.0.1"
+  },
+  {
+   "title": "",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": "127.0.0.1"
+  },
+  {
+   "title": "",
+   "url": "https://한글.kr/길",
+   "shown": "xn--bj0bj06e.kr"
+  },
+  {
+   "title": "",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": "xn--bj0bj06e.kr"
+  },
+  {
+   "title": "",
+   "url": "https://a.b./",
+   "shown": "a.b."
+  },
+  {
+   "title": "",
+   "url": "http://a%41.com/",
+   "shown": "aa.com"
+  },
+  {
+   "title": "",
+   "url": "file:///Users/a/b.html",
+   "shown": "file:///Users/a/b.html"
+  },
+  {
+   "title": "",
+   "url": "file://server/share",
+   "shown": "server"
+  },
+  {
+   "title": "",
+   "url": "data:text/html,a",
+   "shown": "data:text/html,a"
+  },
+  {
+   "title": "",
+   "url": "blob:https://a.com/1-2",
+   "shown": "blob:https://a.com/1-2"
+  },
+  {
+   "title": "",
+   "url": "javascript:void 0",
+   "shown": "javascript:void 0"
+  },
+  {
+   "title": "",
+   "url": "chrome://version/",
+   "shown": "version"
+  },
+  {
+   "title": "",
+   "url": "chrome-error://chromewebdata/",
+   "shown": "chromewebdata"
+  },
+  {
+   "title": "",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": "abcdef"
+  },
+  {
+   "title": "",
+   "url": "view-source:https://a.com/",
+   "shown": "view-source:https://a.com/"
+  },
+  {
+   "title": "",
+   "url": "ws://a:81/",
+   "shown": "a:81"
+  },
+  {
+   "title": "",
+   "url": "ftp://a:21/",
+   "shown": "a"
+  },
+  {
+   "title": "",
+   "url": "custom://Host:9/x",
+   "shown": "Host:9"
+  },
+  {
+   "title": "",
+   "url": "custom:/x",
+   "shown": "custom:/x"
+  },
+  {
+   "title": "",
+   "url": "mailto:a@b.c",
+   "shown": "mailto:a@b.c"
+  },
+  {
+   "title": "",
+   "url": "그냥 글",
+   "shown": "그냥 글"
+  },
+  {
+   "title": "",
+   "url": "localhost:5173",
+   "shown": "localhost:5173"
+  },
+  {
+   "title": "",
+   "url": "//a.com",
+   "shown": "//a.com"
+  },
+  {
+   "title": "",
+   "url": "http://",
+   "shown": "http://"
+  },
+  {
+   "title": "",
+   "url": "http://a b/",
+   "shown": "http://a b/"
+  },
+  {
+   "title": "",
+   "url": "http://a:99999/",
+   "shown": "http://a:99999/"
+  },
+  {
+   "title": "",
+   "url": "  https://a.com/  ",
+   "shown": "a.com"
+  },
+  {
+   "title": "",
+   "url": "https://a.com:/",
+   "shown": "a.com"
+  },
+  {
+   "title": "",
+   "url": "http:\\\\a.com\\b",
+   "shown": "a.com"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:blank",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": " ",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:blank#a",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "about:srcdoc",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://github.com:443/pulls",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://github.com:443/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://[::1]:3000/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://127.1/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://한글.kr/길",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://a.b./",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a%41.com/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "file:///Users/a/b.html",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "file://server/share",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "data:text/html,a",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "blob:https://a.com/1-2",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "javascript:void 0",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome://version/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome-error://chromewebdata/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "view-source:https://a.com/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "ws://a:81/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "ftp://a:21/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "custom://Host:9/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "custom:/x",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "mailto:a@b.c",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "그냥 글",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "localhost:5173",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "//a.com",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a b/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http://a:99999/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "  https://a.com/  ",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "https://a.com:/",
+   "shown": "대시보드"
+  },
+  {
+   "title": "대시보드",
+   "url": "http:\\\\a.com\\b",
+   "shown": "대시보드"
+  },
+  {
+   "title": " ",
+   "url": "about:blank",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": " ",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "about:blank#a",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "about:srcdoc",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://localhost:5173/a?b#c",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://github.com:443/pulls",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://github.com:443/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "HTTPS://User:Pw@EXAMPLE.com:8443/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://[::1]:3000/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://[2001:DB8::0:1]/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://127.1/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://0x7f.0.0.1:80/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://한글.kr/길",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://xn--bj0bj06e.kr/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://a.b./",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a%41.com/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "file:///Users/a/b.html",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "file://server/share",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "data:text/html,a",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "blob:https://a.com/1-2",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "javascript:void 0",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome://version/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome-error://chromewebdata/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "chrome-extension://abcdef/page.html",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "view-source:https://a.com/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "ws://a:81/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "ftp://a:21/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "custom://Host:9/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "custom:/x",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "mailto:a@b.c",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "그냥 글",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "localhost:5173",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "//a.com",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a b/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http://a:99999/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "  https://a.com/  ",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "https://a.com:/",
+   "shown": " "
+  },
+  {
+   "title": " ",
+   "url": "http:\\\\a.com\\b",
+   "shown": " "
+  }
+ ]
+}

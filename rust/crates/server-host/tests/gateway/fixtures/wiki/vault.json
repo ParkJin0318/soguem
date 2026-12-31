@@ -1,0 +1,145 @@
+{
+  "raw": {
+    "dir": "raw",
+    "manifest": "manifest.jsonl",
+    "item": "^\\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "manifestFields": ["item", "added", "origin", "kind", "via", "original_sha256", "original_bytes"],
+    "kinds": ["audio", "docx", "folder", "image", "pdf", "pptx", "text", "video", "web", "xlsx"],
+    "vias": ["clean-html", "copy", "doc-extract", "github-readme", "libreoffice", "pandoc", "resize", "transcribe"],
+    "forbiddenExtensions": [".7z", ".aac", ".aif", ".aiff", ".avi", ".caf", ".doc", ".docx", ".flac", ".gz", ".heic", ".hwp", ".hwpx", ".key", ".m4a", ".m4v", ".mkv", ".mov", ".mp3", ".mp4", ".odp", ".ods", ".odt", ".ogg", ".opus", ".pdf", ".ppt", ".pptx", ".tar", ".wav", ".webm", ".xls", ".xlsx", ".zip"],
+    "imageExtensions": [".gif", ".jpeg", ".jpg", ".png", ".webp"],
+    "imageMaxBytes": 1000000,
+    "imageMaxEdge": 2000,
+    "fileMaxBytes": 2000000,
+    "ignore": [".DS_Store"]
+  },
+  "wiki": {
+    "dir": "wiki",
+    "index": "index.html",
+    "stylesheet": "kb.css",
+    "lang": "ko",
+    "types": {
+      "source": "sources",
+      "entity": "entities",
+      "concept": "concepts",
+      "synthesis": "syntheses"
+    },
+    "typeLabels": {
+      "source": "원본",
+      "entity": "개체",
+      "concept": "개념",
+      "synthesis": "종합"
+    },
+    "indexTitle": "위키 목록",
+    "slug": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.html$",
+    "meta": {
+      "type": "kb:type",
+      "created": "kb:created",
+      "updated": "kb:updated",
+      "raw": "kb:raw"
+    },
+    "requiredMeta": ["description", "kb:type", "kb:created", "kb:updated"],
+    "sourceType": "source",
+    "rels": ["contradicts", "depends-on", "example-of", "part-of", "supersedes", "uses"],
+    "html": {
+      "globalAttributes": ["class", "id", "lang", "title"],
+      "tags": {
+        "html": ["lang"],
+        "head": [],
+        "body": [],
+        "title": [],
+        "meta": ["charset", "content", "name"],
+        "link": ["href", "rel"],
+        "article": [],
+        "header": [],
+        "footer": [],
+        "section": [],
+        "nav": [],
+        "aside": [],
+        "h1": [],
+        "h2": [],
+        "h3": [],
+        "h4": [],
+        "p": [],
+        "ul": [],
+        "ol": ["start"],
+        "li": [],
+        "dl": [],
+        "dt": [],
+        "dd": [],
+        "table": [],
+        "caption": [],
+        "thead": [],
+        "tbody": [],
+        "tr": [],
+        "th": ["colspan", "rowspan", "scope"],
+        "td": ["colspan", "rowspan"],
+        "figure": [],
+        "figcaption": [],
+        "img": ["alt", "height", "src", "width"],
+        "a": ["href", "rel"],
+        "cite": [],
+        "q": [],
+        "blockquote": [],
+        "em": [],
+        "strong": [],
+        "code": [],
+        "pre": [],
+        "kbd": [],
+        "time": ["datetime"],
+        "abbr": [],
+        "sup": [],
+        "sub": [],
+        "mark": [],
+        "del": ["datetime"],
+        "ins": ["datetime"],
+        "small": [],
+        "br": [],
+        "hr": [],
+        "details": [],
+        "summary": [],
+        "svg": ["aria-label", "height", "role", "viewbox", "width", "xmlns"]
+      },
+      "codeClass": "^language-[\\w+#-]+$",
+      "svg": {
+        "tags": {
+          "title": [],
+          "desc": [],
+          "defs": [],
+          "g": ["class", "fill", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "marker": ["class", "fill", "marker-end", "marker-start", "markerheight", "markerunits", "markerwidth", "orient", "refx", "refy", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform", "viewbox"],
+          "rect": ["class", "fill", "height", "marker-end", "marker-start", "rx", "ry", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform", "width", "x", "y"],
+          "circle": ["class", "cx", "cy", "fill", "marker-end", "marker-start", "r", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "ellipse": ["class", "cx", "cy", "fill", "marker-end", "marker-start", "rx", "ry", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "line": ["class", "fill", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform", "x1", "x2", "y1", "y2"],
+          "polyline": ["class", "fill", "marker-end", "marker-start", "points", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "polygon": ["class", "fill", "marker-end", "marker-start", "points", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "path": ["class", "d", "fill", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform"],
+          "text": ["class", "dominant-baseline", "dx", "dy", "fill", "font-size", "font-weight", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "text-anchor", "transform", "x", "y"],
+          "tspan": ["class", "dominant-baseline", "dx", "dy", "fill", "font-size", "font-weight", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "text-anchor", "transform", "x", "y"],
+          "use": ["class", "fill", "href", "marker-end", "marker-start", "stroke", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform", "x", "y"]
+        },
+        "paintAttributes": ["fill", "stroke"],
+        "paint": "^(none|currentcolor|url\\(#[\\w-]+\\))$",
+        "classes": ["muted", "primary"]
+      }
+    },
+    "frame": {
+      "headings": ["한계", "근거의 한계", "이어진 쪽"],
+      "headTypes": ["source"]
+    },
+    "lint": {
+      "duplicate": 0.94,
+      "near": 0.8,
+      "mentionTypes": ["entity", "concept"]
+    },
+    "structure": {
+      "sections": {
+        "source": ["핵심 주장", "인용"],
+        "*": ["이어진 쪽"]
+      },
+      "linkSection": "이어진 쪽",
+      "titleColonTypes": ["source"]
+    }
+  }
+}

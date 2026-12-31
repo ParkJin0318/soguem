@@ -1,0 +1,25 @@
+[package]
+name = "server-engine"
+description = "Agents, terminal and worktree machinery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+libc.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+server-data.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true

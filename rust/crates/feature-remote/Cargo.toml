@@ -1,0 +1,31 @@
+[package]
+name = "feature-remote"
+description = "The remote module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit = { workspace = true, features = ["web"] }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+percent-encoding.workspace = true
+base64.workspace = true
+p256.workspace = true
+hkdf.workspace = true
+aes-gcm.workspace = true
+sha2 = "0.11"
+shared-base.workspace = true
+shared-session.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true

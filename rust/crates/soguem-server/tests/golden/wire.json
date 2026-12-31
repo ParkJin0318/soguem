@@ -1,0 +1,1460 @@
+{
+ "files": {
+  "index.html": "<!doctype html><title>pwa</title>",
+  "sw.js": "self.a = 1;",
+  "sub/sw.js": "self.b = 1;",
+  "assets/a.js": "0123456789",
+  "assets/x.html": "<p>x</p>",
+  "assets/deep/b.css": "b{}",
+  "manifest.webmanifest": "{}",
+  "data.json": "{\"a\":1}",
+  "icon.png": "png",
+  "icon.PNG2": "x",
+  "plain.txt": "가나",
+  "noext": "?",
+  ".hidden": "h",
+  "empty.js": "",
+  "한글 이름.txt": "한글"
+ },
+ "daemon": [
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=wrong HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret&token=wrong HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=wrong&token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=%73ecret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret%20 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=+secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?token= HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /?Token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer secret\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /any/path?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "HEAD /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-length: 14\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "HEAD / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-length: 12\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "OPTIONS /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "DELETE /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "POST /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "PUT / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "PATCH /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/none?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nno such stream",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/none?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nno such stream",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nno such stream",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/echo?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/echo?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�\u0002{}",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/%65cho?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nno such stream",
+   "closed": false
+  },
+  {
+   "request": "GET /stream/echo/?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nno such stream",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=wrong HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /anything?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: WebSocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: h2c\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 8\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: short\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nOrigin: http://evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Protocol: chat, superchat\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\nSec-WebSocket-Protocol: chat\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "GET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Extensions: permessage-deflate; client_max_window_bits\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n�8{\"type\":\"state\",\"topic\":\"plain\",\"rev\":1,\"value\":{\"a\":1}}�~\u0001�{\"type\":\"state\",\"topic\":\"remote\",\"rev\":3,\"value\":{\"listening\":true,\"port\":{port},\"pwaAvailable\":true,\"tailscale\":{\"installed\":true,\"loggedIn\":true,\"dnsName\":\"mac.tail1234.ts.net\",\"loginName\":\"me@example.com\",\"httpsEnabled\":true,\"phones\":[]},\"serve\":{\"configured\":true,\"funnel\":false,\"url\":\"https://mac.tail1234.ts.net\"},\"allowedLogins\":[\"me@example.com\"],\"devices\":[],\"pairing\":{\"code\":\"*\",\"expiresAt\":\"*\"}}}",
+   "closed": false
+  },
+  {
+   "request": "POST /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\nx-soguem-protocol: 20\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 9\r\n\r\nPOST only",
+   "closed": false
+  },
+  {
+   "request": "HEAD /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\nx-soguem-protocol: 20\r\ncontent-length: 9\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "OPTIONS /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\nx-soguem-protocol: 20\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 9\r\n\r\nPOST only",
+   "closed": false
+  },
+  {
+   "request": "PUT /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\nx-soguem-protocol: 20\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 9\r\n\r\nPOST only",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer  cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli \r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nauthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer secret\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 0\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 24\r\n\r\n{\"ok\":true,\"value\":null}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 4\r\n\r\nnull",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 24\r\n\r\n{\"ok\":true,\"value\":null}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 3\r\n\r\n 1 ",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 21\r\n\r\n{\"ok\":true,\"value\":1}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 1\r\n\r\n ",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 54\r\n\r\n{\"ok\":false,\"error\":\"본문이 JSON 이 아닙니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 1\r\n\r\n{",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 54\r\n\r\n{\"ok\":false,\"error\":\"본문이 JSON 이 아닙니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 8\r\n\r\n{\"a\":01}",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 54\r\n\r\n{\"ok\":false,\"error\":\"본문이 JSON 이 아닙니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 4\r\n\r\n[1,]",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 54\r\n\r\n{\"ok\":false,\"error\":\"본문이 JSON 이 아닙니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 5\r\n\r\n\"가\"",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 25\r\n\r\n{\"ok\":true,\"value\":\"가\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 43\r\n\r\n{\"b\":1,\"a\":1.0,\"b\":2,\"n\":1e21,\"s\":\"\\u0000\"}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 56\r\n\r\n{\"ok\":true,\"value\":{\"b\":2,\"a\":1,\"n\":1e+21,\"s\":\"\\u0000\"}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 5\r\n\r\n﻿{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo?x=1 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/%65cho HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 60\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: echo/\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 55\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: \"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/%zz HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 58\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: %zz\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/%ff HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 58\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: %ff\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/한글 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 73\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: %ED%95%9C%EA%B8%80\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/%ED%95%9C HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 64\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: %ED%95%9C\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/__proto__ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 64\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: __proto__\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/constructor HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 66\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: constructor\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 1\r\n\r\n{",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 59\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: none\"}",
+   "closed": false
+  },
+  {
+   "request": "POST //cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /x/../cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/%2e%2e/cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli\\echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /CLI/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo#x HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 59\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: none\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/nothing HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 24\r\n\r\n{\"ok\":true,\"value\":null}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/fail HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 41\r\n\r\n{\"ok\":false,\"error\":\"망가졌습니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/coded HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 35\r\n\r\n{\"ok\":false,\"error\":\"없습니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/call HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nx-soguem-cwd: %2FUsers%2F%ED%95%9C\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 40\r\n\r\n{\"ok\":true,\"value\":{\"cwd\":\"/Users/한\"}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/call HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nx-soguem-cwd: %zz\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 32\r\n\r\n{\"ok\":true,\"value\":{\"cwd\":null}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/call HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nx-soguem-cwd:\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 32\r\n\r\n{\"ok\":true,\"value\":{\"cwd\":null}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/call HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nx-soguem-cwd: /a b\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 34\r\n\r\n{\"ok\":true,\"value\":{\"cwd\":\"/a b\"}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/logs HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 21\r\n\r\n{\"ok\":true,\"value\":3}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/logs HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: application/x-ndjson\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/x-ndjson\r\nx-soguem-protocol: 20\r\nContent-Length: 53\r\n\r\n{\"log\":\"하나\"}\n{\"log\":\"둘\"}\n{\"ok\":true,\"value\":3}\n",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/logs HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: */*, application/x-ndjson;q=1\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/x-ndjson\r\nx-soguem-protocol: 20\r\nContent-Length: 53\r\n\r\n{\"log\":\"하나\"}\n{\"log\":\"둘\"}\n{\"ok\":true,\"value\":3}\n",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/logs HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: APPLICATION/X-NDJSON\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 21\r\n\r\n{\"ok\":true,\"value\":3}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/fail HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: application/x-ndjson\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/x-ndjson\r\nx-soguem-protocol: 20\r\nContent-Length: 42\r\n\r\n{\"ok\":false,\"error\":\"망가졌습니다\"}\n",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: application/x-ndjson\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 59\r\n\r\n{\"ok\":false,\"error\":\"알 수 없는 연산입니다: none\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: application/x-ndjson\r\nContent-Length: 1\r\n\r\n{",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 54\r\n\r\n{\"ok\":false,\"error\":\"본문이 JSON 이 아닙니다\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/logs HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nAccept: application/x-ndjson\r\nConnection: close\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/x-ndjson\r\nx-soguem-protocol: 20\r\nContent-Length: 53\r\n\r\n{\"log\":\"하나\"}\n{\"log\":\"둘\"}\n{\"ok\":true,\"value\":3}\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nTransfer-Encoding: chunked\r\n\r\n3\r\n{\"a\r\n5\r\n\":12}\r\n0\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 28\r\n\r\n{\"ok\":true,\"value\":{\"a\":12}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nTransfer-Encoding: chunked\r\n\r\nzz\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nExpect: 100-continue\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 100 Continue\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 22\r\n\r\n{\"ok\":true,\"value\":{}}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json;charset=utf-8\r\nx-soguem-protocol: 20\r\nContent-Length: 24\r\n\r\n{\"ok\":true,\"value\":null}",
+   "closed": false
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 134217729\r\n\r\n",
+   "answer": "HTTP/1.1 413 Request Entity Too Large\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 134217729\r\n\r\n",
+   "answer": "HTTP/1.1 413 Request Entity Too Large\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: -1\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: x\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\nContent-Length: 3\r\n\r\n{}",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "POST /cli/echo HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAuthorization: Bearer cli\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.0\r\n\r\n",
+   "answer": "HTTP/1.1 500 Internal Server Error\r\ncontent-type: text/html;charset=utf-8\r\nContent-Length: 50538\r\n\r\n<bun>",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/2.0\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 505 HTTP Version Not Supported\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GARBAGE\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "get / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "",
+   "closed": true
+  },
+  {
+   "request": "FOO / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "",
+   "closed": true
+  },
+  {
+   "request": "GET  / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\nHost: 127.0.0.1:{port}\n\n",
+   "answer": "HTTP/1.1 505 HTTP Version Not Supported\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nBad Header: x\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nNoColon\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n\r\n",
+   "answer": "HTTP/1.1 431 Request Header Fields Too Large\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 431 Request Header Fields Too Large\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX-0: 1\r\nX-1: 1\r\nX-2: 1\r\nX-3: 1\r\nX-4: 1\r\nX-5: 1\r\nX-6: 1\r\nX-7: 1\r\nX-8: 1\r\nX-9: 1\r\nX-10: 1\r\nX-11: 1\r\nX-12: 1\r\nX-13: 1\r\nX-14: 1\r\nX-15: 1\r\nX-16: 1\r\nX-17: 1\r\nX-18: 1\r\nX-19: 1\r\nX-20: 1\r\nX-21: 1\r\nX-22: 1\r\nX-23: 1\r\nX-24: 1\r\nX-25: 1\r\nX-26: 1\r\nX-27: 1\r\nX-28: 1\r\nX-29: 1\r\nX-30: 1\r\nX-31: 1\r\nX-32: 1\r\nX-33: 1\r\nX-34: 1\r\nX-35: 1\r\nX-36: 1\r\nX-37: 1\r\nX-38: 1\r\nX-39: 1\r\nX-40: 1\r\nX-41: 1\r\nX-42: 1\r\nX-43: 1\r\nX-44: 1\r\nX-45: 1\r\nX-46: 1\r\nX-47: 1\r\nX-48: 1\r\nX-49: 1\r\nX-50: 1\r\nX-51: 1\r\nX-52: 1\r\nX-53: 1\r\nX-54: 1\r\nX-55: 1\r\nX-56: 1\r\nX-57: 1\r\nX-58: 1\r\nX-59: 1\r\nX-60: 1\r\nX-61: 1\r\nX-62: 1\r\nX-63: 1\r\nX-64: 1\r\nX-65: 1\r\nX-66: 1\r\nX-67: 1\r\nX-68: 1\r\nX-69: 1\r\nX-70: 1\r\nX-71: 1\r\nX-72: 1\r\nX-73: 1\r\nX-74: 1\r\nX-75: 1\r\nX-76: 1\r\nX-77: 1\r\nX-78: 1\r\nX-79: 1\r\nX-80: 1\r\nX-81: 1\r\nX-82: 1\r\nX-83: 1\r\nX-84: 1\r\nX-85: 1\r\nX-86: 1\r\nX-87: 1\r\nX-88: 1\r\nX-89: 1\r\nX-90: 1\r\nX-91: 1\r\nX-92: 1\r\nX-93: 1\r\nX-94: 1\r\nX-95: 1\r\nX-96: 1\r\nX-97: 1\r\nX-98: 1\r\nX-99: 1\r\nX-100: 1\r\nX-101: 1\r\nX-102: 1\r\nX-103: 1\r\nX-104: 1\r\nX-105: 1\r\nX-106: 1\r\nX-107: 1\r\nX-108: 1\r\nX-109: 1\r\nX-110: 1\r\nX-111: 1\r\nX-112: 1\r\nX-113: 1\r\nX-114: 1\r\nX-115: 1\r\nX-116: 1\r\nX-117: 1\r\nX-118: 1\r\nX-119: 1\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET http://other.example/?token=secret HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "OPTIONS * HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "CONNECT a:1 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "TRACE / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\nGET /?token=secret HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorizedHTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": true
+  },
+  {
+   "request": "POST /media/x?token=1 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\na",
+   "answer": "HTTP/1.1 201 Created\r\nX-Route: media\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 37\r\n\r\nPOST http://127.0.0.1/media/x?token=1",
+   "closed": false
+  },
+  {
+   "request": "GET /media/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 201 Created\r\nX-Route: media\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 27\r\n\r\nGET http://127.0.0.1/media/",
+   "closed": false
+  },
+  {
+   "request": "GET /media HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 12\r\n\r\nunauthorized",
+   "closed": false
+  },
+  {
+   "request": "GET /media/a%20b?q=%20 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 201 Created\r\nX-Route: media\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 38\r\n\r\nGET http://127.0.0.1/media/a%20b?q=%20",
+   "closed": false
+  },
+  {
+   "request": "GET /media/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 201 Created\r\nX-Route: media\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 27\r\n\r\nGET http://127.0.0.1/media/",
+   "closed": false
+  }
+ ],
+ "remote": [
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "HEAD / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /index.html?x=1 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET //index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /sw.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nService-Worker-Allowed: /\r\ncontent-length: 11\r\n\r\nself.a = 1;",
+   "closed": false
+  },
+  {
+   "request": "GET /sub/sw.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nService-Worker-Allowed: /\r\ncontent-length: 11\r\n\r\nself.b = 1;",
+   "closed": false
+  },
+  {
+   "request": "GET /sub HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /sub/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "HEAD /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/x.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 8\r\n\r\n<p>x</p>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/deep/b.css HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/css; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 3\r\n\r\nb{}",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/none.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /manifest.webmanifest HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/manifest+json\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-disposition: filename=\"manifest.webmanifest\"\r\ncontent-length: 2\r\n\r\n{}",
+   "closed": false
+  },
+  {
+   "request": "GET /data.json HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 7\r\n\r\n{\"a\":1}",
+   "closed": false
+  },
+  {
+   "request": "GET /icon.png HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 3\r\n\r\npng",
+   "closed": false
+  },
+  {
+   "request": "GET /icon.PNG2 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-disposition: filename=\"icon.PNG2\"\r\ncontent-length: 1\r\n\r\nx",
+   "closed": false
+  },
+  {
+   "request": "GET /plain.txt HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 6\r\n\r\n가나",
+   "closed": false
+  },
+  {
+   "request": "GET /noext HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-disposition: filename=\"noext\"\r\ncontent-length: 1\r\n\r\n?",
+   "closed": false
+  },
+  {
+   "request": "GET /.hidden HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-disposition: filename=\".hidden\"\r\ncontent-length: 1\r\n\r\nh",
+   "closed": false
+  },
+  {
+   "request": "GET /empty.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "HEAD /empty.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /%ED%95%9C%EA%B8%80%20%EC%9D%B4%EB%A6%84.txt HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 6\r\n\r\n한글",
+   "closed": false
+  },
+  {
+   "request": "GET /s/session-1 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /INDEX.HTML HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-disposition: filename=\"INDEX.HTML\"\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /index.html%00 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /index.html%00.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /a%00b HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /../../etc/passwd HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /%2e%2e/%2e%2e/etc/passwd HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /..%2f..%2fetc%2fpasswd HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/..%2f..%2f..%2fetc/passwd HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/../index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/%2e%2e/index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/..%2findex.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /..%2f{name}/index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /..%2f{name}x/index.html HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /..%5c..%5cetc HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /%zz HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 10\r\n\r\nNot found.",
+   "closed": false
+  },
+  {
+   "request": "GET /%ff HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 10\r\n\r\nNot found.",
+   "closed": false
+  },
+  {
+   "request": "GET /% HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 404 Not Found\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 10\r\n\r\nNot found.",
+   "closed": false
+  },
+  {
+   "request": "GET /%2Fetc%2Fpasswd HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /~root HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-3\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 4\r\ncontent-range: bytes 0-3/10\r\naccept-ranges: bytes\r\n\r\n0123",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=2-\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 8\r\ncontent-range: bytes 2-9/10\r\naccept-ranges: bytes\r\n\r\n23456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=-4\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 4\r\ncontent-range: bytes 6-9/10\r\naccept-ranges: bytes\r\n\r\n6789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\ncontent-range: bytes 0-9/10\r\naccept-ranges: bytes\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-0\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 1\r\ncontent-range: bytes 0-0/10\r\naccept-ranges: bytes\r\n\r\n0",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=9-9\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 1\r\ncontent-range: bytes 9-9/10\r\naccept-ranges: bytes\r\n\r\n9",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=10-\r\n\r\n",
+   "answer": "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-range: bytes */10\r\naccept-ranges: bytes\r\nContent-Length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=10-20\r\n\r\n",
+   "answer": "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-range: bytes */10\r\naccept-ranges: bytes\r\nContent-Length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=5-100\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 5\r\ncontent-range: bytes 5-9/10\r\naccept-ranges: bytes\r\n\r\n56789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=100-200\r\n\r\n",
+   "answer": "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-range: bytes */10\r\naccept-ranges: bytes\r\nContent-Length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=5-2\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=-0\r\n\r\n",
+   "answer": "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-range: bytes */10\r\naccept-ranges: bytes\r\nContent-Length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=-100\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\ncontent-range: bytes 0-9/10\r\naccept-ranges: bytes\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-1,3-4\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: items=0-1\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=a-b\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-3x\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: Bytes=0-3\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 4\r\ncontent-range: bytes 0-3/10\r\naccept-ranges: bytes\r\n\r\n0123",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes 0-3\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "HEAD /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-3\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-3\r\n\r\n",
+   "answer": "HTTP/1.1 206 Partial Content\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 4\r\ncontent-range: bytes 0-3/33\r\naccept-ranges: bytes\r\n\r\n<!do",
+   "closed": false
+  },
+  {
+   "request": "GET /empty.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nRange: bytes=0-3\r\n\r\n",
+   "answer": "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\ncontent-range: bytes */0\r\naccept-ranges: bytes\r\nContent-Length: 0\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nIf-None-Match: *\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nIf-Modified-Since: Fri, 01 Jan 2100 00:00:00 GMT\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "GET /assets/a.js HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nAccept-Encoding: gzip, br\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nCache-Control: public, max-age=31536000, immutable\r\nX-Content-Type-Options: nosniff\r\ncontent-length: 10\r\n\r\n0123456789",
+   "closed": false
+  },
+  {
+   "request": "OPTIONS / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "DELETE / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://evil.example\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: null\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin:\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  },
+  {
+   "request": "PUT / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "FOO / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "",
+   "closed": true
+  },
+  {
+   "request": "GET /api HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /api/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "HEAD /api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\ncontent-length: 113\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "POST /api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\nx",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /API/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /%61pi/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /x/../api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET //api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 16\r\n\r\n{\"paired\":false}",
+   "closed": false
+  },
+  {
+   "request": "HEAD /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /api/pair/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: soguem_remote=wrong\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 16\r\n\r\n{\"paired\":false}",
+   "closed": false
+  },
+  {
+   "request": "PUT /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: https://evil.example\r\nContent-Length: 17\r\n\r\n{\"code\":\"000000\"}",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/push/key HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/push/key HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: soguem_remote=wrong\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nOrigin: https://evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream/ HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\n\r\n",
+   "answer": "HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n",
+   "closed": true
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: localhost\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: LOCALHOST:1\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: localhost.\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: [::1]:9\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: [::1\r\n\r\n",
+   "answer": "HTTP/1.1 500 Internal Server Error\r\ncontent-type: text/html;charset=utf-8\r\nContent-Length: 50610\r\n\r\n<bun>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1.evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.2\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 63\r\n\r\nDevices without a tailnet login (tagged devices) can't connect.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\nTailscale-User-Login: ME@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\nTailscale-User-Login: you@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 53\r\n\r\nyou@example.com isn't allowed to connect to this Mac.",
+   "closed": false
+  },
+  {
+   "request": "GET /api/none HTTP/1.1\r\nHost: mac.tail1234.ts.net:8443\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 113\r\n\r\nThis device isn't paired with the Mac yet. Create a pairing code in soguem Settings on the Mac and enter it here.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: a_b.ts.net\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: .ts.net\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: evil.example\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 13\r\n\r\nUnknown host.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Forwarded-For: 1.2.3.4\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 63\r\n\r\nDevices without a tailnet login (tagged devices) can't connect.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Forwarded-For: 1.2.3.4\r\nTailscale-User-Login: me@example.com\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Forwarded-Host: mac.tail1234.ts.net\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 63\r\n\r\nDevices without a tailnet login (tagged devices) can't connect.",
+   "closed": false
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Forwarded-Host: evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\nTailscale-User-Login: me@example.com\r\nOrigin: https://mac.tail1234.ts.net\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "POST / HTTP/1.1\r\nHost: mac.tail1234.ts.net\r\nTailscale-User-Login: me@example.com\r\nOrigin: https://mac.tail1234.ts.net:444\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  }
+ ],
+ "pairing": [
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 0\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 18\r\n\r\n{\"result\":\"wrong\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 1\r\n\r\n{",
+   "answer": "HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 18\r\n\r\n{\"result\":\"wrong\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 18\r\n\r\n{\"result\":\"wrong\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 10\r\n\r\n{\"code\":1}",
+   "answer": "HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 18\r\n\r\n{\"result\":\"wrong\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 32\r\n\r\n{\"code\":\"123456789012345678901\"}",
+   "answer": "HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 18\r\n\r\n{\"result\":\"wrong\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 17\r\n\r\n{\"code\":\"{code}\"}",
+   "answer": "HTTP/1.1 200 OK\r\nset-cookie: soguem_remote=*; Path=/; Max-Age=34560000; HttpOnly; SameSite=Strict\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 19\r\n\r\n{\"result\":\"paired\"}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 17\r\n\r\n{\"code\":\"{code}\"}",
+   "answer": "HTTP/1.1 200 OK\r\nset-cookie: soguem_remote=*; Path=/; Max-Age=34560000; HttpOnly; SameSite=Strict\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 19\r\n\r\n{\"result\":\"paired\"}",
+   "closed": false
+  },
+  {
+   "request": "GET /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 15\r\n\r\n{\"paired\":true}",
+   "closed": false
+  },
+  {
+   "request": "GET /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: a=b; {cookie}; c=d\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 15\r\n\r\n{\"paired\":true}",
+   "closed": false
+  },
+  {
+   "request": "HEAD /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /api/push/key HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 103\r\n\r\n{\"publicKey\":\"*\"}",
+   "closed": false
+  },
+  {
+   "request": "HEAD /api/push/key HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/key HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "GET /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nContent-Length: 1\r\n\r\n{",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 12\r\n\r\n{\"ok\":false}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nContent-Length: 2\r\n\r\n{}",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 12\r\n\r\n{\"ok\":false}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nContent-Length: 103\r\n\r\n{\"oldEndpoint\":\"https://a.example\",\"subscription\":{\"endpoint\":\"nope\",\"keys\":{\"p256dh\":\"a\",\"auth\":\"b\"}}}",
+   "answer": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 12\r\n\r\n{\"ok\":false}",
+   "closed": false
+  },
+  {
+   "request": "POST /api/push/resubscribe HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nContent-Length: 116\r\n\r\n{\"oldEndpoint\":\"https://a.example\",\"subscription\":{\"endpoint\":\"https://b.example\",\"keys\":{\"p256dh\":\"a\",\"auth\":\"b\"}}}",
+   "answer": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json;charset=utf-8\r\nContent-Length: 12\r\n\r\n{\"ok\":false}",
+   "closed": false
+  },
+  {
+   "request": "GET /api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\ncontent-length: 33\r\n\r\n<!doctype html><title>pwa</title>",
+   "closed": false
+  },
+  {
+   "request": "DELETE /api/none HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 405 Method Not Allowed\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 8\r\n\r\nGET only",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n",
+   "answer": "HTTP/1.1 426 Upgrade Required\r\ncontent-type: text/plain;charset=utf-8\r\nContent-Length: 14\r\n\r\nwebsocket only",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nOrigin: http://127.0.0.1:{port}\r\n\r\n",
+   "answer": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n\r\n",
+   "closed": false
+  },
+  {
+   "request": "GET /api/stream HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\nOrigin: https://evil.example\r\n\r\n",
+   "answer": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 37\r\n\r\nThe request came from another origin.",
+   "closed": false
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "tools": [
+  {
+   "name": "generateSandboxedUi",
+   "description": "Generate sandboxed UI and show it to the user inline in the conversation. Use it for diagrams, charts, calculators, simulations, maps and other answers that are clearer to look at or operate than to read. Before the first call in a session, load the genui skills (master-playbook; advanced-visualization for charts, 3D, maps and itineraries; svg-diagrams for diagrams).\n\nIMPORTANT: The generated code runs in a sandboxed iframe WITHOUT same-origin access. Do NOT use localStorage, sessionStorage, document.cookie, IndexedDB, or fetch/XMLHttpRequest to same-origin URLs. To communicate with the host application, use Websandbox.connection.remote.<functionName>(args) which returns a Promise.\n\nHost functions: sendPrompt({ text }) puts a follow-up into the user's message box for them to send (call it only from a user click; it does not send by itself), and openLink({ url }) asks the user to open an https link in their browser.\n\nExternal libraries: three, gsap, d3 and chart.js resolve through the page's import map (use `await import('three')` inside an async function). Other scripts may be loaded with <script> tags from cdnjs.cloudflare.com, esm.sh, cdn.jsdelivr.net or unpkg.com only. Remote stylesheets are blocked; inline your CSS. Scripts run as classic scripts, so top-level await is invalid.\n\nPARAMETER ORDER IS CRITICAL — generate parameters in exactly this order:\n1. initialHeight + placeholderMessages (shown to user while generating)\n2. css (all styles FIRST — the user sees a placeholder until CSS is complete)\n3. html (streams in live — the user watches the UI build as HTML is generated)\n4. jsFunctions (reusable helper functions)\n5. jsExpressions (applied one-by-one — the user sees each expression take effect)\n\nThe tool returns \"UI generated\" once the UI is on screen. Do not regenerate it after that; a follow-up request produces a new UI.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "initialHeight": {
+      "description": "Initial frame height in px before the UI reports its own height",
+      "type": "number"
+     },
+     "placeholderMessages": {
+      "description": "Short phrases shown while the UI is being generated",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "css": {
+      "description": "All styles. No <style> tags",
+      "type": "string"
+     },
+     "html": {
+      "description": "Body markup. Do not put <style> blocks here",
+      "type": "string"
+     },
+     "jsFunctions": {
+      "description": "Helper function declarations, run once as a classic script",
+      "type": "string"
+     },
+     "jsExpressions": {
+      "description": "Statements run one by one, in order, after jsFunctions",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "anthropic/alwaysLoad": true
+   }
+  },
+  {
+   "name": "render_table",
+   "description": "Show a basic table inline in the conversation: exact values, records, or a simple side-by-side comparison with no custom interaction.\nLimits: at most 12 columns and 200 rows; every row must have exactly as many cells as there are columns. Cells are rendered as plain text.\n`source` is required: say honestly where the values come from (retrieved from which tool or file, sample values, or calculated). Do not invent live data.\nFor charts, diagrams or anything interactive use generateSandboxedUi instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "description": "Caption",
+      "type": "string"
+     },
+     "columns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Column headers"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "description": "Rows of cells, each as wide as columns"
+     },
+     "source": {
+      "type": "string",
+      "description": "Honest provenance of the values"
+     }
+    },
+    "required": [
+     "columns",
+     "rows",
+     "source"
+    ]
+   },
+   "_meta": {
+    "anthropic/alwaysLoad": true
+   }
+  },
+  {
+   "name": "get_trip_stop_images",
+   "description": "Fetch destination photos with creator, license and source links for itinerary cards.\nPass 1–8 precise English Wikipedia article titles (for example \"Half Moon Bay, California\").\nRender available images with visible creator/license credits linked to credit_url.\nUnavailable results must be acknowledged; do not invent photos or replace them with unrelated stock imagery.\nThis retrieves images only, not driving directions, road conditions, mileage, or travel times.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "wikipedia_titles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "English Wikipedia article titles"
+     }
+    },
+    "required": [
+     "wikipedia_titles"
+    ]
+   },
+   "_meta": {
+    "anthropic/alwaysLoad": true
+   }
+  }
+ ],
+ "filenames": [
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/Half_Moon_Bay.jpg",
+   "Half_Moon_Bay.jpg"
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Half_Moon_Bay.jpg/320px-Half_Moon_Bay.jpg",
+   "Half_Moon_Bay.jpg"
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/%ED%95%9C%EA%B0%95%20Seoul.jpg?x=1#y",
+   "한강_Seoul.jpg"
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/한강 다리.jpg",
+   "한강_다리.jpg"
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/100%25.jpg",
+   "100%.jpg"
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/bad%zz.jpg",
+   null
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/bad%E0%A4.jpg",
+   null
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/A/ab/X.jpg",
+   null
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/X.jpg/a/b",
+   null
+  ],
+  [
+   "https://upload.wikimedia.org/wikipedia/en/a/ab/X.jpg",
+   null
+  ],
+  [
+   "nonsense",
+   null
+  ]
+ ],
+ "texts": [
+  [
+   "<a href=\"x\">Jane &amp; Co</a> &#169;",
+   "Jane & Co ©"
+  ],
+  [
+   "&NBSP;x&nbsp;",
+   "x"
+  ],
+  [
+   "&unknown; &AMP; &#X41;&#x1F600;",
+   "&unknown; & A😀"
+  ],
+  [
+   "&#99999999999;",
+   "ERROR"
+  ],
+  [
+   "&#x110000;",
+   "ERROR"
+  ],
+  [
+   "  <b>한글</b>﻿ ",
+   "한글"
+  ],
+  [
+   "<open",
+   "<open"
+  ],
+  [
+   "a > b < c",
+   "a > b < c"
+  ],
+  [
+   "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+   "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+  ],
+  [
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  ],
+  [
+   3,
+   ""
+  ],
+  [
+   null,
+   ""
+  ],
+  [
+   "&#38;amp;",
+   "&amp;"
+  ],
+  [
+   "&;",
+   "&;"
+  ],
+  [
+   "&#;",
+   "&#;"
+  ]
+ ],
+ "titles": [
+  [
+   [
+    " Big Sur "
+   ],
+   [
+    "Big Sur"
+   ]
+  ],
+  [
+   [],
+   null
+  ],
+  [
+   [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   null
+  ],
+  [
+   [
+    "  "
+   ],
+   null
+  ],
+  [
+   "Big Sur",
+   null
+  ],
+  [
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ],
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ],
+   null
+  ],
+  [
+   [
+    "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   ],
+   null
+  ],
+  [
+   [
+    "a",
+    3
+   ],
+   null
+  ],
+  [
+   null,
+   null
+  ],
+  [
+   [
+    "﻿a"
+   ],
+   [
+    "a"
+   ]
+  ]
+ ],
+ "trip": {
+  "requests": [
+   {
+    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Caf%C3%A9%20%26%20Bar%2C%20Z%C3%BCrich%20(old)!*'~",
+    "agent": "soguem-genui/1.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=File%3ACaf%C3%A9_%281%29%21.jpg",
+    "agent": "soguem-genui/1.0"
+   }
+  ],
+  "text": "{\"source\":\"Wikipedia / Wikimedia Commons\",\"stops\":[{\"status\":\"available\",\"place\":\"Café & Bar, Zürich (old)!*'~\",\"image_url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Caf%C3%A9_(1)!.jpg/320px-x.jpg\",\"artist\":\"Jane & Co\",\"license\":\"Public domain\",\"credit_url\":\"https://commons.wikimedia.org/wiki/File:Caf%C3%A9_(1)!.jpg\",\"article_url\":\"https://en.wikipedia.org/wiki/Caf%C3%A9%20%26%20Bar%2C%20Z%C3%BCrich%20(old)!*'~\",\"note\":\"Photo from this Wikipedia article; confirm the pictured subject fits the destination. It is not a live camera view.\"}]}"
+ },
+ "calls": [
+  {
+   "name": "render_table",
+   "args": {
+    "columns": [
+     "a"
+    ],
+    "rows": [
+     [
+      {}
+     ]
+    ],
+    "source": "x"
+   },
+   "result": {
+    "text": "입력이 스키마와 맞지 않습니다 — rows.0.0: Invalid input",
+    "isError": true
+   }
+  },
+  {
+   "name": "render_table",
+   "args": {
+    "columns": [
+     "a"
+    ],
+    "rows": [
+     [
+      "1"
+     ]
+    ]
+   },
+   "result": {
+    "text": "입력이 스키마와 맞지 않습니다 — source: Invalid input: expected string, received undefined",
+    "isError": true
+   }
+  },
+  {
+   "name": "render_table",
+   "args": {
+    "columns": [
+     "a"
+    ],
+    "rows": [
+     [
+      "1"
+     ]
+    ],
+    "source": " "
+   },
+   "result": {
+    "text": "표를 그리지 못했습니다: source 가 필요합니다 — 값의 출처(조회·예시·계산)를 적으십시오.",
+    "isError": true
+   }
+  },
+  {
+   "name": "render_table",
+   "args": {
+    "columns": [],
+    "rows": [],
+    "source": "x"
+   },
+   "result": {
+    "text": "표를 그리지 못했습니다: columns 는 문자열 배열이고 비어 있을 수 없습니다.",
+    "isError": true
+   }
+  },
+  {
+   "name": "render_table",
+   "args": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      true
+     ],
+     [
+      null,
+      2.5
+     ]
+    ],
+    "source": "x",
+    "extra": 1
+   },
+   "result": {
+    "text": "Table rendered",
+    "isError": false
+   }
+  },
+  {
+   "name": "get_trip_stop_images",
+   "args": {
+    "wikipedia_titles": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   },
+   "result": {
+    "text": "Provide 1–8 nonempty Wikipedia titles, at most 160 characters each.",
+    "isError": true
+   }
+  },
+  {
+   "name": "generateSandboxedUi",
+   "args": {},
+   "result": {
+    "text": "UI generated",
+    "isError": false
+   }
+  },
+  {
+   "name": "generateSandboxedUi",
+   "args": {
+    "css": 3
+   },
+   "result": {
+    "text": "입력이 스키마와 맞지 않습니다 — css: Invalid input: expected string, received number",
+    "isError": true
+   }
+  }
+ ]
+}

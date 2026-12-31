@@ -1,0 +1,19 @@
+[[permission]]
+identifier = "bridge"
+description = "The functions of window.soguemShell"
+commands.allow = [
+  "open_path",
+  "reveal_path",
+  "choose_directory",
+  "choose_file",
+  "widget_visible",
+  "core_endpoint",
+  "notify",
+  "notify_close",
+  "open_section",
+  "dock_badge",
+  "theme_mode",
+  "quit_app",
+  "drag_window",
+  "title_bar_double_click",
+]

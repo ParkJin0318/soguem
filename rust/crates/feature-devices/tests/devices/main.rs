@@ -1,0 +1,13 @@
+mod android_physical;
+mod device_center;
+mod golden;
+mod grpc;
+mod h264;
+mod module;
+mod parsers;
+mod protocol;
+mod recording;
+mod spawn;
+mod support;
+mod tools;
+mod xcode;

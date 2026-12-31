@@ -1,0 +1,21 @@
+{
+  "productName": "soguem",
+  "version": "0.1.0",
+  "identifier": "dev.jinpark.soguem",
+  "app": {
+    "windows": [],
+    "macOSPrivateApi": true,
+    "withGlobalTauri": false,
+    "security": {
+      "capabilities": ["page"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["../soguem-pwa/public/icons/icon-192.png"],
+    "macOS": {
+      "minimumSystemVersion": "15.0"
+    }
+  }
+}

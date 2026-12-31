@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-genui",
+  "displayName": "soguem-genui (생성 UI 작성 지침)",
+  "version": "0.1.3",
+  "description": "soguem 세션이 답을 화면 조각(다이어그램·차트·계산기·지도·표)으로 낼 때 따르는 작성 지침. 도구(mcp__genui__*)는 앱이 싣고 이 팩은 스킬만 준다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "generative-ui",
+    "visualization",
+    "svg",
+    "charts"
+  ],
+  "license": "MIT"
+}

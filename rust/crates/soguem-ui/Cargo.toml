@@ -1,0 +1,62 @@
+[package]
+name = "soguem-ui"
+description = "The Mac window's page"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "soguem-ui"
+path = "src/main.rs"
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+wasm-bindgen-futures.workspace = true
+ui-kit.workspace = true
+ui-session.workspace = true
+view-browser.workspace = true
+view-calendar.workspace = true
+view-desktop.workspace = true
+view-devices.workspace = true
+view-genui.workspace = true
+view-git.workspace = true
+view-meetings.workspace = true
+view-plugins.workspace = true
+view-remote.workspace = true
+view-sessions.workspace = true
+view-usage.workspace = true
+view-wiki.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "console",
+    "DataTransfer",
+    "Document",
+    "DomRect",
+    "DragEvent",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlDialogElement",
+    "HtmlElement",
+    "KeyboardEvent",
+    "Location",
+    "Node",
+    "PointerEvent",
+    "UrlSearchParams",
+    "VisibilityState",
+    "Window",
+]

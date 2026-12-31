@@ -1,0 +1,32 @@
+[package]
+name = "meeting-audio"
+description = "Records and transcribes meeting audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "meeting-audio"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+tinyasr.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+objc2.workspace = true
+block2.workspace = true
+dispatch2.workspace = true
+objc2-foundation = { workspace = true, features = ["block2", "objc2-core-foundation", "NSArray", "NSDictionary", "NSEnumerator", "NSError", "NSFileManager", "NSNotification", "NSObject", "NSOperation", "NSPathUtilities", "NSString", "NSURL", "NSUUID", "NSValue"] }
+objc2-core-foundation = { workspace = true, features = ["objc2", "CFDictionary", "CFString"] }
+objc2-core-graphics = { workspace = true, features = ["CGWindow"] }
+objc2-core-media = { workspace = true, features = ["objc2", "CMTime", "CMTimeRange", "CMSampleBuffer", "CMBlockBuffer"] }
+objc2-core-audio = { workspace = true, features = ["block2", "dispatch2", "objc2", "objc2-core-audio-types", "objc2-foundation", "AudioHardware", "AudioHardwareDeprecated"] }
+objc2-core-audio-types = { workspace = true, features = ["objc2", "CoreAudioBaseTypes"] }
+objc2-avf-audio = { workspace = true, features = ["block2", "objc2-core-audio-types", "AVAudioBuffer", "AVAudioConverter", "AVAudioEngine", "AVAudioFile", "AVAudioFormat", "AVAudioIONode", "AVAudioNode", "AVAudioSettings", "AVAudioTime", "AVAudioTypes"] }
+objc2-av-foundation = { workspace = true, features = ["block2", "objc2-core-media", "AVAsset", "AVAssetExportSession", "AVAssetReader", "AVAssetReaderOutput", "AVAssetTrack", "AVAsynchronousKeyValueLoading", "AVComposition", "AVCompositionTrack", "AVMediaFormat"] }
+objc2-screen-capture-kit = { workspace = true, features = ["block2", "SCShareableContent"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true

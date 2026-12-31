@@ -1,0 +1,18 @@
+[package]
+name = "view-desktop"
+description = "The desktop screens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+ui-kit.workspace = true
+ui-session.workspace = true
+wasm-bindgen-futures.workspace = true

@@ -1,0 +1,291 @@
+name: desktop release
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: 1.100.1
+
+jobs:
+  lint:
+    name: 린트
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - &rust-tools
+        name: Rust 도구
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+
+      - &vendor-times
+        name: 벤더 파일 시각 고정 (cargo 가 캐시한 빌드를 다시 쓰게)
+        run: find rust/vendor -type f -exec touch -t 202001010000 {} +
+
+      - &rust-restore
+        name: Rust 캐시
+        id: rust-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &rust-paths |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            rust/.tools
+            rust/target
+          key: rust-${{ github.job }}-${{ runner.os }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-${{ hashFiles('rust/vendor/**') }}-${{ hashFiles('rust/Cargo.lock', 'rust/crates/xtask/src/tools.rs') }}
+          restore-keys: rust-${{ github.job }}-${{ runner.os }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-${{ hashFiles('rust/vendor/**') }}-
+
+      - &fetch
+        name: 의존 받기
+        working-directory: rust
+        run: cargo fetch --locked
+
+      - name: 서식
+        working-directory: rust
+        run: cargo fmt --check
+
+      - name: clippy
+        id: build
+        working-directory: rust
+        run: |
+          cargo clippy --workspace --all-targets --features xtask/agents,xtask/server --locked -- -D warnings
+          cargo clippy -p soguem-ui -p soguem-pwa --target wasm32-unknown-unknown --locked -- -D warnings
+
+      - &rust-trim
+        name: 캐시에 바깥 의존만 남기기
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.rust-cache.outputs.cache-hit != 'true' }}
+        working-directory: rust
+        run: |
+          members=($(cargo metadata --no-deps --quiet --format-version 1 | jq -r '.packages[].name'))
+          for build in target/*/build target/*/*/build; do
+            [[ -d "$build" ]] || continue
+            (cd "$build" && rm -rf "${members[@]}")
+            find "$(dirname "$build")" -mindepth 1 -maxdepth 1 ! -name build ! -name '.*' -exec rm -rf {} +
+          done
+          du -sh target
+
+      - &rust-save
+        name: Rust 캐시 저장
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.rust-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *rust-paths
+          key: ${{ steps.rust-cache.outputs.cache-primary-key }}
+
+  test:
+    name: 테스트
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *rust-tools
+      - *vendor-times
+      - *rust-restore
+      - *fetch
+
+      - &postgres-restore
+        name: PostgreSQL 캐시
+        id: postgres-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/soguem/postgres
+          key: postgres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-postgres.sh') }}
+
+      - name: PostgreSQL 짓기
+        if: steps.postgres-cache.outputs.cache-hit != 'true'
+        run: ./scripts/build-postgres.sh
+
+      - name: PostgreSQL 캐시 저장
+        if: steps.postgres-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/soguem/postgres
+          key: ${{ steps.postgres-cache.outputs.cache-primary-key }}
+
+      - name: 테스트 빌드
+        id: build
+        working-directory: rust
+        run: cargo test --workspace --features xtask/agents,xtask/server --locked --no-run
+
+      - name: 테스트
+        working-directory: rust
+        run: cargo test --workspace --features xtask/agents,xtask/server --locked --no-fail-fast
+
+      - *rust-trim
+      - *rust-save
+
+  pages:
+    name: 화면
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *rust-tools
+      - *vendor-times
+      - *rust-restore
+      - *fetch
+
+      - name: 화면 빌드
+        id: build
+        run: ./scripts/build-parts.sh pages
+
+      - name: 묶기
+        run: tar -cf "$RUNNER_TEMP/pages.tar" -C rust/dist ui pwa
+
+      - name: 넘기기
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: parts-pages
+          path: ${{ runner.temp }}/pages.tar
+          if-no-files-found: error
+          retention-days: 1
+
+      - *rust-trim
+      - *rust-save
+
+  programs:
+    name: 실행 파일
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *rust-tools
+      - *vendor-times
+      - *rust-restore
+      - *fetch
+
+      - name: 실행 파일 빌드
+        id: build
+        run: ./scripts/build-parts.sh programs
+
+      - name: 묶기
+        run: tar -cf "$RUNNER_TEMP/programs.tar" -C rust/dist bin
+
+      - name: 넘기기
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: parts-programs
+          path: ${{ runner.temp }}/programs.tar
+          if-no-files-found: error
+          retention-days: 1
+
+      - *rust-trim
+      - *rust-save
+
+  release:
+    name: 서명과 릴리스
+    needs: [lint, test, pages, programs]
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      SOGUEM_SIGN_IDENTITY: soguem-release
+      SOGUEM_RELEASE_REPO: ${{ github.repository }}
+      SOGUEM_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - *checkout
+      - *rust-tools
+      - *vendor-times
+
+      - name: Rust 캐시 (화면 job 의 것)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *rust-paths
+          key: rust-pages-${{ runner.os }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-${{ hashFiles('rust/vendor/**') }}-${{ hashFiles('rust/Cargo.lock', 'rust/crates/xtask/src/tools.rs') }}
+
+      - *fetch
+      - *postgres-restore
+
+      - name: 지어 둔 화면·실행 파일 받기
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: parts-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/parts
+
+      - name: 풀기
+        run: |
+          mkdir -p rust/dist
+          for part in pages programs; do tar -xf "$RUNNER_TEMP/parts/$part.tar" -C rust/dist; done
+
+      - name: 서명 신원
+        env:
+          SIGNING_P12: ${{ secrets.SOGUEM_SIGNING_P12 }}
+          SIGNING_PASSWORD: ${{ secrets.SOGUEM_SIGNING_PASSWORD }}
+        run: |
+          if [[ -z "$SIGNING_P12" || -z "$SIGNING_PASSWORD" ]]; then
+            echo "::error::SOGUEM_SIGNING_P12·SOGUEM_SIGNING_PASSWORD secret 이 없습니다 — scripts/make-release-identity.sh 로 만들어 주십시오"
+            exit 1
+          fi
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          password="$(openssl rand -base64 24)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$SIGNING_P12" | base64 --decode > "$RUNNER_TEMP/release.p12"
+          security import "$RUNNER_TEMP/release.p12" -k "$keychain" -P "$SIGNING_PASSWORD" -T /usr/bin/codesign
+          rm -f "$RUNNER_TEMP/release.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -p codesigning "$keychain"
+
+      - name: 패키징
+        env:
+          SOGUEM_PREBUILT: 1
+        run: ./scripts/release-bundle.sh
+
+      - name: 릴리스
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="desktop-build-${SOGUEM_BUILD_NUMBER}"
+          previous="$(gh release list --limit 100 --json tagName -q '[.[].tagName | select(startswith("desktop-build-"))][0] // ""')"
+          {
+            if [[ -n "$previous" ]] && git rev-parse -q --verify "refs/tags/$previous" > /dev/null; then
+              git log --format='- %s (%h)' "$previous..HEAD"
+            else
+              git log -20 --format='- %s (%h)'
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" dist/release/* \
+            --target "$GITHUB_SHA" \
+            --title "soguem 빌드 ${SOGUEM_BUILD_NUMBER}" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: 채널
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          channel=desktop-latest
+          if ! gh release view "$channel" > /dev/null 2>&1; then
+            gh release create "$channel" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "soguem 업데이트 채널" \
+              --notes "설치본이 읽는 업데이트 명세(soguem-update.json)만 둔다. 빌드는 desktop-build-* 릴리스에 있다."
+          fi
+          gh release upload "$channel" dist/release/soguem-update.json --clobber
+
+      - name: 옛 릴리스 지우기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 100 --json tagName -q '.[].tagName' | { grep '^desktop-build-' || true; } | tail -n +6 | while read -r old; do
+            gh release delete "$old" --cleanup-tag --yes
+          done
+
+      - name: 키체인 치우기
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/release.keychain-db" 2>/dev/null || true

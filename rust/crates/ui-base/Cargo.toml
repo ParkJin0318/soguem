@@ -1,0 +1,80 @@
+[package]
+name = "ui-base"
+description = "Browser glue: hooks, server connection, locale and storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+indexmap.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base = { workspace = true, features = ["ui-catalog"] }
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+gloo-timers.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "AddEventListenerOptions",
+    "BinaryType",
+    "Blob",
+    "Clipboard",
+    "ClipboardEvent",
+    "CompositionEvent",
+    "CssStyleDeclaration",
+    "CustomEvent",
+    "DataTransfer",
+    "Document",
+    "DocumentFragment",
+    "DomRect",
+    "DomRectReadOnly",
+    "DomStringMap",
+    "DomTokenList",
+    "DragEvent",
+    "Element",
+    "Event",
+    "EventListenerOptions",
+    "EventTarget",
+    "File",
+    "FileList",
+    "FocusEvent",
+    "FocusOptions",
+    "History",
+    "HtmlCollection",
+    "HtmlElement",
+    "HtmlInputElement",
+    "HtmlTextAreaElement",
+    "KeyboardEvent",
+    "Location",
+    "MediaQueryList",
+    "MessageEvent",
+    "MouseEvent",
+    "MutationObserver",
+    "MutationObserverInit",
+    "MutationRecord",
+    "Navigator",
+    "Node",
+    "NodeList",
+    "PointerEvent",
+    "ResizeObserver",
+    "ResizeObserverEntry",
+    "ScrollBehavior",
+    "ScrollIntoViewOptions",
+    "ScrollLogicalPosition",
+    "ScrollToOptions",
+    "Selection",
+    "Storage",
+    "TouchEvent",
+    "TransitionEvent",
+    "UiEvent",
+    "WebSocket",
+    "WheelEvent",
+    "Window",
+    "console",
+]

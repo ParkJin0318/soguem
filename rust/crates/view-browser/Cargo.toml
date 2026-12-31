@@ -1,0 +1,55 @@
+[package]
+name = "view-browser"
+description = "The browser screens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+url.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+ui-kit.workspace = true
+ui-session.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "Blob",
+    "BlobPropertyBag",
+    "CanvasRenderingContext2d",
+    "ClipboardEvent",
+    "CloseEvent",
+    "CompositionEvent",
+    "DataTransfer",
+    "Document",
+    "DomRectReadOnly",
+    "Element",
+    "Event",
+    "FocusOptions",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "HtmlTextAreaElement",
+    "ImageBitmap",
+    "KeyboardEvent",
+    "MessageEvent",
+    "MouseEvent",
+    "PointerEvent",
+    "ResizeObserver",
+    "ResizeObserverEntry",
+    "UiEvent",
+    "WebSocket",
+    "WheelEvent",
+    "Window",
+]

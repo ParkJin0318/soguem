@@ -1,0 +1,25 @@
+{
+"cardText":[
+[{"command":"/usage","title":"사용량","loading":true,"sections":[]},"사용량"],
+[{"command":"/x","title":"제목","summary":"요약","sections":[]},"제목 · 요약"],
+[{"command":"/usage","title":"사용량","sections":[{"heading":"요금제 한도","meters":[{"label":"주간","fraction":0.41,"value":"41% 사용","detail":"12월 3일"},{"label":"일간","fraction":1,"value":"x"}]},{"heading":"이 세션","rows":[{"label":"비용","value":"$1.20","copy":true}],"note":"안내"},{},{"note":""}]},"사용량\n\n요금제 한도\n주간: 41% 사용 (12월 3일)\n일간: x\n\n이 세션\n비용: $1.20\n안내\n"],
+[{"command":"/stats","title":"활동","summary":"","sections":[{"rows":[]}],"heatmap":{"summary":"활동 없음","days":[{"date":"2026-01-01","level":0,"label":"x"}],"firstWeekday":1},"actions":[{"kind":"copy","label":"a","text":"b"},{"kind":"command","label":"c","command":"/d"}],"empty":"빔"},"활동 · \n\n활동 없음"]
+],
+"loadingCard":[
+["/a","나",{"command":"/a","title":"나","loading":true,"sections":[]}]
+],
+"meterFraction":[
+[0,0],
+[41,0.41],
+[100,1],
+[150,1],
+[-3,0],
+[0.1,0.001],
+[33.3,0.33299999999999996]
+],
+"originDisplayName":[
+["tabOwned","이 탭에서 연 세션"],
+["external","외부 세션"],
+["appHeadless","앱 자동 실행"]
+]
+}

@@ -1,0 +1,76 @@
+[package]
+name = "xtask"
+description = "Build, package, evaluation and check scripts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+httpkit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+sha2.workspace = true
+brotli = "9"
+flate2 = "1"
+tempfile.workspace = true
+agent-drivers = { workspace = true, optional = true }
+rusqlite = { workspace = true, optional = true }
+zodlite = { workspace = true, optional = true }
+soguem-tools = { workspace = true, optional = true }
+server-data = { workspace = true, optional = true }
+server-host = { workspace = true, optional = true }
+server-engine = { workspace = true, optional = true }
+server-knowledge = { workspace = true, optional = true }
+feature-wiki = { workspace = true, optional = true }
+feature-sessions = { workspace = true, optional = true }
+feature-meetings = { workspace = true, optional = true }
+server-session = { workspace = true, optional = true }
+soguem-server = { workspace = true, optional = true }
+
+[dev-dependencies]
+agent-drivers = { workspace = true, features = ["testing"] }
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+
+[features]
+server = [
+    "dep:agent-drivers",
+    "dep:rusqlite",
+    "dep:zodlite",
+    "dep:soguem-tools",
+    "dep:server-data",
+    "dep:server-host",
+    "dep:server-engine",
+    "dep:server-knowledge",
+    "dep:feature-wiki",
+    "dep:feature-sessions",
+    "dep:feature-meetings",
+]
+agents = ["server", "dep:server-session", "dep:soguem-server"]
+
+[[test]]
+name = "dev_data"
+required-features = ["server"]
+
+[[test]]
+name = "retrieval_reports"
+required-features = ["server"]
+
+[[test]]
+name = "agent_checks"
+required-features = ["agents"]
+
+[[test]]
+name = "prompt_eval"
+required-features = ["agents"]

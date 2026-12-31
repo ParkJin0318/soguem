@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{답하는 질문이나 견주는 것의 이름}</title>
+<meta name="description" content="{무엇을 무엇으로 견주어 어떤 결론에 닿는지 한 문장}">
+<meta name="kb:type" content="synthesis">
+<meta name="kb:created" content="{오늘 YYYY-MM-DD}">
+<meta name="kb:updated" content="{오늘 YYYY-MM-DD}">
+<link rel="stylesheet" href="../kb.css">
+</head>
+<body>
+<article>
+<h1>{title 과 같게}</h1>
+<p>{이 쪽이 답하는 질문과 엮는 source 들, 결론을 두세 문장으로.}</p>
+<nav><ul><li><a href="#table">비교 표</a></li><li><a href="#{영문-slug}">{절 이름. h2 가 여섯 개 미만이면 차례를 지운다}</a></li></ul></nav>
+<h2 id="table">비교 표</h2>
+<table>
+<thead>
+<tr><th scope="col">{대상}</th><th scope="col">{견주는 축}</th><th scope="col">{견주는 축}</th><th scope="col">근거</th></tr>
+</thead>
+<tbody>
+<tr><td>{이름}</td><td>{값}</td><td>{값}</td><td><a href="../sources/{근거}.html">{짧은 이름}</a></td></tr>
+</tbody>
+</table>
+<h2 id="{영문-slug}">{축마다 절 하나. 그 축의 이름으로}</h2>
+<p>{source 들이 이 축에서 어떻게 갈리는지. 문단마다 근거 링크.} <small class="refs"><a href="../sources/{a}.html">{a}</a> · <a href="../sources/{b}.html">{b}</a></small></p>
+<h2 id="disagreements">source 끼리 어긋나는 곳</h2>
+<ul>
+<li>{무엇이 어긋나고 잰 방법이 어떻게 다른지. 없으면 이 절을 지운다} <small class="refs"><a href="../sources/{a}.html">{a}</a> · <a href="../sources/{b}.html">{b}</a></small></li>
+</ul>
+<h2 id="choose">무엇을 언제 고르나</h2>
+<ul>
+<li>{조건이면 무엇. 근거가 받쳐 주는 만큼만} <small class="refs"><a href="../sources/{a}.html">{a}</a></small></li>
+</ul>
+<h2 id="related">이어진 쪽</h2>
+<ul>
+<li><a href="../concepts/{x}.html">{x 의 제목}</a> — {이 비교에서 무엇을 맡는지}</li>
+</ul>
+</article>
+</body>
+</html>

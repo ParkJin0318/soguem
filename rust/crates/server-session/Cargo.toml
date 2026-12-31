@@ -1,0 +1,36 @@
+[package]
+name = "server-session"
+description = "Live sessions and everything attached to them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit.workspace = true
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+base64.workspace = true
+tokio.workspace = true
+libc.workspace = true
+notify.workspace = true
+percent-encoding.workspace = true
+sha2.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+server-engine.workspace = true
+
+[dev-dependencies]
+agent-drivers = { workspace = true, features = ["testing"] }
+shared-base = { workspace = true, features = ["server-catalog", "ui-catalog"] }
+rusqlite.workspace = true
+tempfile.workspace = true

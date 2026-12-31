@@ -1,0 +1,23 @@
+[package]
+name = "soguem-cli"
+description = "The soguem command"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "soguem"
+path = "src/main.rs"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+soguem-tools.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+httpkit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+percent-encoding.workspace = true
+tempfile.workspace = true

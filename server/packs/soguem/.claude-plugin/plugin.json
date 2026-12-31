@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem",
+  "displayName": "soguem (soguem CLI 공통 — 진단)",
+  "version": "0.7.2",
+  "description": "`soguem` CLI 의 공통 규약(출력·스풀·dry-run·종료 코드)과 서비스에 속하지 않는 커맨드(doctor·voice·commands·server·packs). `soguem` 를 PATH 에 얹는 shim 도 여기 있다. 앱이 모든 세션에 싣는다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "cli",
+    "doctor"
+  ],
+  "license": "MIT"
+}

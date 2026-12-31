@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{개념 이름} ({다른 이름이 있으면})</title>
+<meta name="description" content="{한 문장 정의와, 이 위키의 source 들이 보여 주는 갈래}">
+<meta name="kb:type" content="concept">
+<meta name="kb:created" content="{오늘 YYYY-MM-DD}">
+<meta name="kb:updated" content="{오늘 YYYY-MM-DD}">
+<link rel="stylesheet" href="../kb.css">
+</head>
+<body>
+<article>
+<h1>{title 과 같게}</h1>
+<p>{무엇인지 두세 문장. 처음 읽는 사람이 따라올 말로.}</p>
+<h2 id="{영문-slug}">{주제 절 이름. 그 절이 다루는 것의 이름으로}</h2>
+<p>{주장과 수치. 수치는 근거 source 쪽에 적힌 모양 그대로.} <small class="refs"><a href="../sources/{근거}.html">{근거 source 쪽 제목}</a></small></p>
+<table>
+<thead>
+<tr><th scope="col">{견주는 것}</th><th scope="col">{값}</th><th scope="col">근거</th></tr>
+</thead>
+<tbody>
+<tr><td>{이름}</td><td>{값}</td><td><a href="../sources/{근거}.html">{짧은 이름}</a></td></tr>
+</tbody>
+</table>
+<h2 id="measured">이 저장소에서 잰 값</h2>
+<p>{잰 날·조건(질문 수·비중·모델)·값. 잰 것이 없으면 이 절을 지운다} (<a href="../../eval/results/{x}.json">{x}.json</a>)</p>
+<h2 id="disagreements">source 끼리 어긋나는 곳</h2>
+<ul>
+<li>{무엇이 어긋나고 잰 방법이 어떻게 다른지. 없으면 이 절을 지운다} <small class="refs"><a href="../sources/{a}.html">{a}</a> · <a href="../sources/{b}.html">{b}</a></small></li>
+</ul>
+<h2 id="limits">근거의 한계</h2>
+<ul>
+<li>{근거가 받쳐 주지 않는 것, 이 위키에 아직 없는 근거}</li>
+</ul>
+<h2 id="related">이어진 쪽</h2>
+<ul>
+<li><a rel="{part-of|uses|depends-on|example-of}" href="../concepts/{x}.html">{x 의 제목}</a> — {관계 한 줄}</li>
+<li><a href="../syntheses/{y}.html">{y 의 제목}</a> — {언급: 무엇을 더 볼 수 있는지}</li>
+</ul>
+</article>
+</body>
+</html>

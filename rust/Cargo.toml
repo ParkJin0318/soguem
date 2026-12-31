@@ -1,0 +1,153 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["verify", "vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ParkJin0318/soguem"
+
+[workspace.dependencies]
+jskit = { package = "agent-drivers-jskit", git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+zodlite = { package = "agent-drivers-zodlite", git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+httpkit = { package = "agent-drivers-httpkit", git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+agent-protocol = { package = "agent-drivers-protocol", git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+agent-core = { package = "agent-drivers-core", git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+agent-drivers = { git = "https://github.com/ParkJin0318/agent-drivers", tag = "v0.3.0" }
+
+shared-base = { path = "crates/shared-base" }
+shared-session = { path = "crates/shared-session" }
+shared-content = { path = "crates/shared-content" }
+shared-protocol = { path = "crates/shared-protocol" }
+soguem-tools = { path = "crates/soguem-tools" }
+server-data = { path = "crates/server-data" }
+server-host = { path = "crates/server-host" }
+server-engine = { path = "crates/server-engine" }
+server-session = { path = "crates/server-session" }
+server-knowledge = { path = "crates/server-knowledge" }
+feature-sessions = { path = "crates/feature-sessions" }
+feature-genui = { path = "crates/feature-genui" }
+feature-devices = { path = "crates/feature-devices" }
+feature-desktop = { path = "crates/feature-desktop" }
+feature-browser = { path = "crates/feature-browser" }
+feature-remote = { path = "crates/feature-remote" }
+feature-calendar = { path = "crates/feature-calendar" }
+feature-wiki = { path = "crates/feature-wiki" }
+feature-plugins = { path = "crates/feature-plugins" }
+feature-git = { path = "crates/feature-git" }
+feature-usage = { path = "crates/feature-usage" }
+feature-meetings = { path = "crates/feature-meetings" }
+soguem-server = { path = "crates/soguem-server" }
+ui-base = { path = "crates/ui-base" }
+ui-kit = { path = "crates/ui-kit" }
+ui-session = { path = "crates/ui-session" }
+view-browser = { path = "crates/view-browser" }
+view-calendar = { path = "crates/view-calendar" }
+view-desktop = { path = "crates/view-desktop" }
+view-devices = { path = "crates/view-devices" }
+view-genui = { path = "crates/view-genui" }
+view-git = { path = "crates/view-git" }
+view-meetings = { path = "crates/view-meetings" }
+view-plugins = { path = "crates/view-plugins" }
+view-remote = { path = "crates/view-remote" }
+view-sessions = { path = "crates/view-sessions" }
+view-usage = { path = "crates/view-usage" }
+view-wiki = { path = "crates/view-wiki" }
+
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+fancy-regex = "0.16"
+ryu-js = "1"
+unicode-segmentation = "1"
+unicode-normalization = "0.1"
+jiff = "0.2"
+base64 = "0.22"
+futures = "0.3"
+tokio = { version = "1", features = ["rt", "macros", "time", "sync", "net", "process", "io-util", "io-std", "signal", "fs"] }
+tokio-util = { version = "0.7", features = ["rt", "io"] }
+hyper = { version = "1", features = ["http1", "client", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+reqwest = { version = "0.13", default-features = false, features = ["stream"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+http = "1"
+h2 = "0.4"
+http-body = "1"
+http-body-util = "0.1"
+bytes = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+sha2 = "0.10"
+sha1 = "0.10"
+p256 = { version = "0.14", default-features = false, features = ["std", "ecdsa", "ecdh"] }
+hkdf = "0.13"
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+uuid = { version = "1", features = ["v4"] }
+libc = "0.2"
+tempfile = "3"
+url = "2"
+percent-encoding = "2"
+qrcodegen = "1.8.0"
+lol_html = "3"
+notify = { version = "9", default-features = false, features = ["macos_fsevent"] }
+webpki-root-certs = "1"
+security-framework = "3"
+tinyasr = { path = "vendor/tinyasr" }
+
+objc2 = "0.6.5"
+block2 = "0.6.2"
+dispatch2 = "0.3.1"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-core-media = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-core-audio = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-av-foundation = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-screen-capture-kit = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-user-notifications = { version = "0.3.2", default-features = false, features = ["std"] }
+tauri = { version = "2.13", default-features = false, features = ["wry", "dynamic-acl", "custom-protocol", "devtools"] }
+tauri-build = { version = "2.8", default-features = false }
+
+dioxus = { version = "0.7.10", default-features = false, features = ["macro", "html", "signals", "hooks", "mounted", "web"] }
+wasm-bindgen = "0.2.131"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = "0.3"
+gloo-net = { version = "0.8", default-features = false, features = ["websocket", "http"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+comrak = { version = "1.5", default-features = false }
+html5ever = "0.40"
+dioxus-ssr = "0.7.10"
+
+[patch.crates-io]
+dioxus-core = { path = "vendor/dioxus-core" }
+dioxus-core-macro = { path = "vendor/dioxus-core-macro" }
+generational-box = { path = "vendor/generational-box" }
+
+[profile.dev]
+debug = "line-tables-only"
+split-debuginfo = "unpacked"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 1
+
+[profile.dev.package.tinyasr]
+opt-level = 3
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[profile.wasm]
+inherits = "release"
+strip = "none"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"

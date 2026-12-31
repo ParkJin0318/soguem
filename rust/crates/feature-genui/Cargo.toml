@@ -1,0 +1,28 @@
+[package]
+name = "feature-genui"
+description = "The genui module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit = { workspace = true, features = ["web"] }
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+shared-session.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+server-session.workspace = true
+percent-encoding.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+agent-drivers = { workspace = true, features = ["testing"] }
+server-engine.workspace = true
+tempfile.workspace = true

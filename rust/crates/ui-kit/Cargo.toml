@@ -1,0 +1,90 @@
+[package]
+name = "ui-kit"
+description = "The design system"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-content.workspace = true
+ui-base.workspace = true
+comrak.workspace = true
+html5ever.workspace = true
+url.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+fancy-regex.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+fancy-regex = { version = "0.16", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+dioxus-ssr.workspace = true
+unicode-normalization.workspace = true
+ui-session.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "Clipboard",
+    "CssStyleDeclaration",
+    "Attr",
+    "Document",
+    "DocumentFragment",
+    "DomParser",
+    "DomRect",
+    "DomRectList",
+    "DomTokenList",
+    "Element",
+    "Event",
+    "EventTarget",
+    "FocusEvent",
+    "FocusOptions",
+    "History",
+    "HtmlButtonElement",
+    "HtmlCollection",
+    "HtmlDialogElement",
+    "HtmlElement",
+    "HtmlIFrameElement",
+    "HtmlInputElement",
+    "HtmlSelectElement",
+    "HtmlTemplateElement",
+    "HtmlTextAreaElement",
+    "KeyboardEvent",
+    "MediaQueryList",
+    "MessageEvent",
+    "MouseEvent",
+    "MouseEventInit",
+    "MutationObserver",
+    "MutationObserverInit",
+    "MutationRecord",
+    "NamedNodeMap",
+    "Navigator",
+    "Node",
+    "NodeList",
+    "Performance",
+    "PointerEvent",
+    "ResizeObserver",
+    "ResizeObserverBoxOptions",
+    "ResizeObserverEntry",
+    "ResizeObserverOptions",
+    "ResizeObserverSize",
+    "ScrollBehavior",
+    "ScrollIntoViewOptions",
+    "ScrollLogicalPosition",
+    "ScrollToOptions",
+    "Selection",
+    "SupportedType",
+    "Url",
+    "Window",
+]

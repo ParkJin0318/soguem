@@ -1,0 +1,49 @@
+@import "./transcript.css";
+@import "./interaction.css";
+@import "./composer.css";
+@import "./panels.css";
+
+.ss-conversation, .ss-detail, .ss-popup-body, .ss-pane, .ss-task-panel, .ss-review {
+  --ss-text-scale: calc(var(--session-text-size, 15) / 15);
+  --text-key: round(11px * var(--ss-text-scale), 1px);
+  --text-key--line-height: round(14px * var(--ss-text-scale), 1px);
+  --text-meta: round(12px * var(--ss-text-scale), 1px);
+  --text-meta--line-height: round(16px * var(--ss-text-scale), 1px);
+  --text-body: round(13px * var(--ss-text-scale), 1px);
+  --text-body--line-height: round(18px * var(--ss-text-scale), 1px);
+  --text-item: round(14px * var(--ss-text-scale), 1px);
+  --text-item--line-height: round(20px * var(--ss-text-scale), 1px);
+  --text-chat: round(15px * var(--ss-text-scale), 1px);
+  --text-chat--line-height: round(22px * var(--ss-text-scale), 1px);
+  --text-section: round(17px * var(--ss-text-scale), 1px);
+  --text-section--line-height: round(24px * var(--ss-text-scale), 1px);
+  --text-title: round(20px * var(--ss-text-scale), 1px);
+  --text-title--line-height: round(26px * var(--ss-text-scale), 1px);
+  --text-code: round(12px * var(--ss-text-scale), 1px);
+  --text-code--line-height: round(18px * var(--ss-text-scale), 1px);
+  --control-32: 28px;
+}
+
+.ss-detail { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+.ss-conversation { container: ss-conversation / inline-size; display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; background: var(--color-app); }
+:is(.ss-conversation, .ss-detail, .ss-popup-body, .ss-pane, .ss-task-panel) { --ss-inset: var(--spacing-4); --ss-gutter: var(--spacing-8); }
+:is(.ss-conversation, .ss-detail, .ss-popup-body, .ss-pane, .ss-task-panel) .readable { max-width: var(--chat-column-max); }
+.ss-dock-column { position: relative; isolation: isolate; width: 100%; max-width: calc(var(--chat-column-max) - 2 * var(--spacing-2)); margin-inline: auto; padding-inline: calc(var(--ss-gutter) - var(--spacing-2)); }
+.ss-dock-column::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--spacing-3)) 0 calc(-1 * var(--spacing-2));
+  background: var(--color-app);
+  mask-image: linear-gradient(to bottom, transparent, black var(--spacing-3));
+  pointer-events: none;
+}
+
+@container ss-conversation (max-width: 520px) {
+  .ss-conversation { --ss-gutter: var(--spacing-3); }
+  .ss-conversation .readable { padding-left: var(--ss-gutter); padding-right: var(--ss-gutter); }
+}
+
+.ss-rule { height: 1px; background: var(--color-line); }
+.ss-digits { font-variant-numeric: tabular-nums; }
+.ss-more { font-size: var(--text-meta); color: var(--color-ink-secondary); }
+.ss-added { color: var(--color-success); }
+.ss-removed, .ss-failure { color: var(--color-danger); }
+.ss-truncate-head { direction: rtl; text-align: left; }

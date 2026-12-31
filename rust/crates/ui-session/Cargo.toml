@@ -1,0 +1,83 @@
+[package]
+name = "ui-session"
+description = "Conversation, composer and panels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+base64.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+wasm-bindgen-futures.workspace = true
+ui-kit.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "Blob",
+    "BlobPropertyBag",
+    "CanvasRenderingContext2d",
+    "Clipboard",
+    "ClipboardEvent",
+    "CompositionEvent",
+    "CssStyleDeclaration",
+    "DataTransfer",
+    "DataTransferItem",
+    "DataTransferItemList",
+    "Document",
+    "DomRect",
+    "DragEvent",
+    "Element",
+    "Event",
+    "EventTarget",
+    "File",
+    "FileList",
+    "FileSystemEntry",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlDocument",
+    "HtmlElement",
+    "HtmlIFrameElement",
+    "HtmlImageElement",
+    "HtmlInputElement",
+    "HtmlTextAreaElement",
+    "ImageBitmap",
+    "ImageEncodeOptions",
+    "InputEvent",
+    "KeyboardEvent",
+    "MediaQueryList",
+    "MessageEvent",
+    "MouseEvent",
+    "MutationObserver",
+    "MutationObserverInit",
+    "Navigator",
+    "Node",
+    "OffscreenCanvas",
+    "OffscreenCanvasRenderingContext2d",
+    "Performance",
+    "PointerEvent",
+    "ResizeObserver",
+    "ResizeObserverEntry",
+    "ScrollIntoViewOptions",
+    "ScrollLogicalPosition",
+    "Selection",
+    "Url",
+    "VisibilityState",
+    "WheelEvent",
+    "Window",
+]
+
+[dev-dependencies]
+sha2.workspace = true

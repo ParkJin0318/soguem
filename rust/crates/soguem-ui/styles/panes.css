@@ -1,0 +1,25 @@
+.detail { --pane-bar: 32px; --pane-at: clamp(320px, var(--pane-ratio, 50%), calc(100% - 320px)); }
+.detail[data-split] .section[data-pane] { top: var(--pane-bar); }
+.detail[data-split] .section[data-pane="0"] { right: calc(100% - var(--pane-at)); }
+.detail[data-split] .section[data-pane="1"] { left: var(--pane-at); }
+.detail[data-split] .section[data-pane-focus] { transition: filter var(--duration-hover) ease; }
+.detail[data-split] .section[data-pane-focus="false"] { filter: opacity(0.75) saturate(0.85); }
+
+.pane-bar { position: absolute; top: 0; height: var(--pane-bar); display: flex; align-items: center; gap: var(--spacing-1-5); padding: 0 var(--spacing-1) 0 var(--spacing-3); border-bottom: 0.5px solid var(--color-edge); font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-ink-secondary); background: var(--color-app); z-index: 1; -webkit-app-region: drag; transition: color var(--duration-hover) ease; }
+.pane-bar[data-pane="0"] { left: 0; right: calc(100% - var(--pane-at)); }
+.pane-bar[data-pane="1"] { left: var(--pane-at); right: 0; }
+.pane-bar[data-focused="true"] { color: var(--color-ink); }
+.pane-bar-icon { flex: none; width: 16px; height: 16px; }
+.pane-bar-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: var(--font-weight-normal); }
+.pane-bar-actions { display: flex; gap: var(--spacing-0-5); -webkit-app-region: no-drag; transition: opacity var(--duration-hover) ease; }
+.pane-bar[data-focused="false"] .pane-bar-actions { opacity: 0; }
+.pane-bar[data-focused="false"]:hover .pane-bar-actions, .pane-bar-actions:focus-within { opacity: 1; }
+
+.pane-divider { position: absolute; top: 0; bottom: 0; left: var(--pane-at); width: 12px; margin-left: -6px; cursor: col-resize; z-index: 2; -webkit-app-region: no-drag; outline: none; touch-action: none; }
+.pane-divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 0.5px; background: var(--color-edge); }
+.pane-divider::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--color-hairline); opacity: 0; transition: opacity var(--duration-hover) ease; }
+.pane-divider:hover::after, .pane-divider:active::after { opacity: 1; }
+.pane-divider:focus-visible::after { opacity: 1; background: var(--color-focus); }
+@media (prefers-reduced-motion: reduce) {
+  .detail[data-split] .section[data-pane-focus], .pane-bar, .pane-bar-actions, .pane-divider::after { transition: none; }
+}

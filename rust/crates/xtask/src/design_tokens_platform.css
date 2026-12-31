@@ -1,0 +1,48 @@
+/* MARK: 플랫폼 층 — 손가락과 폰. soguem 데스크톱 앱에는 없고 soguem PWA 가 정한 값이다(references/platforms.md) */
+:root {
+  /* 컨트롤 역할 — 손가락이 주 포인터면 한 단계씩 크다(32·36·40·44). 마우스·트랙패드면 데스크톱 높이(아래 미디어 질의) */
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control: 40px;
+  --control-lg: 44px;
+  /* 목록·사이드바·메뉴의 한 줄과 누르는 자리의 바닥 — 그려진 것이 작아도 누르는 자리는 44px 다 */
+  --row: 44px;
+  --touch-target: 44px;
+  /* 본문의 가장자리 여백 — 기기 모서리(노치·홈 막대)를 비켜 선다 */
+  --gutter: 16px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  /* 아래 시트는 기기 모서리를 따른다. 넓은 화면의 가운데 창은 --radius-modal */
+  --radius-sheet: 34px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --control-sm: var(--control-24);
+    --control-md: var(--control-28);
+    --control: var(--control-32);
+    --control-lg: var(--control-36);
+    --row: 32px;
+    --touch-target: 0px;
+  }
+}
+
+/*
+ * 폰 글자 — <html data-platform="mobile"> 이면 글자 단계를 rem 으로 잰다. html 에 font: -apple-system-body 를 걸면 iOS 글자 크기 설정을 따른다.
+ * 기본(Large, 17px)에서 대화의 글이 16px — 데스크톱보다 한 단계 크다. 입력칸은 16px 아래로 내리지 않는다(iOS 가 초점에서 화면을 키운다)
+ */
+[data-platform="mobile"] {
+  --text-scale: calc(16 / 17);
+  --rem: calc(1rem * var(--text-scale));
+  --text-key: calc(0.6875 * var(--rem));
+  --text-meta: calc(0.8125 * var(--rem));
+  --text-body: calc(0.875 * var(--rem));
+  --text-item: calc(0.9375 * var(--rem));
+  --text-chat: var(--rem);
+  --text-section: calc(1.0625 * var(--rem));
+  --text-title: calc(1.25 * var(--rem));
+  --text-code: calc(0.8125 * var(--rem));
+__LINE_HEIGHTS__
+}

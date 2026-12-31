@@ -1,0 +1,54 @@
+[package]
+name = "soguem-server"
+description = "The daemon that owns all state"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "soguem-server"
+path = "src/main.rs"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+httpkit.workspace = true
+agent-drivers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+libc.workspace = true
+base64.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+percent-encoding.workspace = true
+shared-base = { workspace = true, features = ["server-catalog"] }
+shared-session.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+soguem-tools.workspace = true
+server-data.workspace = true
+server-host.workspace = true
+server-engine.workspace = true
+server-session.workspace = true
+server-knowledge.workspace = true
+feature-sessions.workspace = true
+feature-genui.workspace = true
+feature-devices.workspace = true
+feature-desktop.workspace = true
+feature-browser.workspace = true
+feature-remote.workspace = true
+feature-calendar.workspace = true
+feature-wiki.workspace = true
+feature-plugins.workspace = true
+feature-git.workspace = true
+feature-usage.workspace = true
+feature-meetings.workspace = true
+
+[dev-dependencies]
+agent-drivers = { workspace = true, features = ["testing"] }
+shared-base = { workspace = true, features = ["ui-catalog", "server-catalog"] }
+tempfile.workspace = true
+rusqlite.workspace = true

@@ -1,0 +1,24 @@
+{
+  "id": "claude:/Users/me/.claude/projects/-Users-me-app/a.jsonl",
+  "agent": "claude",
+  "path": "/Users/me/.claude/projects/-Users-me-app/a.jsonl",
+  "size": 520,
+  "modifiedAt": 1795748340000,
+  "offset": 520,
+  "keys": [
+    "ndcbqSPkNkv",
+    "0obghjjy6Q6"
+  ],
+  "buckets": [
+    {
+      "day": "2026-11-26",
+      "model": "claude-fable-5-2",
+      "project": "/Users/me/app",
+      "input": 2,
+      "cacheRead": 200,
+      "cacheWrite": 20,
+      "output": 12,
+      "responses": 2
+    }
+  ]
+}

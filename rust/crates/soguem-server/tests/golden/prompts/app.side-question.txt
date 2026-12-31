@@ -1,0 +1,29 @@
+===== turn =====
+<previous-conversation>
+This session continues an earlier conversation that could not be carried over natively. The transcript below is that conversation, oldest first. Treat it as context you already have: do not reply to it or summarize it.
+
+## User
+
+@/repo/docs/spec.md
+로그인 기기 목록 화면을 만들어 줘
+
+## Assistant
+
+> tool · Read — spec.md
+
+스펙을 읽었습니다. 목록 화면부터 만들겠습니다.
+
+## User
+
+기기 이름은 두 줄까지 보여 줘
+
+## Assistant
+
+두 줄로 바꿨습니다.
+</previous-conversation>
+
+<side-question>
+Answer the side question below briefly. It is asked on the side of the conversation above: use that conversation as context, but your answer is not added to it. You have no tools here, so answer from the context and what you already know, and say so when that is not enough. Answer in the language of the question.
+
+기기 이름은 몇 줄까지 보이지?
+</side-question>

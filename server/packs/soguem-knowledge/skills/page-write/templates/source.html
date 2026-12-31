@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{원본 이름을 한국어로} ({논문|README|글|강의|발표|문서})</title>
+<meta name="description" content="{무엇이고 무엇을 보였는지 한 문장. 이 원본만의 이름·수치·결론을 넣는다}">
+<meta name="kb:type" content="source">
+<meta name="kb:created" content="{오늘 YYYY-MM-DD}">
+<meta name="kb:updated" content="{오늘 YYYY-MM-DD}">
+<meta name="kb:raw" content="{YYYYMMDD-slug}">
+<link rel="stylesheet" href="../kb.css">
+</head>
+<body>
+<article>
+<h1>{title 과 같게}</h1>
+<p>{무엇인지 두세 문장. 누가·어디서·언제 냈고 어떤 갈래의 원본인지.} <small class="refs"><a href="../../raw/{YYYYMMDD-slug}/{추출본 파일}">원본 추출본</a> · <a href="{manifest 의 origin}">출처</a></small></p>
+<h2 id="claims">핵심 주장</h2>
+<ul>
+<li>{원본이 내세우는 주장 한 줄}({자리: 3쪽 · 2쪽 표 1 · 12:40 · 「절 이름」 절}).</li>
+</ul>
+<h2 id="{영문-slug}">{주제 절 이름(방법 · 실험과 결과 · 구성 · 쓰는 법). 2~6개}</h2>
+<p>{원본의 내용. 수치는 원본에 적힌 모양 그대로, 자리를 괄호로.}</p>
+<table>
+<caption>{자리}: {표가 보여 주는 것}</caption>
+<thead>
+<tr><th scope="col">{열}</th><th scope="col">{열}</th></tr>
+</thead>
+<tbody>
+<tr><td>{값}</td><td>{값}</td></tr>
+</tbody>
+</table>
+<h2 id="limits">한계</h2>
+<ul>
+<li>{원본이 스스로 밝힌 한계, 잰 조건이 좁은 곳. 없으면 이 절을 지운다}({자리}).</li>
+</ul>
+<h2 id="quotes">인용</h2>
+<ul>
+<li><q>{원문 그대로, 원문 언어로, 한두 문장}</q> — 원본 {자리}</li>
+</ul>
+</article>
+</body>
+</html>

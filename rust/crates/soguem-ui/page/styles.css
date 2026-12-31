@@ -1,0 +1,29 @@
+@import "../../ui-kit/theme/index.css";
+
+@source "../../../crates/{ui-*,view-*,shared-*,soguem-ui}/src/**/*.rs";
+
+@import "../../ui-kit/styles/markdown.css";
+@import "../../ui-kit/styles/kit.css";
+@import "../../view-meetings/styles/meetings.css";
+@import "../../ui-session/styles/mascot.css";
+@import "../../ui-session/styles/sessions.css";
+@import "../../view-sessions/styles/sessions-tab.css";
+@import "../../view-calendar/styles/calendar.css";
+@import "../../view-git/styles/git.css";
+@import "../../ui-kit/styles/reading.css";
+@import "../../view-plugins/styles/plugins.css";
+@import "../../view-remote/styles/remote.css";
+@import "../styles/settings.css";
+@import "../../view-usage/styles/usage.css";
+@import "../../ui-kit/styles/html-frame.css";
+@import "../../view-wiki/styles/wiki.css";
+@import "../../view-devices/styles/devices.css";
+@import "../../view-desktop/styles/desktop.css";
+@import "../../view-browser/styles/browser.css";
+@import "../../ui-kit/styles/a2ui.css";
+@import "../styles/onboarding.css";
+@import "../styles/knowledge-palette.css";
+@import "../styles/app.css";
+@import "../styles/panes.css";
+
+@import "./webkit.css";

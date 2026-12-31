@@ -1,0 +1,106 @@
+[package]
+name = "soguem-shell"
+description = "The macOS window around the page"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "soguem_shell"
+path = "src/lib.rs"
+
+[[bin]]
+name = "soguem-shell"
+path = "src/main.rs"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+tokio.workspace = true
+sha2.workspace = true
+shared-base.workspace = true
+shared-protocol.workspace = true
+tauri = { workspace = true, features = ["macos-private-api"] }
+objc2.workspace = true
+block2.workspace = true
+objc2-foundation = { workspace = true, features = [
+    "block2",
+    "objc2-core-foundation",
+    "NSArray",
+    "NSBundle",
+    "NSData",
+    "NSDictionary",
+    "NSError",
+    "NSGeometry",
+    "NSObject",
+    "NSRunLoop",
+    "NSSet",
+    "NSString",
+    "NSThread",
+    "NSURL",
+    "NSURLRequest",
+    "NSUserDefaults",
+    "NSValue",
+] }
+objc2-app-kit = { workspace = true, features = [
+    "bitflags",
+    "block2",
+    "objc2-core-foundation",
+    "NSAppearance",
+    "NSApplication",
+    "NSBitmapImageRep",
+    "NSButton",
+    "NSControl",
+    "NSDockTile",
+    "NSDragging",
+    "NSEvent",
+    "NSGraphics",
+    "NSImage",
+    "NSImageRep",
+    "NSMenu",
+    "NSMenuItem",
+    "NSOpenPanel",
+    "NSPanel",
+    "NSPasteboard",
+    "NSPasteboardItem",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSSavePanel",
+    "NSScreen",
+    "NSView",
+    "NSWindow",
+    "NSWorkspace",
+] }
+objc2-web-kit = { workspace = true, features = [
+    "block2",
+    "objc2-app-kit",
+    "objc2-core-foundation",
+    "WKFrameInfo",
+    "WKNavigationAction",
+    "WKNavigationDelegate",
+    "WKOpenPanelParameters",
+    "WKPreferences",
+    "WKSnapshotConfiguration",
+    "WKUIDelegate",
+    "WKWebView",
+    "WKWebViewConfiguration",
+] }
+objc2-user-notifications = { workspace = true, features = [
+    "bitflags",
+    "block2",
+    "UNNotification",
+    "UNNotificationContent",
+    "UNNotificationRequest",
+    "UNNotificationResponse",
+    "UNNotificationSound",
+    "UNNotificationTrigger",
+    "UNUserNotificationCenter",
+] }
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

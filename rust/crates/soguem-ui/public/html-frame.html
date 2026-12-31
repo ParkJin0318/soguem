@@ -1,0 +1,323 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://esm.sh https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://cdnjs.cloudflare.com https://esm.sh https://cdn.jsdelivr.net https://unpkg.com" />
+    <script>
+      (function () {
+        var host = window.parent;
+        function send(message) { host.postMessage(message, "*"); }
+
+        var observer = null;
+        var queued = false;
+        var fragment = null;
+        var restoreY = null;
+        var headings = [];
+        var hovered = null;
+        var inside = false;
+        var scrollQueued = false;
+        var found = { query: "", ranges: [] };
+        var APP_LINK = /^#[a-z][a-z-]*:/;
+        var opened = {};
+
+        var VIEWER_STYLE =
+          "a[data-link-missing]{opacity:.55;text-decoration-style:dashed;cursor:help}" +
+          "::highlight(frame-find){background-color:rgba(255,213,0,.45);color:inherit}" +
+          "::highlight(frame-find-current){background-color:#ff9632;color:#000}";
+        var PLAIN_STYLE =
+          ":root{color-scheme:light dark}" +
+          ":where(body){max-width:46rem;margin:0 auto;padding:28px 24px 64px;font:15px/1.7 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;overflow-wrap:break-word}" +
+          ":where(img,video,svg){max-width:100%;height:auto}" +
+          ":where(pre){overflow:auto;padding:12px;border-radius:6px;background:rgba(127,127,127,.12)}" +
+          ":where(code,pre,kbd){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}" +
+          ":where(table){border-collapse:collapse;display:block;max-width:100%;overflow-x:auto}" +
+          ":where(th,td){border:1px solid rgba(127,127,127,.35);padding:4px 8px}" +
+          ":where(blockquote){margin:0;padding-left:12px;border-left:3px solid rgba(127,127,127,.35)}";
+
+        function locks(element) {
+          if (!element) return false;
+          var overflow = getComputedStyle(element).overflowY;
+          return overflow === "hidden" || overflow === "clip";
+        }
+
+        function report() {
+          queued = false;
+          var root = document.documentElement;
+          var body = document.body;
+          if (!root) return;
+          send({
+            type: "html-frame:size",
+            width: Math.max(root.scrollWidth, body ? body.scrollWidth : 0),
+            height: Math.max(root.scrollHeight, body ? body.scrollHeight : 0),
+            viewportWidth: window.innerWidth,
+            viewportHeight: window.innerHeight,
+            locked: locks(root) || locks(body)
+          });
+        }
+        function schedule() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(report);
+        }
+
+        function reveal() {
+          if (fragment !== null) {
+            var target = document.getElementById(fragment) || document.getElementsByName(fragment)[0];
+            fragment = null;
+            restoreY = null;
+            if (target) target.scrollIntoView();
+          } else if (restoreY !== null) {
+            window.scrollTo(0, restoreY);
+            restoreY = null;
+          }
+          onScroll();
+        }
+
+        function anchorOf(node) {
+          var element = node && node.nodeType === 1 ? node : node && node.parentElement;
+          return element && element.closest ? element.closest("a") : null;
+        }
+        function hrefOf(anchor) {
+          return anchor.getAttribute("href") || anchor.getAttribute("xlink:href");
+        }
+
+        function onClick(event) {
+          if (!event.isTrusted) return;
+          var anchor = anchorOf(event.target);
+          if (!anchor) return;
+          var href = hrefOf(anchor);
+          if (href === null) return;
+          if (APP_LINK.test(href)) {
+            event.preventDefault();
+            send({ type: "html-frame:navigate", href: href });
+            return;
+          }
+          if (href.charAt(0) === "#") return;
+          event.preventDefault();
+          if (/^(https?|mailto):/i.test(href)) send({ type: "html-frame:link", url: anchor.href || href });
+        }
+
+        function point(anchor) {
+          if (anchor === hovered && inside) return;
+          inside = true;
+          hovered = anchor;
+          var href = anchor ? hrefOf(anchor) : null;
+          if (!anchor || href === null || href.charAt(0) === "#" && !APP_LINK.test(href)) {
+            send({ type: "html-frame:hover" });
+            return;
+          }
+          var box = anchor.getBoundingClientRect();
+          send({
+            type: "html-frame:hover",
+            href: APP_LINK.test(href) ? href : anchor.href || href,
+            title: anchor.getAttribute("data-link-title"),
+            missing: anchor.getAttribute("data-link-missing"),
+            rect: { x: box.left, y: box.top, width: box.width, height: box.height }
+          });
+        }
+        function onOver(event) { point(anchorOf(event.target)); }
+        function onFocus(event) { point(anchorOf(event.target)); }
+        function onAux(event) {
+          if (anchorOf(event.target)) event.preventDefault();
+        }
+
+        function onOut(event) {
+          if (event.relatedTarget !== null) return;
+          inside = false;
+          if (hovered === null) return;
+          hovered = null;
+          send({ type: "html-frame:hover" });
+        }
+
+        function onKey(event) {
+          if (!event.isTrusted || event.isComposing) return;
+          var action = null;
+          if (event.key === "Escape" && !event.metaKey && !event.ctrlKey && !event.altKey) action = "escape";
+          else if (event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+            if (event.key === "[") action = "back";
+            else if (event.key === "]") action = "forward";
+            else if (event.key === "f" || event.key === "F") action = "find";
+          }
+          if (action === null) return;
+          if (action !== "escape") event.preventDefault();
+          send({ type: "html-frame:key", action: action });
+        }
+
+        function onDown() { send({ type: "html-frame:pointer" }); }
+
+        function onScroll() {
+          if (scrollQueued) return;
+          scrollQueued = true;
+          requestAnimationFrame(function () {
+            scrollQueued = false;
+            if (hovered !== null) {
+              hovered = null;
+              send({ type: "html-frame:hover" });
+            }
+            var current = null;
+            for (var index = 0; index < headings.length; index += 1) {
+              if (headings[index].getBoundingClientRect().top > 80) break;
+              current = headings[index].id;
+            }
+            if (current === null && headings.length > 0) current = headings[0].id;
+            send({ type: "html-frame:scroll", y: Math.round(window.scrollY), section: current });
+          });
+        }
+
+        var FIND_LIMIT = 1000;
+        var SKIPPED = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TITLE: 1 };
+        var BLOCKS = {
+          ADDRESS: 1, ARTICLE: 1, ASIDE: 1, BLOCKQUOTE: 1, BR: 1, CAPTION: 1, DD: 1, DETAILS: 1, DIV: 1, DL: 1, DT: 1, FIGCAPTION: 1,
+          FIGURE: 1, FOOTER: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, HEADER: 1, HR: 1, LI: 1, MAIN: 1, NAV: 1, OL: 1, P: 1,
+          PRE: 1, SECTION: 1, SUMMARY: 1, TABLE: 1, TD: 1, TH: 1, TR: 1, UL: 1, BODY: 1
+        };
+        function blockOf(node) {
+          for (var parent = node.parentElement; parent; parent = parent.parentElement) if (BLOCKS[parent.tagName]) return parent;
+          return null;
+        }
+
+        function collect(query) {
+          var ranges = [];
+          var root = document.body || document.documentElement;
+          if (!root || query === "") return ranges;
+          var nodes = [];
+          var starts = [];
+          var text = "";
+          var block = null;
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+              for (var parent = node.parentElement; parent; parent = parent.parentElement) {
+                if (SKIPPED[parent.tagName]) return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+            var owner = blockOf(node);
+            if (nodes.length > 0 && owner !== block) text += "\n";
+            block = owner;
+            nodes.push(node);
+            starts.push(text.length);
+            text += node.data;
+          }
+          var pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu");
+          var at = function (offset) {
+            var low = 0;
+            var high = starts.length - 1;
+            while (low < high) {
+              var middle = (low + high + 1) >> 1;
+              if (starts[middle] <= offset) low = middle;
+              else high = middle - 1;
+            }
+            return low;
+          };
+          var match;
+          while ((match = pattern.exec(text)) !== null && ranges.length < FIND_LIMIT) {
+            if (match[0] === "") { pattern.lastIndex += 1; continue; }
+            var first = at(match.index);
+            var last = at(match.index + match[0].length - 1);
+            var range = document.createRange();
+            range.setStart(nodes[first], match.index - starts[first]);
+            range.setEnd(nodes[last], match.index + match[0].length - starts[last]);
+            ranges.push(range);
+          }
+          return ranges;
+        }
+
+        function find(query, index) {
+          if (query !== found.query) found = { query: query, ranges: collect(query) };
+          var ranges = found.ranges;
+          var current = ranges.length === 0 ? -1 : ((index % ranges.length) + ranges.length) % ranges.length;
+          if (typeof CSS !== "undefined" && CSS.highlights) {
+            CSS.highlights.set("frame-find", new Highlight(...ranges));
+            if (current >= 0) CSS.highlights.set("frame-find-current", new Highlight(ranges[current]));
+            else CSS.highlights.delete("frame-find-current");
+          }
+          if (current >= 0) {
+            var element = ranges[current].startContainer.parentElement;
+            for (var parent = element; parent; parent = parent.parentElement) {
+              if (parent.tagName === "DETAILS" && !parent.open) parent.open = true;
+            }
+            if (element) element.scrollIntoView({ block: "center", inline: "nearest" });
+          }
+          send({ type: "html-frame:found", query: query, count: ranges.length, index: Math.max(0, current), capped: ranges.length >= FIND_LIMIT });
+        }
+
+        function clearFind() {
+          found = { query: "", ranges: [] };
+          if (typeof CSS !== "undefined" && CSS.highlights) {
+            CSS.highlights.delete("frame-find");
+            CSS.highlights.delete("frame-find-current");
+          }
+        }
+
+        function onToggle(event) {
+          var target = event.target;
+          if (!target || target.tagName !== "DETAILS" || !target.id) return;
+          opened[target.id] = target.open;
+        }
+        function restoreOpened() {
+          var list = document.querySelectorAll("details[id]");
+          for (var index = 0; index < list.length; index += 1) {
+            var id = list[index].id;
+            if (Object.prototype.hasOwnProperty.call(opened, id)) list[index].open = opened[id];
+          }
+        }
+
+        function onMessage(event) {
+          if (event.source !== host) return;
+          var data = event.data;
+          if (!data || typeof data.type !== "string") return;
+          if (data.type === "html-frame:find") {
+            if (typeof data.query !== "string" || data.query === "") clearFind();
+            else find(data.query, typeof data.index === "number" ? data.index : 0);
+            return;
+          }
+          if (data.type === "html-frame:reveal") {
+            var target = typeof data.anchor === "string" ? document.getElementById(data.anchor) : null;
+            if (target) target.scrollIntoView({ block: "start" });
+            return;
+          }
+          if (data.type !== "html-frame:document" || typeof data.html !== "string") return;
+          fragment = typeof data.fragment === "string" && data.fragment !== "" ? data.fragment : null;
+          restoreY = typeof data.scrollY === "number" && data.scrollY > 0 ? data.scrollY : null;
+          var plain = data.plain === true;
+          var theme = typeof data.style === "string" ? data.style : "";
+          hovered = null;
+          inside = false;
+          clearFind();
+          if (observer) observer.disconnect();
+          document.open();
+          document.write(data.html);
+          document.close();
+          var style = document.createElement("style");
+          style.textContent = (plain ? PLAIN_STYLE : "") + VIEWER_STYLE + theme;
+          (document.head || document.documentElement).appendChild(style);
+          restoreOpened();
+          headings = Array.prototype.slice.call(document.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]"));
+          window.addEventListener("message", onMessage);
+          window.addEventListener("load", schedule);
+          window.addEventListener("load", reveal);
+          window.addEventListener("resize", schedule);
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("keydown", onKey, true);
+          document.addEventListener("click", onClick, true);
+          document.addEventListener("auxclick", onAux, true);
+          document.addEventListener("mouseover", onOver, true);
+          document.addEventListener("mouseout", onOut, true);
+          document.addEventListener("focusin", onFocus, true);
+          document.addEventListener("pointerdown", onDown, true);
+          document.addEventListener("toggle", onToggle, true);
+          observer = new ResizeObserver(schedule);
+          if (document.documentElement) observer.observe(document.documentElement);
+          if (document.body) observer.observe(document.body);
+          schedule();
+        }
+
+        window.addEventListener("message", onMessage);
+        send({ type: "html-frame:loader" });
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

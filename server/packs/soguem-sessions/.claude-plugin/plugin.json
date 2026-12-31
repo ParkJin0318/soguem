@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "soguem-sessions",
+  "displayName": "soguem-sessions (다른 에이전트에게 맡기기·묻기)",
+  "version": "0.1.0",
+  "description": "soguem 세션이 다른 에이전트(Claude·Antigravity)에게 일을 맡기거나 한 번 물을 때 따르는 절차. 도구(mcp__session__*)는 앱이 싣고 이 팩은 스킬만 준다.",
+  "author": {
+    "name": "soguem"
+  },
+  "keywords": [
+    "orchestration",
+    "delegate",
+    "multi-agent"
+  ],
+  "license": "MIT"
+}

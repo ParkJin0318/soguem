@@ -1,0 +1,35 @@
+.sp-dialog input[role="combobox"]:focus-visible { outline: none; }
+.sp-spinner { flex: none; width: var(--spacing-4); display: inline-flex; justify-content: center; }
+
+.sp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); height: min(440px, 56vh); }
+.sp-list { min-height: 0; border-inline-end: 0.5px solid var(--color-edge); }
+.sp-group { position: relative; }
+.sp-more { position: absolute; top: 0; inset-inline-end: var(--spacing-2); opacity: 0; transition: opacity var(--duration-hover) ease; }
+.sp-group:hover .sp-more, .sp-more:focus-visible { opacity: 1; }
+.sp-row-icon { flex: none; color: var(--color-ink-secondary); }
+.sp-row { align-items: flex-start; }
+.sp-row > .sp-row-icon { margin-top: var(--spacing-0-5); }
+.sp-row-main { display: flex; flex-direction: column; gap: var(--spacing-0-5); flex: 1; min-width: 0; }
+
+.sp-preview { overflow-y: auto; min-width: 0; }
+.sp-preview-body { display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-4) var(--spacing-5) var(--spacing-5); }
+.sp-preview-head { display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0; }
+.sp-preview-text { font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-preview-text .text-mark { background: var(--color-raised); color: var(--color-ink); font-weight: var(--font-weight-medium); border-radius: var(--radius-sm); padding-inline: var(--spacing-0-5); }
+.sp-preview-actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
+
+.sp-start { display: flex; flex-direction: column; }
+.sp-recent { flex: none; }
+.sp-sources { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1) var(--spacing-4); padding: var(--spacing-3) var(--spacing-4); }
+.sp-source { display: inline-flex; align-items: center; gap: var(--spacing-1); color: var(--color-ink-secondary); }
+
+.sp-foot { flex-wrap: nowrap; }
+.sp-foot-note { flex: 1; min-width: 0; }
+.sp-foot-note[data-error] { color: var(--color-danger); }
+.sp-hint { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-1); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .sp-body { grid-template-columns: minmax(0, 1fr); }
+  .sp-list { border-inline-end: 0; }
+  .sp-preview, .sp-hint { display: none; }
+}

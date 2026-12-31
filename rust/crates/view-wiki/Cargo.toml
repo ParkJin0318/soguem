@@ -1,0 +1,57 @@
+[package]
+name = "view-wiki"
+description = "The wiki screens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+dioxus.workspace = true
+shared-base.workspace = true
+shared-content.workspace = true
+shared-protocol.workspace = true
+ui-base.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+ui-kit.workspace = true
+ui-session.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "AddEventListenerOptions",
+  "CssStyleDeclaration",
+  "Document",
+  "DomRect",
+  "Element",
+  "Event",
+  "EventTarget",
+  "FocusOptions",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "IntersectionObserver",
+  "IntersectionObserverEntry",
+  "IntersectionObserverInit",
+  "KeyboardEvent",
+  "Location",
+  "MediaQueryList",
+  "MouseEvent",
+  "MutationObserver",
+  "MutationObserverInit",
+  "MutationRecord",
+  "Node",
+  "NodeList",
+  "Performance",
+  "PointerEvent",
+  "ScrollBehavior",
+  "ScrollIntoViewOptions",
+  "ScrollLogicalPosition",
+  "ScrollToOptions",
+  "TextMetrics",
+  "Window",
+]
